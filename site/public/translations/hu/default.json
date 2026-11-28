@@ -71,6 +71,23 @@
       "caption": "A lánc opcionális. A közösségi hálózat nem az.",
       "quote": "Egy decentralizált közösségi hálózatnak decentralizált pénzre van szüksége."
     },
+    "whyBso": {
+      "title": "A felhasználóké, nem a befektetőké.",
+      "supporting": "A Bitsocialt egyetlen cég sem birtokolja, így nem voltak kiosztható részvények. Ha a korai felhasználókat ETH-ban jutalmazták volna, azt előbb be kellett volna gyűjteni, a tőkebevonás pedig befektetőket, tulajdonosi struktúrát és egy céget jelent egy olyan hálózat közepén, amelyben épp nem kellene cégnek lennie. Egy hálózat saját tokenje az egyetlen módja annak, hogy a tulajdonjogot azok kapják meg, akik használják, ezért a BSO-t ingyen osztották szét, presale és csapatnak félretett rész nélkül. A Bitsocial Chain úgy van megtervezve, hogy feladatot adjon ennek a tulajdonjognak: a BSO lenne a gas, az elégetett díjak és a közös pénz mindabban, amit a Bitsocial alkalmazások on-chain végeznek.",
+      "quote": "Az ETH-t nem lehet airdroppal kiosztani. Csak begyűjteni lehet.",
+      "eth": {
+        "heading": "Jutalom ETH-ban",
+        "raise": "Előbb ETH-t kell begyűjteni",
+        "sell": "Részesedést kell eladni befektetőknek",
+        "owner": "A hálózat egy cégé"
+      },
+      "bso": {
+        "heading": "Jutalom BSO-ban",
+        "giveAway": "A BSO ingyenes szétosztása",
+        "noSale": "Nincs presale, nincs csapatnak félretett rész",
+        "owner": "A hálózat a felhasználóké"
+      }
+    },
     "tokenomics": {
       "title": "Szilárd pénz.",
       "supporting": "A BSO egy fix kínálatú ERC-20: 210 millió, nincs infláció, tervezésénél fogva deflációs. 2022-ben három airdroppal és likviditásbányászati jutalmakkal osztották szét ingyen, presale és csapatnak félretett rész nélkül. A szerződése megváltoztathatatlan és admin nélküli, ezért a szabályok örökre rögzítettek.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Az Ethereumra épül. Senki sem üzemelteti.",
-      "supporting": "Egy új blokklánc újraépítené azt a biztonságot és fejlesztői bázist, amellyel az Ethereum már rendelkezik, és új tokenre lenne szüksége, miközben a BSO már teljesen szétosztott. Ezért a Bitsocial Chain úgy van megtervezve, hogy üzemeltető nélküli Ethereum L2 legyen: minden művelet egyszerű Ethereum-tranzakció, amelyet egy olyan címre küldenek, amelyet senki sem irányít, és bárki futtathat csomópontot, amely az Ethereum előzményeiből ugyanazt az állapotot vezeti le. Nincs cég, amelyre nyomást lehetne gyakorolni, és nincs kapcsoló, amelyet le lehetne kapcsolni.",
+      "supporting": "Egy új blokklánc újraépítené azt a biztonságot és fejlesztői bázist, amellyel az Ethereum már rendelkezik, és új tokenre lenne szüksége, miközben a BSO már teljesen szétosztott. Maga az Ethereum túl lassú és drága a borravalókhoz és a kereskedéshez, egy <designLink>közös L2-n</designLink> pedig a BSO csak egy újabb token lenne, kiszolgáltatva valaki más gas-, sequencing- és frissítési szabályainak. Ezért a Bitsocial Chain úgy van megtervezve, hogy saját, üzemeltető nélküli Ethereum L2 legyen: minden művelet egyszerű Ethereum-tranzakció, amelyet egy olyan címre küldenek, amelyet senki sem irányít, és bárki futtathat csomópontot, amely az Ethereum előzményeiből ugyanazt az állapotot vezeti le. Nincs cég, amelyre nyomást lehetne gyakorolni, és nincs kapcsoló, amelyet le lehetne kapcsolni.",
       "locks": {
         "noSequencer": {
           "label": "Nincs szükség sequencerre",
@@ -236,13 +253,17 @@
         "eyebrow": "Miért egy lánc",
         "question": "Miért kell egy peer-to-peer közösségi hálózatnak lánc?"
       },
+      "whyBso": {
+        "eyebrow": "Miért BSO",
+        "question": "Miért BSO? Miért nem egyszerűen ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomika",
         "question": "Milyen a BSO tokenomikája? Ki kapott belőle?"
       },
       "unstoppable": {
         "eyebrow": "Megállíthatatlan",
-        "question": "Miért Ethereum L2? Ki üzemelteti?"
+        "question": "Miért saját Ethereum L2? Ki üzemelteti?"
       },
       "bsoNames": {
         "eyebrow": "BSO nevek",

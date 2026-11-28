@@ -71,6 +71,23 @@
       "caption": "La chain è facoltativa. Il social network no.",
       "quote": "Un social network decentralizzato ha bisogno di denaro decentralizzato."
     },
+    "whyBso": {
+      "title": "Di proprietà dei suoi utenti, non dei suoi investitori.",
+      "supporting": "Nessuna azienda possiede Bitsocial, quindi non c'erano azioni da distribuire. Ricompensare i primi utenti in ETH avrebbe richiesto di raccoglierlo prima, e raccoglierlo significa investitori, una cap table e un'azienda al centro di una rete pensata per non averne nessuna. Il token proprio di una rete è l'unico modo per affidarne la proprietà a chi la usa, per questo BSO è stato distribuito gratuitamente, senza prevendita e senza allocazione al team. Bitsocial Chain è progettata per dare un ruolo a questa proprietà: BSO sarebbe il gas, le commissioni bruciate e la moneta comune di tutto ciò che le app Bitsocial fanno on-chain.",
+      "quote": "Non puoi fare un airdrop di ETH. Puoi solo raccoglierlo.",
+      "eth": {
+        "heading": "Ricompense in ETH",
+        "raise": "Raccogliere prima ETH",
+        "sell": "Vendere quote agli investitori",
+        "owner": "Un'azienda possiede la rete"
+      },
+      "bso": {
+        "heading": "Ricompense in BSO",
+        "giveAway": "Distribuire BSO gratis",
+        "noSale": "Nessuna prevendita né allocazione al team",
+        "owner": "Gli utenti possiedono la rete"
+      }
+    },
     "tokenomics": {
       "title": "Moneta sana.",
       "supporting": "BSO è un ERC-20 a offerta fissa: 210 milioni, nessuna inflazione, deflazionistico fin dalla progettazione. È stato distribuito gratuitamente nel 2022 tramite tre airdrop e ricompense di liquidity mining, senza prevendita e senza allocazione al team. Il suo contratto è immutabile e senza admin, quindi le regole sono fisse per sempre.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Costruita su Ethereum. Gestita da nessuno.",
-      "supporting": "Una nuova blockchain dovrebbe ricostruire la sicurezza e la base di sviluppatori che Ethereum ha già, e richiederebbe un nuovo token quando BSO è già interamente distribuito. Per questo Bitsocial Chain è progettata come un Ethereum L2 senza operatore: ogni azione è una semplice transazione Ethereum inviata a un indirizzo che nessuno controlla, e chiunque può eseguire un nodo che ricava lo stesso stato dalla storia di Ethereum. Non c'è nessuna azienda su cui fare pressione e nessun interruttore da spegnere.",
+      "supporting": "Una nuova blockchain dovrebbe ricostruire la sicurezza e la base di sviluppatori che Ethereum ha già, e richiederebbe un nuovo token quando BSO è già interamente distribuito. Ethereum stesso è troppo lento e costoso per mance e scambi, e su <designLink>un L2 condiviso</designLink> BSO sarebbe solo un token in più, soggetto al gas, al sequenziamento e alle regole di aggiornamento di qualcun altro. Per questo Bitsocial Chain è progettata come un Ethereum L2 tutto suo, senza operatore: ogni azione è una semplice transazione Ethereum inviata a un indirizzo che nessuno controlla, e chiunque può eseguire un nodo che ricava lo stesso stato dalla storia di Ethereum. Non c'è nessuna azienda su cui fare pressione e nessun interruttore da spegnere.",
       "locks": {
         "noSequencer": {
           "label": "Nessun sequencer necessario",
@@ -236,13 +253,17 @@
         "eyebrow": "Perché una chain",
         "question": "Perché un social network peer-to-peer ha bisogno di una chain?"
       },
+      "whyBso": {
+        "eyebrow": "Perché BSO",
+        "question": "Perché BSO? Perché non usare semplicemente ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Qual è la tokenomics di BSO? Chi l'ha ricevuto?"
       },
       "unstoppable": {
         "eyebrow": "Inarrestabile",
-        "question": "Perché un Ethereum L2? Chi lo gestisce?"
+        "question": "Perché un Ethereum L2 tutto suo? Chi lo gestisce?"
       },
       "bsoNames": {
         "eyebrow": "Nomi BSO",

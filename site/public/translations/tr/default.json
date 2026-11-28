@@ -71,6 +71,23 @@
       "caption": "Zincir isteğe bağlıdır. Sosyal ağ ise değil.",
       "quote": "Merkezi olmayan bir sosyal ağ, merkezi olmayan bir paraya ihtiyaç duyar."
     },
+    "whyBso": {
+      "title": "Yatırımcılarına değil, kullanıcılarına ait.",
+      "supporting": "Hiçbir şirket Bitsocial'ın sahibi değil, dolayısıyla dağıtılacak hisse de yoktu. İlk kullanıcıları ETH ile ödüllendirmek, önce o ETH'yi yatırım yoluyla toplamak demekti; yatırım toplamak da yatırımcılar, bir ortaklık yapısı ve hiç şirketi olmaması gereken bir ağın ortasında bir şirket demek. Bir ağın kendi token'ı, sahipliği o ağı kullanan insanlara vermenin tek yoludur; bu yüzden BSO, ön satış ve ekip tahsisi olmadan ücretsiz dağıtıldı. Bitsocial Chain, bu sahipliğe gerçek bir görev vermek üzere tasarlandı: BSO, Bitsocial uygulamalarının on-chain yaptığı her şeyin gas'ı, yakılan ücretleri ve ortak parası olurdu.",
+      "quote": "ETH'yi airdrop edemezsiniz. Ancak yatırımcılardan toplayabilirsiniz.",
+      "eth": {
+        "heading": "ETH ile ödüllendirme",
+        "raise": "Önce ETH topla",
+        "sell": "Yatırımcılara hisse sat",
+        "owner": "Ağın sahibi bir şirket"
+      },
+      "bso": {
+        "heading": "BSO ile ödüllendirme",
+        "giveAway": "BSO'yu ücretsiz dağıt",
+        "noSale": "Ön satış yok, ekip tahsisi yok",
+        "owner": "Ağın sahibi kullanıcıları"
+      }
+    },
     "tokenomics": {
       "title": "Sağlam para.",
       "supporting": "BSO, sabit arzlı bir ERC-20'dir: 210 milyon, enflasyon yok, tasarım gereği deflasyonist. 2022'de üç airdrop ve likidite madenciliği ödülleriyle ücretsiz dağıtıldı; ön satış ve ekip tahsisi olmadı. Sözleşmesi değiştirilemez ve yöneticisizdir, dolayısıyla kurallar sonsuza dek sabittir.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Ethereum üzerine kurulu. Kimse tarafından işletilmiyor.",
-      "supporting": "Yeni bir blockchain, Ethereum'un zaten sahip olduğu güvenliği ve geliştirici tabanını yeniden inşa ederdi ve BSO zaten tamamen dağıtılmışken yeni bir token'a ihtiyaç duyardı. Bu yüzden Bitsocial Chain, operatörü olmayan bir Ethereum L2 olarak tasarlandı: her eylem, kimsenin kontrol etmediği bir adrese gönderilen sade bir Ethereum işlemidir ve herkes, aynı durumu Ethereum'un geçmişinden türeten bir düğüm çalıştırabilir. Baskı uygulanacak bir şirket ve kapatılacak bir şalter yok.",
+      "supporting": "Yeni bir blockchain, Ethereum'un zaten sahip olduğu güvenliği ve geliştirici tabanını yeniden inşa ederdi ve BSO zaten tamamen dağıtılmışken yeni bir token'a ihtiyaç duyardı. Ethereum'un kendisi bahşiş ve alım satım için fazla yavaş ve pahalı; <designLink>paylaşımlı bir L2</designLink> üzerinde ise BSO, başkasının gas, sıralama ve yükseltme kurallarına tabi bir token daha olurdu. Bu yüzden Bitsocial Chain, operatörü olmayan, kendine ait bir Ethereum L2 olarak tasarlandı: her eylem, kimsenin kontrol etmediği bir adrese gönderilen sade bir Ethereum işlemidir ve herkes, aynı durumu Ethereum'un geçmişinden türeten bir düğüm çalıştırabilir. Baskı uygulanacak bir şirket ve kapatılacak bir şalter yok.",
       "locks": {
         "noSequencer": {
           "label": "Sequencer gerekmez",
@@ -236,13 +253,17 @@
         "eyebrow": "Neden Bir Zincir",
         "question": "Peer-to-peer bir sosyal ağın neden bir zincire ihtiyacı var?"
       },
+      "whyBso": {
+        "eyebrow": "Neden BSO",
+        "question": "Neden BSO? Neden doğrudan ETH kullanılmıyor?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomi",
         "question": "BSO'nun tokenomisi nedir? Kimler aldı?"
       },
       "unstoppable": {
         "eyebrow": "Durdurulamaz",
-        "question": "Neden bir Ethereum L2? Onu kim işletiyor?"
+        "question": "Neden kendine ait bir Ethereum L2? Onu kim işletiyor?"
       },
       "bsoNames": {
         "eyebrow": "BSO Adları",

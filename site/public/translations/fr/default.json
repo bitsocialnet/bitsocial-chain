@@ -71,6 +71,23 @@
       "caption": "La chaîne est facultative. Le réseau social, non.",
       "quote": "Un réseau social décentralisé a besoin d’une monnaie décentralisée."
     },
+    "whyBso": {
+      "title": "Détenu par ses utilisateurs, pas par ses investisseurs.",
+      "supporting": "Aucune entreprise ne possède Bitsocial ; il n’y avait donc aucune action à distribuer. Récompenser les premiers utilisateurs en ETH aurait exigé d’en lever d’abord, et lever de l’ETH implique des investisseurs, une table de capitalisation et une entreprise au cœur d’un réseau conçu pour n’en avoir aucune. Le token propre à un réseau est le seul moyen d’en confier la propriété à ceux qui l’utilisent, c’est pourquoi BSO a été distribué gratuitement, sans prévente et sans allocation pour l’équipe. Bitsocial Chain est conçue pour donner un rôle à cette propriété : BSO serait le gas, les frais brûlés et la monnaie commune de tout ce que les applications Bitsocial font on-chain.",
+      "quote": "On ne peut pas airdropper d’ETH. On ne peut qu’en lever.",
+      "eth": {
+        "heading": "Récompenses en ETH",
+        "raise": "Lever de l’ETH d’abord",
+        "sell": "Vendre des parts à des investisseurs",
+        "owner": "Une entreprise possède le réseau"
+      },
+      "bso": {
+        "heading": "Récompenses en BSO",
+        "giveAway": "Distribuer BSO gratuitement",
+        "noSale": "Ni prévente ni part d’équipe",
+        "owner": "Ses utilisateurs possèdent le réseau"
+      }
+    },
     "tokenomics": {
       "title": "Une monnaie saine.",
       "supporting": "BSO est un ERC-20 à offre fixe : 210 millions, aucune inflation, déflationniste par conception. Il a été distribué en 2022 via trois airdrops et des récompenses de minage de liquidité, sans prévente et sans allocation pour l’équipe. Son contrat est immuable et sans administrateur : les règles sont donc figées pour toujours.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Construit sur Ethereum. Géré par personne.",
-      "supporting": "Une nouvelle blockchain devrait reconstruire la sécurité et la base de développeurs qu’Ethereum possède déjà, et aurait besoin d’un nouveau token alors que BSO est déjà entièrement distribué. Bitsocial Chain est donc conçue comme un Ethereum L2 sans opérateur : chaque action est une simple transaction Ethereum envoyée à une adresse que personne ne contrôle, et n’importe qui peut faire tourner un nœud qui dérive le même état à partir de l’historique d’Ethereum. Il n’y a aucune entreprise à mettre sous pression, ni aucun interrupteur à actionner.",
+      "supporting": "Une nouvelle blockchain devrait reconstruire la sécurité et la base de développeurs qu’Ethereum possède déjà, et aurait besoin d’un nouveau token alors que BSO est déjà entièrement distribué. Ethereum lui-même est trop lent et trop coûteux pour les pourboires et les échanges, et sur <designLink>un L2 partagé</designLink>, BSO ne serait qu’un token de plus soumis au gas, au séquençage et aux règles de mise à niveau de quelqu’un d’autre. Bitsocial Chain est donc conçue comme son propre Ethereum L2 sans opérateur : chaque action est une simple transaction Ethereum envoyée à une adresse que personne ne contrôle, et n’importe qui peut faire tourner un nœud qui dérive le même état à partir de l’historique d’Ethereum. Il n’y a aucune entreprise à mettre sous pression, ni aucun interrupteur à actionner.",
       "locks": {
         "noSequencer": {
           "label": "Pas de séquenceur nécessaire",
@@ -236,13 +253,17 @@
         "eyebrow": "Pourquoi une chaîne",
         "question": "Pourquoi un réseau social peer-to-peer a-t-il besoin d’une chaîne ?"
       },
+      "whyBso": {
+        "eyebrow": "Pourquoi BSO",
+        "question": "Pourquoi BSO ? Pourquoi ne pas simplement utiliser l’ETH ?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Quelle est la tokenomics de BSO ? Qui l’a reçu ?"
       },
       "unstoppable": {
         "eyebrow": "Imparable",
-        "question": "Pourquoi un Ethereum L2 ? Qui le gère ?"
+        "question": "Pourquoi son propre Ethereum L2 ? Qui le gère ?"
       },
       "bsoNames": {
         "eyebrow": "Noms BSO",

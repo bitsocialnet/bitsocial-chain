@@ -71,6 +71,23 @@
       "caption": "Lanțul este opțional. Rețeaua socială nu este.",
       "quote": "O rețea socială descentralizată are nevoie de bani descentralizați."
     },
+    "whyBso": {
+      "title": "Deținut de utilizatori, nu de investitori.",
+      "supporting": "Nicio companie nu deține Bitsocial, așa că nu existau acțiuni de împărțit. Ca să-i recompensezi pe primii utilizatori în ETH, ar fi trebuit mai întâi să-l strângi, iar strângerea lui înseamnă investitori, un acționariat și o companie în centrul unei rețele gândite să nu aibă niciuna. Tokenul propriu al unei rețele este singura cale de a le da proprietatea celor care o folosesc, de aceea BSO a fost dat gratuit, fără presale și fără alocare pentru echipă. Bitsocial Chain este conceput pentru a da acestei proprietăți un rol: BSO ar fi gas-ul, comisioanele arse și moneda comună a tot ce fac aplicațiile Bitsocial on-chain.",
+      "quote": "Nu poți da ETH prin airdrop. Poți doar să-l strângi.",
+      "eth": {
+        "heading": "Recompense în ETH",
+        "raise": "Strânge întâi ETH",
+        "sell": "Vinde participații investitorilor",
+        "owner": "O companie deține rețeaua"
+      },
+      "bso": {
+        "heading": "Recompense în BSO",
+        "giveAway": "Oferă BSO gratuit",
+        "noSale": "Fără presale, fără alocare pentru echipă",
+        "owner": "Utilizatorii dețin rețeaua"
+      }
+    },
     "tokenomics": {
       "title": "Bani sănătoși.",
       "supporting": "BSO este un ERC-20 cu ofertă fixă: 210 milioane, fără inflație, deflaționist prin design. A fost dat gratuit în 2022 prin trei airdrop-uri și recompense din liquidity mining, fără presale și fără alocare pentru echipă. Contractul său este imuabil și fără administrator, deci regulile sunt fixe pentru totdeauna.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Construit pe Ethereum. Condus de nimeni.",
-      "supporting": "Un blockchain nou ar reconstrui securitatea și baza de dezvoltatori pe care Ethereum le are deja și ar avea nevoie de un token nou, când BSO este deja distribuit integral. Așadar, Bitsocial Chain este conceput ca un Ethereum L2 fără operator: fiecare acțiune este o simplă tranzacție Ethereum trimisă către o adresă pe care nu o controlează nimeni, iar oricine poate rula un nod care derivă aceeași stare din istoricul Ethereum. Nu există nicio companie asupra căreia să se poată face presiuni și niciun întrerupător de acționat.",
+      "supporting": "Un blockchain nou ar reconstrui securitatea și baza de dezvoltatori pe care Ethereum le are deja și ar avea nevoie de un token nou, când BSO este deja distribuit integral. Ethereum în sine este prea lent și prea scump pentru bacșișuri și tranzacționare, iar pe <designLink>un L2 partajat</designLink> BSO ar fi doar încă un token, supus gas-ului, sequencing-ului și regulilor de actualizare ale altcuiva. Așadar, Bitsocial Chain este conceput ca un Ethereum L2 propriu, fără operator: fiecare acțiune este o simplă tranzacție Ethereum trimisă către o adresă pe care nu o controlează nimeni, iar oricine poate rula un nod care derivă aceeași stare din istoricul Ethereum. Nu există nicio companie asupra căreia să se poată face presiuni și niciun întrerupător de acționat.",
       "locks": {
         "noSequencer": {
           "label": "Nu e nevoie de sequencer",
@@ -236,13 +253,17 @@
         "eyebrow": "De ce un lanț",
         "question": "De ce are nevoie o rețea socială peer-to-peer de un lanț?"
       },
+      "whyBso": {
+        "eyebrow": "De ce BSO",
+        "question": "De ce BSO? De ce nu pur și simplu ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Care este tokenomics-ul BSO? Cine l-a primit?"
       },
       "unstoppable": {
         "eyebrow": "De neoprit",
-        "question": "De ce un Ethereum L2? Cine îl rulează?"
+        "question": "De ce un Ethereum L2 propriu? Cine îl rulează?"
       },
       "bsoNames": {
         "eyebrow": "Nume BSO",

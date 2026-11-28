@@ -71,6 +71,23 @@
       "caption": "Kjeden er valgfri. Det sosiale nettverket er det ikke.",
       "quote": "Et desentralisert sosialt nettverk trenger desentraliserte penger."
     },
+    "whyBso": {
+      "title": "Eid av brukerne, ikke av investorene.",
+      "supporting": "Ikke noe selskap eier Bitsocial, så det fantes ingen aksjer å dele ut. Å belønne tidlige brukere i ETH ville betydd å hente inn pengene først, og å hente inn kapital betyr investorer, en aksjeeierbok og et selskap midt i et nettverk som er ment å klare seg uten. Et nettverks egen token er den eneste måten å gi eierskapet til dem som bruker det, så BSO ble gitt bort, uten forhåndssalg og uten teamandel. Bitsocial Chain er designet for å gi dette eierskapet en jobb: BSO ville vært gassen, de brente avgiftene og de felles pengene for alt Bitsocial-apper gjør on-chain.",
+      "quote": "Du kan ikke airdroppe ETH. Du kan bare hente den inn.",
+      "eth": {
+        "heading": "Belønning i ETH",
+        "raise": "Hent inn ETH først",
+        "sell": "Selg andeler til investorer",
+        "owner": "Et selskap eier nettverket"
+      },
+      "bso": {
+        "heading": "Belønning i BSO",
+        "giveAway": "Gi bort BSO",
+        "noSale": "Ingen forhåndssalg, ingen teamandel",
+        "owner": "Brukerne eier nettverket"
+      }
+    },
     "tokenomics": {
       "title": "Sunne penger.",
       "supporting": "BSO er en ERC-20 med fast tilbud: 210 millioner, ingen inflasjon, deflasjonær ved design. Den ble gitt bort i 2022 gjennom tre airdrops og belønninger fra likviditetsmining, uten forhåndssalg og uten teamandel. Kontrakten er uforanderlig og uten admin, så reglene er faste for alltid.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Bygget på Ethereum. Drevet av ingen.",
-      "supporting": "En ny blokkjede ville gjenoppbygd sikkerheten og utviklerbasen Ethereum allerede har, og ville trengt en ny token når BSO allerede er fullt distribuert. Derfor er Bitsocial Chain designet som en Ethereum L2 uten operatør: hver handling er en vanlig Ethereum-transaksjon sendt til en adresse ingen kontrollerer, og hvem som helst kan kjøre en node som utleder den samme tilstanden fra Ethereums historikk. Det finnes ikke noe selskap å presse og ingen bryter å slå av.",
+      "supporting": "En ny blokkjede ville gjenoppbygd sikkerheten og utviklerbasen Ethereum allerede har, og ville trengt en ny token når BSO allerede er fullt distribuert. Ethereum i seg selv er for tregt og dyrt til tips og handel, og på <designLink>en delt L2</designLink> ville BSO bare vært enda en token, underlagt noen andres gass, sequencing og oppgraderingsregler. Derfor er Bitsocial Chain designet som en egen Ethereum L2 uten operatør: hver handling er en vanlig Ethereum-transaksjon sendt til en adresse ingen kontrollerer, og hvem som helst kan kjøre en node som utleder den samme tilstanden fra Ethereums historikk. Det finnes ikke noe selskap å presse og ingen bryter å slå av.",
       "locks": {
         "noSequencer": {
           "label": "Ingen sequencer nødvendig",
@@ -236,13 +253,17 @@
         "eyebrow": "Hvorfor en kjede",
         "question": "Hvorfor trenger et peer-to-peer sosialt nettverk en kjede?"
       },
+      "whyBso": {
+        "eyebrow": "Hvorfor BSO",
+        "question": "Hvorfor BSO? Hvorfor ikke bare bruke ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Hva er BSOs tokenomics? Hvem fikk den?"
       },
       "unstoppable": {
         "eyebrow": "Ustoppelig",
-        "question": "Hvorfor en Ethereum L2? Hvem driver den?"
+        "question": "Hvorfor en egen Ethereum L2? Hvem driver den?"
       },
       "bsoNames": {
         "eyebrow": "BSO-navn",

@@ -71,6 +71,23 @@
       "caption": "Blockchain je volitelný. Sociální síť ne.",
       "quote": "Decentralizovaná sociální síť potřebuje decentralizované peníze."
     },
+    "whyBso": {
+      "title": "Patří uživatelům, ne investorům.",
+      "supporting": "Bitsocial nevlastní žádná společnost, takže nebyly žádné akcie, které by šlo rozdat. Odměnit první uživatele v ETH by znamenalo nejdřív na to vybrat peníze a vybírat peníze znamená investory, vlastnickou strukturu a společnost uprostřed sítě, která žádnou mít neměla. Vlastní token sítě je jediný způsob, jak předat vlastnictví lidem, kteří ji používají, a proto byl BSO rozdán zdarma, bez předprodeje a bez podílu pro tým. Bitsocial Chain je navržen tak, aby toto vlastnictví dostalo skutečnou úlohu: BSO by sloužil jako gas, spalované poplatky a společné peníze všeho, co aplikace Bitsocial dělají on-chain.",
+      "quote": "ETH nelze rozdat airdropem. Lze ho jen získat od investorů.",
+      "eth": {
+        "heading": "Odměny v ETH",
+        "raise": "Nejdřív získat ETH",
+        "sell": "Prodat podíly investorům",
+        "owner": "Síť patří společnosti"
+      },
+      "bso": {
+        "heading": "Odměny v BSO",
+        "giveAway": "Rozdat BSO",
+        "noSale": "Bez předprodeje, bez podílu pro tým",
+        "owner": "Síť patří uživatelům"
+      }
+    },
     "tokenomics": {
       "title": "Zdravé peníze.",
       "supporting": "BSO je ERC-20 s pevnou nabídkou: 210 milionů, žádná inflace, záměrně deflační. V roce 2022 byl rozdán prostřednictvím tří airdropů a odměn z liquidity miningu, bez předprodeje a bez podílu pro tým. Jeho kontrakt je neměnný a bez správce, takže pravidla jsou navždy pevná.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Postaveno na Ethereum. Nikým neřízeno.",
-      "supporting": "Nový blockchain by musel znovu budovat bezpečnost a základnu vývojářů, které Ethereum už má, a potřeboval by nový token, přestože BSO je už plně distribuován. Proto je Bitsocial Chain navržen jako Ethereum L2 bez provozovatele: každá akce je obyčejná transakce na Ethereum odeslaná na adresu, kterou nikdo neovládá, a kdokoli může spustit uzel, který odvodí stejný stav z historie Ethereum. Není tu žádná společnost, na kterou by šlo tlačit, a žádný vypínač, který by šlo přepnout.",
+      "supporting": "Nový blockchain by musel znovu budovat bezpečnost a základnu vývojářů, které Ethereum už má, a potřeboval by nový token, přestože BSO je už plně distribuován. Samotné Ethereum je na spropitné a obchodování příliš pomalé a drahé a na <designLink>sdíleném L2</designLink> by BSO byl jen dalším tokenem, který se řídí cizím gasem, sequencingem a pravidly pro upgrady. Proto je Bitsocial Chain navržen jako vlastní Ethereum L2 bez provozovatele: každá akce je obyčejná transakce na Ethereum odeslaná na adresu, kterou nikdo neovládá, a kdokoli může spustit uzel, který odvodí stejný stav z historie Ethereum. Není tu žádná společnost, na kterou by šlo tlačit, a žádný vypínač, který by šlo přepnout.",
       "locks": {
         "noSequencer": {
           "label": "Sequencer není potřeba",
@@ -236,13 +253,17 @@
         "eyebrow": "Proč blockchain",
         "question": "Proč peer-to-peer sociální síť potřebuje blockchain?"
       },
+      "whyBso": {
+        "eyebrow": "Proč BSO",
+        "question": "Proč BSO? Proč prostě nepoužít ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomika",
         "question": "Jaká je tokenomika BSO? Kdo ho dostal?"
       },
       "unstoppable": {
         "eyebrow": "Nezastavitelné",
-        "question": "Proč Ethereum L2? Kdo ho provozuje?"
+        "question": "Proč vlastní Ethereum L2? Kdo ho provozuje?"
       },
       "bsoNames": {
         "eyebrow": "Jména BSO",

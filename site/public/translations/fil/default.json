@@ -71,6 +71,23 @@
       "caption": "Opsyonal ang chain. Hindi ang social network.",
       "quote": "Kailangan ng isang desentralisadong social network ng desentralisadong pera."
     },
+    "whyBso": {
+      "title": "Pag-aari ng mga user nito, hindi ng mga investor.",
+      "supporting": "Walang kumpanyang nagmamay-ari ng Bitsocial, kaya walang share na maipamimigay. Kung ETH ang ipinang-reward sa mga unang user, kinailangan sanang lumikom muna nito, at ang paglikom nito ay nangangahulugan ng mga investor, isang talaan ng mga shareholder at isang kumpanya sa gitna ng isang network na sadyang walang kumpanya. Ang sariling token ng isang network ang tanging paraan para maibigay ang pagmamay-ari sa mga taong gumagamit nito, kaya ipinamigay ang BSO, nang walang presale at walang alokasyon para sa team. Idinisenyo ang Bitsocial Chain para bigyan ng trabaho ang pagmamay-aring iyon: ang BSO ang magiging gas, ang mga bayaring sinusunog at ang pinagsasaluhang pera ng lahat ng ginagawa ng mga Bitsocial app on-chain.",
+      "quote": "Hindi mo maa-airdrop ang ETH. Malilikom mo lang ito.",
+      "eth": {
+        "heading": "Reward sa ETH",
+        "raise": "Lumikom muna ng ETH",
+        "sell": "Magbenta ng share sa mga investor",
+        "owner": "Kumpanya ang may-ari ng network"
+      },
+      "bso": {
+        "heading": "Reward sa BSO",
+        "giveAway": "Ipamigay ang BSO",
+        "noSale": "Walang presale, walang alokasyon para sa team",
+        "owner": "Mga user ang may-ari ng network"
+      }
+    },
     "tokenomics": {
       "title": "Matatag na pera.",
       "supporting": "Ang BSO ay isang ERC-20 na may nakapirming supply: 210 milyon, walang inflation, deflationary ayon sa disenyo. Ipinamigay ito noong 2022 sa pamamagitan ng tatlong airdrop at mga liquidity-mining reward, nang walang presale at walang alokasyon para sa team. Immutable at walang admin ang kontrata nito, kaya nakapirmi na magpakailanman ang mga patakaran.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Itinayo sa Ethereum. Walang nagpapatakbo.",
-      "supporting": "Ang isang bagong blockchain ay muling bubuo ng seguridad at developer base na mayroon na ang Ethereum, at mangangailangan ng bagong token gayong ganap nang naipamahagi ang BSO. Kaya idinisenyo ang Bitsocial Chain bilang isang Ethereum L2 na walang operator: bawat aksyon ay isang simpleng Ethereum transaction na ipinapadala sa isang address na walang kumokontrol, at kahit sino ay puwedeng magpatakbo ng node na naghahango ng parehong state mula sa kasaysayan ng Ethereum. Walang kumpanyang mapipilit at walang switch na ii-flip.",
+      "supporting": "Ang isang bagong blockchain ay muling bubuo ng seguridad at developer base na mayroon na ang Ethereum, at mangangailangan ng bagong token gayong ganap nang naipamahagi ang BSO. Masyadong mabagal at mahal ang Ethereum mismo para sa tipping at trading, at sa <designLink>isang shared L2</designLink>, magiging isa na namang token ang BSO na sakop ng gas, sequencing at mga patakaran sa upgrade ng iba. Kaya idinisenyo ang Bitsocial Chain bilang sarili nitong Ethereum L2 na walang operator: bawat aksyon ay isang simpleng Ethereum transaction na ipinapadala sa isang address na walang kumokontrol, at kahit sino ay puwedeng magpatakbo ng node na naghahango ng parehong state mula sa kasaysayan ng Ethereum. Walang kumpanyang mapipilit at walang switch na ii-flip.",
       "locks": {
         "noSequencer": {
           "label": "Walang kailangang sequencer",
@@ -236,13 +253,17 @@
         "eyebrow": "Bakit Chain",
         "question": "Bakit kailangan ng chain ng isang peer-to-peer na social network?"
       },
+      "whyBso": {
+        "eyebrow": "Bakit BSO",
+        "question": "Bakit BSO? Bakit hindi na lang gamitin ang ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Ano ang tokenomics ng BSO? Sino ang nakakuha nito?"
       },
       "unstoppable": {
         "eyebrow": "Hindi Mapipigilan",
-        "question": "Bakit isang Ethereum L2? Sino ang nagpapatakbo nito?"
+        "question": "Bakit sariling Ethereum L2? Sino ang nagpapatakbo nito?"
       },
       "bsoNames": {
         "eyebrow": "Mga BSO Name",
