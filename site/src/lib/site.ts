@@ -35,6 +35,10 @@ export const STATS_SITE_URL = "https://stats.bitsocial.net" as const;
 
 export const PROOF_OF_CONCEPT_URL = "https://github.com/bitsocialnet/bitsocial-chain" as const;
 
+/** The design notes' case for a dedicated L2 over Ethereum L1 or a shared L2. */
+export const OWN_L2_RATIONALE_URL =
+  `${PROOF_OF_CONCEPT_URL}/blob/master/DESIGN.md#why-its-own-l2` as const;
+
 export const GITHUB_URL = "https://github.com/bitsocialnet" as const;
 
 export const TWITTER_URL = "https://twitter.com/bitsocialnet" as const;

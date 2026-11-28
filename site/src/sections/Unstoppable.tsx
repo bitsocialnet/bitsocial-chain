@@ -1,6 +1,6 @@
 import { FlaskConical } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { PROOF_OF_CONCEPT_URL } from "@/lib/site";
+import { OWN_L2_RATIONALE_URL, PROOF_OF_CONCEPT_URL } from "@/lib/site";
 import Locks from "./Locks";
 import Section from "./Section";
 
@@ -34,7 +34,21 @@ export default function Unstoppable() {
     <Section
       id="unstoppable"
       title={t("sections.unstoppable.title")}
-      supporting={t("sections.unstoppable.supporting")}
+      supporting={
+        <Trans
+          i18nKey="sections.unstoppable.supporting"
+          components={{
+            designLink: (
+              <a
+                className="section-link"
+                href={OWN_L2_RATIONALE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            ),
+          }}
+        />
+      }
     >
       <div className="glass-card spec">
         <Locks locks={locks} />

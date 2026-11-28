@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
  */
 export const SECTION_IDS = [
   "why-a-chain",
+  "why-bso",
   "tokenomics",
   "unstoppable",
   "bso-names",
@@ -32,6 +33,10 @@ export function useSectionCopy(): Record<SectionId, SectionCopy> {
     "why-a-chain": {
       eyebrow: t("faq.entries.whyAChain.eyebrow"),
       question: t("faq.entries.whyAChain.question"),
+    },
+    "why-bso": {
+      eyebrow: t("faq.entries.whyBso.eyebrow"),
+      question: t("faq.entries.whyBso.question"),
     },
     tokenomics: {
       eyebrow: t("faq.entries.tokenomics.eyebrow"),

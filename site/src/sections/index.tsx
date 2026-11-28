@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { SECTION_IDS, type SectionId } from "@/lib/faq";
 import WhyAChain from "./WhyAChain";
+import WhyBso from "./WhyBso";
 import SoundMoney from "./SoundMoney";
 import CommunityMoney from "./CommunityMoney";
 import BsoNames from "./BsoNames";
@@ -13,6 +14,7 @@ import Verify from "./Verify";
 // section, fails to typecheck. Page order comes from the FAQ list.
 const SECTION_COMPONENTS: Record<SectionId, ComponentType> = {
   "why-a-chain": WhyAChain,
+  "why-bso": WhyBso,
   tokenomics: SoundMoney,
   unstoppable: Unstoppable,
   "bso-names": BsoNames,
