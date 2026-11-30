@@ -575,8 +575,8 @@ export default function ClaimSection({
           ? t("names.claim.pickName")
           : mode === "renew"
             ? t("names.claim.renewing", { name })
-            : mode === "record"
-              ? t("names.claim.pointing", { name })
+            : mode === "record" && nameState?.status === "taken"
+              ? t("names.claim.manageUntil", { date: format.date(nameState.expiresAt) })
               : t("names.claim.claiming", { name })}
       </p>
       {wallet && (
@@ -594,8 +594,12 @@ export default function ClaimSection({
 
   return (
     <div id="claim" className="nm-claim">
-      <p className="nm-eyebrow">{t("names.claim.eyebrow")}</p>
-      <h2 className="rl-section-title">{t("names.claim.title")}</h2>
+      <p className="nm-eyebrow">
+        {t(mode === "record" ? "names.claim.manageEyebrow" : "names.claim.eyebrow")}
+      </p>
+      <h2 className="rl-section-title">
+        {mode === "record" ? t("names.claim.manageTitle", { name }) : t("names.claim.title")}
+      </h2>
       {header}
       {elsewhere}
       {renewedNote}
@@ -606,21 +610,22 @@ export default function ClaimSection({
         </p>
       )}
 
-      {mode === "renew" ? (
+      {mode === "record" ? (
+        // The holder's tools, not steps: either can be used at any time, in any order.
+        <>
+          {status("reveal")}
+          <ul className="nm-steps">
+            {recordCard(null)}
+            {renewStep("upcoming", null)}
+          </ul>
+        </>
+      ) : mode === "renew" ? (
         <ol className="nm-steps">{renewStep("current")}</ol>
       ) : (
         <ol className="nm-steps">
           <li
             className="nm-step glass-card"
-            data-state={
-              mode === "register"
-                ? pending
-                  ? "done"
-                  : "current"
-                : mode === "record"
-                  ? "done"
-                  : "upcoming"
-            }
+            data-state={mode === "register" ? (pending ? "done" : "current") : "upcoming"}
           >
             <span className="nm-step-number">01</span>
             <div className="nm-step-body">
@@ -678,10 +683,7 @@ export default function ClaimSection({
             </div>
           </li>
 
-          <li
-            className="nm-step glass-card"
-            data-state={mode === "record" ? "done" : pending ? "current" : "upcoming"}
-          >
+          <li className="nm-step glass-card" data-state={pending ? "current" : "upcoming"}>
             <span className="nm-step-number">02</span>
             <div className="nm-step-body">
               <h3 className="nm-step-title">{t("names.claim.claimTitle")}</h3>
@@ -730,68 +732,69 @@ export default function ClaimSection({
             </div>
           </li>
 
-          <li
-            className="nm-step nm-step-record glass-card"
-            data-state={mode === "record" ? "current" : "upcoming"}
-          >
-            <span className="nm-step-number">03</span>
-            <div className="nm-step-body">
-              <h3 className="nm-step-title">
-                {t(
-                  isProfile ? "names.claim.recordTitleProfile" : "names.claim.recordTitleCommunity",
-                )}
-              </h3>
-              <label htmlFor="nm-record" className="nm-step-text">
-                {t(
-                  isProfile ? "names.claim.recordLabelProfile" : "names.claim.recordLabelCommunity",
-                )}
-              </label>
-              <div className="nm-record-row">
-                <input
-                  id="nm-record"
-                  className="nm-field nm-field-mono"
-                  type="text"
-                  value={recordInput}
-                  onChange={(event) => setRecordDraft({ for: scope, value: event.target.value })}
-                  placeholder="12D3KooW…"
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  disabled={mode !== "record" || busy}
-                  aria-invalid={recordValue !== "" && !recordValid}
-                  aria-describedby="nm-record-hint"
-                />
-                {mode === "record" && (
-                  <button
-                    type="button"
-                    className="nm-button nm-button-primary"
-                    disabled={busy || !recordValid || blocked("record")}
-                    onClick={saveRecord}
-                  >
-                    {t("names.claim.recordAction")}
-                  </button>
-                )}
-              </div>
-              <p id="nm-record-hint" className="nm-step-meta">
-                {recordValue !== "" && !recordValid
-                  ? t("names.claim.recordInvalid")
-                  : mode === "record" && nameState?.status === "taken" && nameState.record
-                    ? t("names.claim.recordCurrent", { record: nameState.record })
-                    : t("names.claim.recordMeta")}
-              </p>
-              {status("record")}
-            </div>
-          </li>
-          {mode === "record" && renewStep("upcoming", "04")}
+          {recordCard("03")}
         </ol>
       )}
     </div>
   );
 
-  function renewStep(state: "current" | "upcoming", number = "01") {
+  function recordCard(number: string | null) {
+    return (
+      <li
+        className="nm-step nm-step-record glass-card"
+        data-state={mode === "record" ? "current" : "upcoming"}
+      >
+        {number && <span className="nm-step-number">{number}</span>}
+        <div className="nm-step-body">
+          <h3 className="nm-step-title">
+            {t(isProfile ? "names.claim.recordTitleProfile" : "names.claim.recordTitleCommunity")}
+          </h3>
+          <label htmlFor="nm-record" className="nm-step-text">
+            {t(isProfile ? "names.claim.recordLabelProfile" : "names.claim.recordLabelCommunity")}
+          </label>
+          <div className="nm-record-row">
+            <input
+              id="nm-record"
+              className="nm-field nm-field-mono"
+              type="text"
+              value={recordInput}
+              onChange={(event) => setRecordDraft({ for: scope, value: event.target.value })}
+              placeholder="12D3KooW…"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              disabled={mode !== "record" || busy}
+              aria-invalid={recordValue !== "" && !recordValid}
+              aria-describedby="nm-record-hint"
+            />
+            {mode === "record" && (
+              <button
+                type="button"
+                className="nm-button nm-button-primary"
+                disabled={busy || !recordValid || blocked("record")}
+                onClick={saveRecord}
+              >
+                {t("names.claim.recordAction")}
+              </button>
+            )}
+          </div>
+          <p id="nm-record-hint" className="nm-step-meta">
+            {recordValue !== "" && !recordValid
+              ? t("names.claim.recordInvalid")
+              : mode === "record" && nameState?.status === "taken" && nameState.record
+                ? t("names.claim.recordCurrent", { record: nameState.record })
+                : t("names.claim.recordMeta")}
+          </p>
+          {status("record")}
+        </div>
+      </li>
+    );
+  }
+
+  function renewStep(state: "current" | "upcoming", number: string | null = "01") {
     return (
       <li className="nm-step glass-card" data-state={state}>
-        <span className="nm-step-number">{number}</span>
+        {number && <span className="nm-step-number">{number}</span>}
         <div className="nm-step-body">
           <h3 className="nm-step-title">{t("names.claim.renewTitle")}</h3>
           <p className="nm-step-text">{t("names.claim.renewBody")}</p>
