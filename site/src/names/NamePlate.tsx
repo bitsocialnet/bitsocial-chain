@@ -62,7 +62,8 @@ export default function NamePlate({
   const shown = name ?? `${query.trim().replace(/\.bso$/i, "") || placeholder}.bso`;
   // A pasted full name already ends in .bso, so the header doesn't add a second one.
   const typedSuffix = /\.bso$/i.test(query.trim());
-  const initial = (label ?? query.trim()).slice(0, 1).toUpperCase() || "?";
+  // The first code point, not the first UTF-16 unit: half an emoji would draw a broken glyph.
+  const initial = ([...(label ?? query.trim())][0] ?? "").toUpperCase() || "?";
   const state = lookup.status === "ready" ? lookup.state : null;
   const owned =
     state?.status === "taken" && account !== null && isAddressEqual(state.owner, account);
