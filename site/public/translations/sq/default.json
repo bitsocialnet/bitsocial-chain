@@ -71,6 +71,23 @@
       "caption": "Zinxhiri është opsional. Rrjeti social nuk është.",
       "quote": "Një rrjet social i decentralizuar ka nevojë për para të decentralizuara."
     },
+    "whyBso": {
+      "title": "Në pronësi të përdoruesve, jo të investitorëve.",
+      "supporting": "Asnjë kompani nuk e zotëron Bitsocial, ndaj nuk kishte aksione për të shpërndarë. Shpërblimi i përdoruesve të parë në ETH do të kërkonte që ETH të mblidhej më parë, dhe mbledhja e tij do të thotë investitorë, një regjistër aksionarësh dhe një kompani në qendër të një rrjeti që është menduar të mos ketë asnjë. Tokeni i vetë rrjetit është mënyra e vetme për t'ua dhënë pronësinë njerëzve që e përdorin, ndaj BSO u shpërnda falas, pa presale dhe pa alokim për ekipin. Bitsocial Chain është projektuar për t'i dhënë kësaj pronësie një funksion: BSO do të ishte gas-i, tarifat e djegura dhe paraja e përbashkët e gjithçkaje që aplikacionet Bitsocial bëjnë on-chain.",
+      "quote": "Për të bërë airdrop ETH, fillimisht duhet ta mbledhësh.",
+      "eth": {
+        "heading": "Shpërblime në ETH",
+        "raise": "Mblidh fillimisht ETH",
+        "sell": "Shit aksione investitorëve",
+        "owner": "Një kompani zotëron rrjetin"
+      },
+      "bso": {
+        "heading": "Shpërblime në BSO",
+        "giveAway": "Shpërnda BSO falas",
+        "noSale": "Pa presale, pa alokim për ekipin",
+        "owner": "Përdoruesit zotërojnë rrjetin"
+      }
+    },
     "tokenomics": {
       "title": "Para të shëndosha.",
       "supporting": "BSO është një ERC-20 me furnizim të fiksuar: 210 milionë, pa inflacion, deflacionist nga dizajni. U shpërnda falas në vitin 2022 përmes tre airdrop-eve dhe shpërblimeve nga liquidity mining, pa presale dhe pa alokim për ekipin. Kontrata e tij është e pandryshueshme dhe pa administrator, prandaj rregullat janë të fiksuara përgjithmonë.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Ndërtuar mbi Ethereum. Drejtuar nga askush.",
-      "supporting": "Një blockchain i ri do të rindërtonte sigurinë dhe bazën e zhvilluesve që Ethereum i ka tashmë, dhe do të kishte nevojë për një token të ri kur BSO është tashmë plotësisht i shpërndarë. Prandaj Bitsocial Chain është projektuar si një Ethereum L2 pa operator: çdo veprim është një transaksion i thjeshtë Ethereum i dërguar te një adresë që nuk e kontrollon askush, dhe kushdo mund të ekzekutojë një nyje që nxjerr të njëjtën gjendje nga historiku i Ethereum. Nuk ka kompani për t'i bërë presion dhe asnjë ndërprerës për ta fikur.",
+      "supporting": "Një blockchain i ri do të rindërtonte sigurinë dhe bazën e zhvilluesve që Ethereum i ka tashmë, dhe do të kishte nevojë për një token të ri kur BSO është tashmë plotësisht i shpërndarë. Vetë Ethereum është shumë i ngadaltë dhe i shtrenjtë për bakshishe dhe tregtim, dhe në <designLink>një L2 të përbashkët</designLink> BSO do të ishte thjesht edhe një token, nën gas-in, sekuencimin dhe rregullat e përditësimit të dikujt tjetër. Prandaj Bitsocial Chain është projektuar si një Ethereum L2 më vete, pa operator: çdo veprim është një transaksion i thjeshtë Ethereum i dërguar te një adresë që nuk e kontrollon askush, dhe kushdo mund të ekzekutojë një nyje që nxjerr të njëjtën gjendje nga historiku i Ethereum. Nuk ka kompani për t'i bërë presion dhe asnjë ndërprerës për ta fikur.",
       "locks": {
         "noSequencer": {
           "label": "Nuk nevojitet sequencer",
@@ -236,13 +253,17 @@
         "eyebrow": "Pse një zinxhir",
         "question": "Pse ka nevojë një rrjet social peer-to-peer për një zinxhir?"
       },
+      "whyBso": {
+        "eyebrow": "Pse BSO",
+        "question": "Pse BSO? Pse të mos përdoret thjesht ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Si duket tokenomics i BSO? Kush e mori?"
       },
       "unstoppable": {
         "eyebrow": "I pandalshëm",
-        "question": "Pse një Ethereum L2? Kush e drejton?"
+        "question": "Pse një Ethereum L2 më vete? Kush e drejton?"
       },
       "bsoNames": {
         "eyebrow": "Emrat BSO",

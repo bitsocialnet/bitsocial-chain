@@ -12,6 +12,8 @@
     "build:profile": "vite build --mode profiling",
     "typecheck": "tsgo --noEmit --project tsconfig.json",
     "test": "node --test scripts/__tests__/*.node-test.mjs",
+    "llms": "node scripts/generate-llms-files.mjs",
+    "llms:check": "node scripts/generate-llms-files.mjs --check",
     "rich-list:snapshot": "node scripts/generate-bso-holders.mjs",
     "rich-list:history": "node scripts/generate-bso-holder-history.mjs",
     "chart:snapshot": "node scripts/generate-bso-price-history.mjs",

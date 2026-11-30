@@ -21,6 +21,7 @@ Instructions for agents working on the Bitsocial Chain landing site in `site/`. 
 - Do not use `useEffect` to synchronize state that can be derived during render.
 - Preserve `prefers-reduced-motion` fallbacks when adding or changing animation.
 - All copy goes through i18next in `public/translations/{lang}/default.json`; English is the source.
+- After changing English copy, section structure, or the root `README.md`, run `corepack yarn llms` and commit `public/llms.txt` and `public/llms-full.txt`. `corepack yarn test` fails while either file is out of date, which happens when the change touches what they index: the page description, the hero, each section's eyebrow, FAQ question, headline and supporting text, and the README. See the LLM Indexes section of [README.md](README.md).
 - Add comments only for non-obvious reasoning, constraints, or tradeoffs.
 
 ## Verification

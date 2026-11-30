@@ -409,6 +409,102 @@
 }
 
 /* ============================================================
+   Why BSO — two ways to reward early users, stacked as lanes
+   in one card so the section does not read as a second copy
+   of the #why-a-chain pair right above it.
+   ============================================================ */
+.paths {
+  display: flex;
+  flex-direction: column;
+  max-width: 46rem;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: start;
+  border-radius: var(--radius);
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+/* A border rather than a gap over a line-colored background, which would show
+   through the translucent card. */
+.path + .path {
+  border-top: 1px solid var(--line);
+}
+
+.path-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.path-bso .path-head {
+  color: var(--signal);
+}
+
+.path-steps {
+  --path-gap: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--path-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  text-wrap: balance;
+}
+
+.path-bso .path-step {
+  color: var(--ink);
+  border-color: var(--signal);
+}
+
+.path-bso .path-step:last-child {
+  box-shadow: var(--glow-box);
+}
+
+/* The chevron between steps is drawn in CSS rather than as an icon so every step
+   stays a plain <li>; it sits centered in the gap and turns with the reading
+   direction, and points down once the steps stack. */
+.path-step + .path-step::before {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--path-gap) / -2);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 1.5px solid var(--ink-faint);
+  border-right: 1.5px solid var(--ink-faint);
+  transform: translate(-70%, -50%) rotate(45deg);
+  content: "";
+}
+
+[dir="rtl"] .path-step + .path-step::before {
+  right: calc(var(--path-gap) / -2);
+  left: auto;
+  transform: translate(70%, -50%) rotate(225deg);
+}
+
+/* ============================================================
    Settlement layer — community L3s settling to BSO
    ============================================================ */
 .stack-tree {
@@ -904,6 +1000,19 @@
 
   .premise-joint {
     padding: 0.2rem 0;
+  }
+
+  .path-steps {
+    --path-gap: 1.3rem;
+    grid-template-columns: 1fr;
+  }
+
+  .path-step + .path-step::before,
+  [dir="rtl"] .path-step + .path-step::before {
+    top: calc(var(--path-gap) / -2);
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -70%) rotate(135deg);
   }
 
   .bso-connector {

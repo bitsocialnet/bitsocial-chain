@@ -1,13 +1,14 @@
 name: Site checks
 
-# The landing site in site/ is a standalone Yarn project, so only changes under it run these checks.
+# The landing site in site/ is a standalone Yarn project, so only changes under it run these checks,
+# plus the root README.md, which site/public/llms-full.txt inlines.
 on:
   pull_request:
     branches: [master]
-    paths: ["site/**", ".github/workflows/site-checks.yml"]
+    paths: ["site/**", "README.md", ".github/workflows/site-checks.yml"]
   push:
     branches: [master]
-    paths: ["site/**", ".github/workflows/site-checks.yml"]
+    paths: ["site/**", "README.md", ".github/workflows/site-checks.yml"]
 
 permissions:
   contents: read

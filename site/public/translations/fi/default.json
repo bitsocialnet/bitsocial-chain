@@ -71,6 +71,23 @@
       "caption": "Ketju on valinnainen. Sosiaalinen verkosto ei ole.",
       "quote": "Hajautettu sosiaalinen verkosto tarvitsee hajautettua rahaa."
     },
+    "whyBso": {
+      "title": "Käyttäjiensä omistama, ei sijoittajiensa.",
+      "supporting": "Mikään yritys ei omista Bitsocialia, joten jaettavia osakkeita ei ollut. Varhaisten käyttäjien palkitseminen ETH:lla olisi vaatinut ETH:n keräämistä ensin, ja rahoituksen kerääminen tarkoittaa sijoittajia, osakasluetteloa ja yritystä keskellä verkostoa, jonka on tarkoitus toimia ilman sellaista. Verkoston oma token on ainoa tapa antaa omistajuus niille, jotka sitä käyttävät, joten BSO jaettiin ilmaiseksi, ilman ennakkomyyntiä ja ilman tiimin osuutta. Bitsocial Chain on suunniteltu antamaan tälle omistajuudelle tehtävä: BSO olisi gas, poltetut maksut ja yhteinen raha kaikessa, mitä Bitsocial-sovellukset tekevät on-chain.",
+      "quote": "Jotta ETH:ta voi jakaa airdropilla, se on ensin kerättävä.",
+      "eth": {
+        "heading": "Palkkiot ETH:na",
+        "raise": "Kerää ensin ETH:ta",
+        "sell": "Myy osuuksia sijoittajille",
+        "owner": "Yritys omistaa verkoston"
+      },
+      "bso": {
+        "heading": "Palkkiot BSO:na",
+        "giveAway": "Jaa BSO ilmaiseksi",
+        "noSale": "Ei ennakkomyyntiä, ei tiimin osuutta",
+        "owner": "Käyttäjät omistavat verkoston"
+      }
+    },
     "tokenomics": {
       "title": "Vankkaa rahaa.",
       "supporting": "BSO on kiinteän tarjonnan ERC-20-token: 210 miljoonaa, ei inflaatiota, suunnitellusti deflatorinen. Se jaettiin vuonna 2022 kolmella airdropilla ja likviditeettilouhinnan palkkioina, ilman ennakkomyyntiä ja ilman tiimin osuutta. Sen älysopimus on muuttumaton ja ylläpitäjätön, joten säännöt ovat lukitut ikuisesti.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Rakennettu Ethereumin päälle. Ei kenenkään ylläpitämä.",
-      "supporting": "Uusi lohkoketju rakentaisi uudelleen sen tietoturvan ja kehittäjäkannan, joka Ethereumilla jo on, ja tarvitsisi uuden tokenin, vaikka BSO on jo kokonaan jaettu. Siksi Bitsocial Chain on suunniteltu Ethereum L2:ksi ilman operaattoria: jokainen toiminto on tavallinen Ethereum-transaktio, joka lähetetään osoitteeseen, jota kukaan ei hallitse, ja kuka tahansa voi ajaa solmua, joka johtaa saman tilan Ethereumin historiasta. Ei ole yritystä, johon voisi kohdistaa painetta, eikä kytkintä, jota voisi kääntää.",
+      "supporting": "Uusi lohkoketju rakentaisi uudelleen sen tietoturvan ja kehittäjäkannan, joka Ethereumilla jo on, ja tarvitsisi uuden tokenin, vaikka BSO on jo kokonaan jaettu. Ethereum itse on liian hidas ja kallis tippeihin ja kaupankäyntiin, ja <designLink>yhteisellä L2:lla</designLink> BSO olisi vain yksi token lisää, jonkun toisen gas-, sequencing- ja päivityssääntöjen alaisena. Siksi Bitsocial Chain on suunniteltu omaksi Ethereum L2:ksi ilman operaattoria: jokainen toiminto on tavallinen Ethereum-transaktio, joka lähetetään osoitteeseen, jota kukaan ei hallitse, ja kuka tahansa voi ajaa solmua, joka johtaa saman tilan Ethereumin historiasta. Ei ole yritystä, johon voisi kohdistaa painetta, eikä kytkintä, jota voisi kääntää.",
       "locks": {
         "noSequencer": {
           "label": "Sequenceria ei tarvita",
@@ -236,13 +253,17 @@
         "eyebrow": "Miksi ketju",
         "question": "Miksi peer-to-peer-sosiaalinen verkosto tarvitsee ketjun?"
       },
+      "whyBso": {
+        "eyebrow": "Miksi BSO",
+        "question": "Miksi BSO? Miksei vain käytetä ETH:ta?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomiikka",
         "question": "Mikä on BSO:n tokenomiikka? Kuka sen sai?"
       },
       "unstoppable": {
         "eyebrow": "Pysäyttämätön",
-        "question": "Miksi Ethereum L2? Kuka sitä ylläpitää?"
+        "question": "Miksi oma Ethereum L2? Kuka sitä ylläpitää?"
       },
       "bsoNames": {
         "eyebrow": "BSO-nimet",

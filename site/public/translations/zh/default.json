@@ -71,6 +71,23 @@
       "caption": "链是可选的，社交网络却不是。",
       "quote": "去中心化的社交网络需要去中心化的货币。"
     },
+    "whyBso": {
+      "title": "归用户所有，而非投资人。",
+      "supporting": "Bitsocial 不属于任何公司，所以也没有股份可以分发。要用 ETH 奖励早期用户，就得先融资筹到 ETH，而融资意味着投资人、股权结构表，以及在一个本不该有公司的网络中间横插一家公司。网络自己的代币是把所有权交到使用者手中的唯一方式，所以 BSO 被免费分发，没有预售，也没有团队分配。Bitsocial Chain 的设计初衷，就是让这份所有权真正派上用场：BSO 将成为 Bitsocial 应用一切链上活动的 gas、被销毁的手续费和共同货币。",
+      "quote": "想空投 ETH，得先融资。",
+      "eth": {
+        "heading": "以 ETH 奖励",
+        "raise": "先融资筹集 ETH",
+        "sell": "向投资人出售股份",
+        "owner": "公司拥有网络"
+      },
+      "bso": {
+        "heading": "以 BSO 奖励",
+        "giveAway": "免费分发 BSO",
+        "noSale": "无预售，无团队分配",
+        "owner": "用户拥有网络"
+      }
+    },
     "tokenomics": {
       "title": "健全货币。",
       "supporting": "BSO 是固定供应量的 ERC-20 代币：2.1 亿枚，没有通胀，设计上即为通缩。它于 2022 年通过三轮空投和流动性挖矿奖励免费分发，没有预售，也没有团队分配。其合约不可变且没有管理员，因此规则永远固定。",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "建在 Ethereum 上，无人运营。",
-      "supporting": "一条新的区块链需要重建 Ethereum 已有的安全性和开发者基础，而且在 BSO 已经完全分发的情况下，还需要一种新代币。因此，Bitsocial Chain 被设计为没有运营者的 Ethereum L2：每一个操作都是一笔普通的 Ethereum 交易，发送到一个无人控制的地址，任何人都可以运行节点，从 Ethereum 的历史中推导出相同的状态。没有可以施压的公司，也没有可以拨动的开关。",
+      "supporting": "一条新的区块链需要重建 Ethereum 已有的安全性和开发者基础，而且在 BSO 已经完全分发的情况下，还需要一种新代币。Ethereum 本身用于打赏和交易太慢、太贵；而在<designLink>共享 L2</designLink> 上，BSO 只会是又一个受制于他人 gas、排序和升级规则的代币。因此，Bitsocial Chain 被设计为没有运营者的专属 Ethereum L2：每一个操作都是一笔普通的 Ethereum 交易，发送到一个无人控制的地址，任何人都可以运行节点，从 Ethereum 的历史中推导出相同的状态。没有可以施压的公司，也没有可以拨动的开关。",
       "locks": {
         "noSequencer": {
           "label": "无需排序器",
@@ -236,13 +253,17 @@
         "eyebrow": "为什么需要链",
         "question": "点对点社交网络为什么需要一条链？"
       },
+      "whyBso": {
+        "eyebrow": "为什么是 BSO",
+        "question": "为什么是 BSO？为什么不直接用 ETH？"
+      },
       "tokenomics": {
         "eyebrow": "代币经济学",
         "question": "BSO 的代币经济学是怎样的？谁得到了它？"
       },
       "unstoppable": {
         "eyebrow": "不可阻挡",
-        "question": "为什么是 Ethereum L2？谁来运营它？"
+        "question": "为什么是专属的 Ethereum L2？谁来运营它？"
       },
       "bsoNames": {
         "eyebrow": "BSO 名称",

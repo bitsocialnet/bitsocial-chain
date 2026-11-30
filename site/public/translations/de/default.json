@@ -71,6 +71,23 @@
       "caption": "Die Chain ist optional. Das soziale Netzwerk ist es nicht.",
       "quote": "Ein dezentralisiertes soziales Netzwerk braucht dezentralisiertes Geld."
     },
+    "whyBso": {
+      "title": "Im Besitz der Nutzer, nicht der Investoren.",
+      "supporting": "Bitsocial gehört keinem Unternehmen, also gab es auch keine Anteile zu verteilen. Frühe Nutzer in ETH zu belohnen, hätte bedeutet, dieses ETH erst einzusammeln, und Geld einsammeln heißt Investoren, eine Cap Table und ein Unternehmen mitten in einem Netzwerk, das gerade keines haben soll. Nur mit einem eigenen Token kann ein Netzwerk das Eigentum an die Menschen übergeben, die es nutzen, deshalb wurde BSO verschenkt, ohne Presale und ohne Team-Anteil. Bitsocial Chain ist dafür konzipiert, diesem Eigentum eine Aufgabe zu geben: BSO wäre das Gas, die verbrannten Gebühren und das gemeinsame Geld für alles, was Bitsocial-Apps on-chain tun.",
+      "quote": "Um ETH zu airdroppen, muss man es erst einsammeln.",
+      "eth": {
+        "heading": "Belohnung in ETH",
+        "raise": "Erst ETH einsammeln",
+        "sell": "Anteile an Investoren verkaufen",
+        "owner": "Ein Unternehmen besitzt das Netzwerk"
+      },
+      "bso": {
+        "heading": "Belohnung in BSO",
+        "giveAway": "BSO verschenken",
+        "noSale": "Kein Presale, kein Team-Anteil",
+        "owner": "Die Nutzer besitzen das Netzwerk"
+      }
+    },
     "tokenomics": {
       "title": "Solides Geld.",
       "supporting": "BSO ist ein ERC-20 mit fester Gesamtmenge: 210 Millionen, keine Inflation, von Grund auf deflationär. Die Tokens wurden 2022 über drei Airdrops und Liquidity-Mining-Belohnungen verschenkt, ohne Presale und ohne Team-Anteil. Der Contract ist unveränderlich und adminlos, daher stehen die Regeln für immer fest.",
@@ -113,7 +130,7 @@
     },
     "unstoppable": {
       "title": "Auf Ethereum gebaut. Von niemandem betrieben.",
-      "supporting": "Eine neue Blockchain müsste die Sicherheit und die Entwicklerbasis, die Ethereum schon hat, neu aufbauen und bräuchte einen neuen Token, obwohl BSO bereits vollständig verteilt ist. Deshalb ist Bitsocial Chain als Ethereum-L2 ohne Betreiber konzipiert: Jede Aktion ist eine gewöhnliche Ethereum-Transaktion an eine Adresse, die niemand kontrolliert, und jeder kann einen Knoten betreiben, der denselben Zustand aus der Ethereum-Historie ableitet. Es gibt kein Unternehmen, das man unter Druck setzen kann, und keinen Schalter, den man umlegen kann.",
+      "supporting": "Eine neue Blockchain müsste die Sicherheit und die Entwicklerbasis, die Ethereum schon hat, neu aufbauen und bräuchte einen neuen Token, obwohl BSO bereits vollständig verteilt ist. Ethereum selbst ist zu langsam und zu teuer für Trinkgelder und Trading, und auf <designLink>einem gemeinsam genutzten L2</designLink> wäre BSO nur ein Token unter vielen, abhängig von fremdem Gas, fremdem Sequencing und fremden Upgrade-Regeln. Deshalb ist Bitsocial Chain als eigenes Ethereum-L2 ohne Betreiber konzipiert: Jede Aktion ist eine gewöhnliche Ethereum-Transaktion an eine Adresse, die niemand kontrolliert, und jeder kann einen Knoten betreiben, der denselben Zustand aus der Ethereum-Historie ableitet. Es gibt kein Unternehmen, das man unter Druck setzen kann, und keinen Schalter, den man umlegen kann.",
       "locks": {
         "noSequencer": {
           "label": "Kein Sequencer nötig",
@@ -236,13 +253,17 @@
         "eyebrow": "Warum eine Chain",
         "question": "Warum braucht ein soziales Peer-to-Peer-Netzwerk eine Chain?"
       },
+      "whyBso": {
+        "eyebrow": "Warum BSO",
+        "question": "Warum BSO? Warum nicht einfach ETH?"
+      },
       "tokenomics": {
         "eyebrow": "Tokenomics",
         "question": "Wie sind die Tokenomics von BSO? Wer hat BSO bekommen?"
       },
       "unstoppable": {
         "eyebrow": "Unaufhaltsam",
-        "question": "Warum ein Ethereum-L2? Wer betreibt es?"
+        "question": "Warum ein eigenes Ethereum-L2? Wer betreibt es?"
       },
       "bsoNames": {
         "eyebrow": "BSO-Namen",

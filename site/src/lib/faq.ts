@@ -7,10 +7,14 @@ import { useTranslation } from "react-i18next";
  * is only shown in the index.
  *
  * The eyebrow and question of each entry are translated under `faq.entries.<camelId>`, read by
- * `useSectionCopy`; the English source is `chain/public/translations/en/default.json`.
+ * `useSectionCopy`; the English source is `public/translations/en/default.json`.
+ *
+ * `scripts/generate-llms-files.mjs` parses this file as text to build `public/llms.txt`, so keep the
+ * ids double-quoted and each entry shaped as `{ eyebrow: t("key"), question: t("key") }`.
  */
 export const SECTION_IDS = [
   "why-a-chain",
+  "why-bso",
   "tokenomics",
   "unstoppable",
   "bso-names",
@@ -32,6 +36,10 @@ export function useSectionCopy(): Record<SectionId, SectionCopy> {
     "why-a-chain": {
       eyebrow: t("faq.entries.whyAChain.eyebrow"),
       question: t("faq.entries.whyAChain.question"),
+    },
+    "why-bso": {
+      eyebrow: t("faq.entries.whyBso.eyebrow"),
+      question: t("faq.entries.whyBso.question"),
     },
     tokenomics: {
       eyebrow: t("faq.entries.tokenomics.eyebrow"),
