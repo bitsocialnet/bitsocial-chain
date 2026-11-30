@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Gratis for navne i brug",
       "title": "Bruger du allerede et .bso-navn? Det er dit.",
-      "lead": "Indtil nu har apps læst memes.bso fra memes.eth. Ved lanceringen bliver hvert .eth-navn med en bitsocial-record, undernavne inklusive, airdroppet som det samme .bso-navn til den wallet, der ejer det, med den samme record og det første år betalt. Når dit navn er registreret, er der intet at claime og intet at betale. Hvis airdroppet går i stå, åbner registreringen alligevel for alle syv dage efter udrulningen, så tjek dit navn herunder.",
-      "caveat": "Kun navne, der havde en bitsocial-record ved lanceringens snapshot, er med. Hvis dit fik sin record senere, så claim .bso-navnet, så snart registreringen åbner, før en anden gør det.",
+      "lead": "Indtil nu har apps læst memes.bso fra memes.eth. Ved lanceringen blev hvert .eth-navn med en bitsocial-record, undernavne inklusive, registreret som det samme .bso-navn til den wallet, der ejede det, med den samme record og det første år betalt. Hvis dit var et af dem, er der intet at claime og intet at betale. Tjek dit navn herunder.",
+      "caveat": "Kun navne, der havde en bitsocial-record ved lanceringens snapshot, kom med. Hvis dit fik sin record senere, så claim .bso-navnet, før en anden gør det.",
       "label": "Tjek dit .eth-navn",
       "placeholder": "memes.eth",
       "check": "Tjek",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Hvad sker der ved lanceringen?",
+          "q": "Hvad skete der ved lanceringen?",
           "a": [
-            "Registret starter lukket. Først registreres hvert .bso-navn, der allerede er i brug via .eth, gratis til sin indehaver (se ovenfor). Alle kan sende disse registreringer, og udviklerne sigter mod at sende dem alle inden for en time efter udrulningen. Den offentlige registrering åbner en time efter den sidste, så åbningstidspunktet står på kæden en time i forvejen. Hvis det går i stå, åbner den alligevel syv dage efter udrulningen.",
-            "Du kan reservere et navn før åbningen. En reservation, der er lavet mindst et minut og højst 24 timer før åbningen, kan claimes i det øjeblik, registreringen åbner. Andre kan claime det samme navn i samme øjeblik, og den transaktion, der kommer med først, vinder."
+            "Registret startede lukket. Først blev hvert .bso-navn, der allerede var i brug via .eth, registreret gratis til sin indehaver (se ovenfor). Den offentlige registrering åbnede en time efter den sidste af dem, den 30. november 2026, og har været åben for alle siden."
           ]
         },
         "eth": {

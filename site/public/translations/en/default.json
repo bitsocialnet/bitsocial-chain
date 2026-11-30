@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Free for names in use",
       "title": "Already using a .bso name? It's yours.",
-      "lead": "Until now, apps read memes.bso from memes.eth. At launch, every .eth name with a bitsocial record, subnames included, is airdropped as the same .bso name to the wallet that holds it, with the same record and its first year paid. Once yours is registered, there is nothing to claim and nothing to pay. If the airdrop stalls, registration still opens to everyone seven days after deployment, so check your name below.",
-      "caveat": "Only names that had a bitsocial record at the launch snapshot are included. If yours got its record later, claim the .bso name as soon as registration opens, before someone else does.",
+      "lead": "Until now, apps read memes.bso from memes.eth. At launch, every .eth name with a bitsocial record, subnames included, was registered as the same .bso name to the wallet that held it, with the same record and its first year paid. If yours was one of them, there is nothing to claim and nothing to pay. Check your name below.",
+      "caveat": "Only names that had a bitsocial record at the launch snapshot were included. If yours got its record later, claim the .bso name before someone else does.",
       "label": "Check your .eth name",
       "placeholder": "memes.eth",
       "check": "Check",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "What happens at launch?",
+          "q": "What happened at launch?",
           "a": [
-            "The registry starts closed. First, every .bso name already in use through .eth is registered to its holder for free (see above). Anyone can send those registrations, and the maintainers aim to send them all within an hour of deployment. Public registration opens one hour after the last one, so the opening time is on chain an hour ahead. If they stall, it opens seven days after deployment anyway.",
-            "You can reserve a name before the opening. A reservation made at least a minute and at most 24 hours before the opening can be claimed the moment it opens. Others may claim the same name at that moment, and the first transaction included wins."
+            "The registry started closed. First, every .bso name already in use through .eth was registered to its holder for free (see above). Public registration opened one hour after the last of them, on 30 November 2026, and has been open to everyone since."
           ]
         },
         "eth": {

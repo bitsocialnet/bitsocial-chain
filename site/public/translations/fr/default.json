@@ -927,8 +927,8 @@
     "eth": {
       "badge": "Gratuit pour les noms utilisés",
       "title": "Vous utilisez déjà un nom .bso ? Il est à vous.",
-      "lead": "Jusqu’ici, les applications lisaient memes.bso depuis memes.eth. Au lancement, chaque nom .eth doté d’un enregistrement bitsocial, sous-noms compris, est distribué par airdrop sous le même nom .bso au portefeuille qui le détient, avec le même enregistrement et sa première année payée. Une fois votre nom enregistré, il n’y a rien à réclamer et rien à payer. Si l’airdrop se bloque, l’enregistrement ouvre quand même à tout le monde sept jours après le déploiement, alors vérifiez votre nom ci-dessous.",
-      "caveat": "Seuls les noms qui avaient un enregistrement bitsocial lors de l’instantané du lancement sont inclus. Si le vôtre a reçu son enregistrement plus tard, réclamez le nom .bso dès l’ouverture des enregistrements, avant que quelqu’un d’autre ne le fasse.",
+      "lead": "Jusqu’ici, les applications lisaient memes.bso depuis memes.eth. Au lancement, chaque nom .eth doté d’un enregistrement bitsocial, sous-noms compris, a été enregistré sous le même nom .bso au portefeuille qui le détenait, avec le même enregistrement et sa première année payée. Si le vôtre en faisait partie, il n’y a rien à réclamer et rien à payer. Vérifiez votre nom ci-dessous.",
+      "caveat": "Seuls les noms qui avaient un enregistrement bitsocial lors de l’instantané du lancement ont été inclus. Si le vôtre a reçu son enregistrement plus tard, réclamez le nom .bso avant que quelqu’un d’autre ne le fasse.",
       "label": "Vérifiez votre nom .eth",
       "placeholder": "memes.eth",
       "check": "Vérifier",
@@ -1012,10 +1012,9 @@
           ]
         },
         "launch": {
-          "q": "Que se passe-t-il au lancement ?",
+          "q": "Que s’est-il passé au lancement ?",
           "a": [
-            "Le registre démarre fermé. D’abord, chaque nom .bso déjà utilisé via .eth est enregistré gratuitement pour son détenteur (voir ci-dessus). Tout le monde peut envoyer ces enregistrements, et les mainteneurs visent à les envoyer tous dans l’heure qui suit le déploiement. L’enregistrement public ouvre une heure après le dernier, donc l’heure d’ouverture est inscrite on-chain une heure à l’avance. Si ces enregistrements prennent du retard, il ouvre quand même sept jours après le déploiement.",
-            "Vous pouvez réserver un nom avant l’ouverture. Une réservation faite au moins une minute et au plus 24 heures avant l’ouverture peut être réclamée dès l’ouverture. D’autres peuvent réclamer le même nom au même moment, et la première transaction incluse dans un bloc l’emporte."
+            "Le registre a démarré fermé. D’abord, chaque nom .bso déjà utilisé via .eth a été enregistré gratuitement pour son détenteur (voir ci-dessus). L’enregistrement public a ouvert une heure après le dernier, le 30 novembre 2026, et il est ouvert à tous depuis."
           ]
         },
         "eth": {

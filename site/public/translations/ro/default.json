@@ -927,8 +927,8 @@
     "eth": {
       "badge": "Gratuit pentru numele folosite",
       "title": "Folosești deja un nume .bso? Este al tău.",
-      "lead": "Până acum, aplicațiile citeau memes.bso din memes.eth. La lansare, fiecare nume .eth cu o înregistrare bitsocial, inclusiv subnumele, este distribuit prin airdrop ca același nume .bso către portofelul care îl deține, cu aceeași înregistrare și cu primul an plătit. Odată ce al tău este înregistrat, nu ai nimic de revendicat și nimic de plătit. Dacă airdropul se blochează, înregistrările se deschid oricum pentru toată lumea la șapte zile după implementare, așa că verifică-ți numele mai jos.",
-      "caveat": "Sunt incluse doar numele care aveau o înregistrare bitsocial la instantaneul lansării. Dacă al tău a primit înregistrarea mai târziu, revendică numele .bso imediat ce se deschid înregistrările, înainte să o facă altcineva.",
+      "lead": "Până acum, aplicațiile citeau memes.bso din memes.eth. La lansare, fiecare nume .eth cu o înregistrare bitsocial, inclusiv subnumele, a fost înregistrat ca același nume .bso pe portofelul care îl deținea, cu aceeași înregistrare și cu primul an plătit. Dacă al tău a fost unul dintre ele, nu ai nimic de revendicat și nimic de plătit. Verifică-ți numele mai jos.",
+      "caveat": "Au fost incluse doar numele care aveau o înregistrare bitsocial la instantaneul lansării. Dacă al tău a primit înregistrarea mai târziu, revendică numele .bso înainte să o facă altcineva.",
       "label": "Verifică-ți numele .eth",
       "placeholder": "memes.eth",
       "check": "Verifică",
@@ -1012,10 +1012,9 @@
           ]
         },
         "launch": {
-          "q": "Ce se întâmplă la lansare?",
+          "q": "Ce s-a întâmplat la lansare?",
           "a": [
-            "Registrul pornește închis. Mai întâi, fiecare nume .bso deja folosit prin .eth este înregistrat gratuit pe deținătorul lui (vezi mai sus). Oricine poate trimite aceste înregistrări, iar maintainerii își propun să le trimită pe toate în prima oră după implementare. Înregistrarea publică se deschide la o oră după ultima, așa că ora deschiderii apare on-chain cu o oră înainte. Dacă acestea se blochează, se deschide oricum la șapte zile după implementare.",
-            "Poți rezerva un nume înainte de deschidere. O rezervare făcută cu cel puțin un minut și cel mult 24 de ore înainte de deschidere poate fi revendicată chiar în momentul deschiderii. Alții pot revendica același nume în același moment, iar câștigă prima tranzacție inclusă într-un bloc."
+            "Registrul a pornit închis. Mai întâi, fiecare nume .bso deja folosit prin .eth a fost înregistrat gratuit pe deținătorul lui (vezi mai sus). Înregistrarea publică s-a deschis la o oră după ultima, pe 30 noiembrie 2026, și de atunci este deschisă tuturor."
           ]
         },
         "eth": {

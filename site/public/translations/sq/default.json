@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Falas për emrat në përdorim",
       "title": "Përdor tashmë një emër .bso? Është yti.",
-      "lead": "Deri tani, aplikacionet e lexonin memes.bso nga memes.eth. Në lansim, çdo emër .eth me një regjistrim bitsocial, përfshirë nënemrat, shpërndahet me airdrop si i njëjti emër .bso te portofoli që e mban, me të njëjtin regjistrim dhe me vitin e parë të paguar. Pasi emri yt të regjistrohet, nuk ka asgjë për të marrë dhe asgjë për të paguar. Nëse airdrop-i ngec, regjistrimi i emrave hapet gjithsesi për të gjithë shtatë ditë pas vendosjes së kontratës, ndaj kontrollo emrin tënd më poshtë.",
-      "caveat": "Përfshihen vetëm emrat që kishin një regjistrim bitsocial në snapshot-in e lansimit. Nëse yti e mori regjistrimin më vonë, merre emrin .bso sapo të hapet regjistrimi i emrave, para se ta bëjë dikush tjetër.",
+      "lead": "Deri tani, aplikacionet e lexonin memes.bso nga memes.eth. Në lansim, çdo emër .eth me një regjistrim bitsocial, përfshirë nënemrat, u regjistrua si i njëjti emër .bso te portofoli që e mbante, me të njëjtin regjistrim dhe me vitin e parë të paguar. Nëse yti ishte një prej tyre, nuk ka asgjë për të marrë dhe asgjë për të paguar. Kontrollo emrin tënd më poshtë.",
+      "caveat": "U përfshinë vetëm emrat që kishin një regjistrim bitsocial në snapshot-in e lansimit. Nëse yti e mori regjistrimin më vonë, merre emrin .bso para se ta bëjë dikush tjetër.",
       "label": "Kontrollo emrin tënd .eth",
       "placeholder": "memes.eth",
       "check": "Kontrollo",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Çfarë ndodh në lansim?",
+          "q": "Çfarë ndodhi në lansim?",
           "a": [
-            "Regjistri nis i mbyllur. Së pari, çdo emër .bso që përdoret tashmë përmes .eth regjistrohet falas te mbajtësi i tij (shih më lart). Kushdo mund t'i dërgojë këto regjistrime, dhe mirëmbajtësit synojnë t'i dërgojnë të gjitha brenda një ore pas vendosjes së kontratës. Regjistrimi publik hapet një orë pas të fundit, kështu që koha e hapjes del on-chain një orë përpara. Nëse ato ngecin, regjistrimi hapet gjithsesi shtatë ditë pas vendosjes së kontratës.",
-            "Mund të rezervosh një emër para hapjes. Një rezervim i bërë të paktën një minutë dhe jo më shumë se 24 orë para hapjes mund të merret në çastin e hapjes. Të tjerë mund ta marrin të njëjtin emër në atë çast, dhe fiton transaksioni i parë që përfshihet në një bllok."
+            "Regjistri nisi i mbyllur. Së pari, çdo emër .bso që përdorej tashmë përmes .eth u regjistrua falas te mbajtësi i tij (shih më lart). Regjistrimi publik u hap një orë pas të fundit, më 30 nëntor 2026, dhe që atëherë është i hapur për të gjithë."
           ]
         },
         "eth": {

@@ -917,8 +917,8 @@
     "eth": {
       "badge": "Miễn phí cho tên đang dùng",
       "title": "Đã dùng tên .bso? Tên đó là của bạn.",
-      "lead": "Cho đến nay, các ứng dụng đọc memes.bso từ memes.eth. Khi ra mắt, mọi tên .eth có bản ghi bitsocial, kể cả tên con, sẽ được airdrop dưới dạng tên .bso tương ứng cho ví đang nắm giữ nó, với cùng bản ghi và đã trả phí năm đầu. Khi tên của bạn đã được đăng ký, không có gì để nhận và không phải trả gì. Nếu airdrop bị đình trệ, đăng ký vẫn mở cho mọi người sau bảy ngày kể từ khi triển khai, vì vậy hãy kiểm tra tên của bạn bên dưới.",
-      "caveat": "Chỉ những tên có bản ghi bitsocial tại thời điểm chụp dữ liệu lúc ra mắt mới được tính. Nếu tên của bạn có bản ghi sau đó, hãy nhận tên .bso ngay khi mở đăng ký, trước khi người khác làm vậy.",
+      "lead": "Cho đến nay, các ứng dụng đọc memes.bso từ memes.eth. Khi ra mắt, mọi tên .eth có bản ghi bitsocial, kể cả tên con, đã được đăng ký dưới dạng tên .bso tương ứng cho ví đang nắm giữ nó, với cùng bản ghi và đã trả phí năm đầu. Nếu tên của bạn nằm trong số đó, không có gì để nhận và không phải trả gì. Hãy kiểm tra tên của bạn bên dưới.",
+      "caveat": "Chỉ những tên có bản ghi bitsocial tại thời điểm chụp dữ liệu lúc ra mắt mới được tính. Nếu tên của bạn có bản ghi sau đó, hãy nhận tên .bso trước khi người khác làm vậy.",
       "label": "Kiểm tra tên .eth của bạn",
       "placeholder": "memes.eth",
       "check": "Kiểm tra",
@@ -1002,10 +1002,9 @@
           ]
         },
         "launch": {
-          "q": "Điều gì xảy ra khi ra mắt?",
+          "q": "Điều gì đã xảy ra khi ra mắt?",
           "a": [
-            "Sổ đăng ký khởi đầu ở trạng thái đóng. Trước tiên, mọi tên .bso đang được dùng qua .eth sẽ được đăng ký miễn phí cho người nắm giữ (xem ở trên). Bất kỳ ai cũng có thể gửi các giao dịch đăng ký này, và những người duy trì dự án đặt mục tiêu gửi hết trong vòng một giờ sau khi triển khai. Đăng ký công khai mở một giờ sau giao dịch cuối cùng, nên thời điểm mở được ghi trên chuỗi trước một giờ. Nếu quá trình bị đình trệ, đăng ký vẫn mở sau bảy ngày kể từ khi triển khai.",
-            "Bạn có thể đặt trước tên trước giờ mở. Lượt đặt trước được thực hiện ít nhất một phút và nhiều nhất 24 giờ trước giờ mở có thể nhận ngay khi mở. Người khác cũng có thể nhận cùng tên đó vào cùng thời điểm, và giao dịch được đưa vào khối trước sẽ thắng."
+            "Sổ đăng ký khởi đầu ở trạng thái đóng. Trước tiên, mọi tên .bso đang được dùng qua .eth đã được đăng ký miễn phí cho người nắm giữ (xem ở trên). Đăng ký công khai mở một giờ sau giao dịch cuối cùng, vào ngày 30 tháng 11 năm 2026, và từ đó đến nay mở cho mọi người."
           ]
         },
         "eth": {

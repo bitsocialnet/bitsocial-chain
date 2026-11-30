@@ -917,8 +917,8 @@
     "eth": {
       "badge": "Gratis untuk nama yang sudah dipakai",
       "title": "Sudah memakai nama .bso? Nama itu milikmu.",
-      "lead": "Selama ini, aplikasi membaca memes.bso dari memes.eth. Saat peluncuran, setiap nama .eth yang punya catatan bitsocial, termasuk subnama, di-airdrop sebagai nama .bso yang sama ke dompet yang memegangnya, dengan catatan yang sama dan tahun pertama sudah dibayar. Setelah namamu terdaftar, tidak ada yang perlu diklaim dan tidak ada yang perlu dibayar. Jika airdrop macet, pendaftaran tetap dibuka untuk semua orang tujuh hari setelah deployment, jadi periksa namamu di bawah.",
-      "caveat": "Hanya nama yang punya catatan bitsocial pada snapshot peluncuran yang disertakan. Jika namamu baru mendapat catatannya setelah itu, klaim nama .bso-nya begitu pendaftaran dibuka, sebelum orang lain melakukannya.",
+      "lead": "Selama ini, aplikasi membaca memes.bso dari memes.eth. Saat peluncuran, setiap nama .eth yang punya catatan bitsocial, termasuk subnama, didaftarkan sebagai nama .bso yang sama ke dompet yang memegangnya, dengan catatan yang sama dan tahun pertama sudah dibayar. Jika namamu termasuk di antaranya, tidak ada yang perlu diklaim dan tidak ada yang perlu dibayar. Periksa namamu di bawah.",
+      "caveat": "Hanya nama yang punya catatan bitsocial pada snapshot peluncuran yang disertakan. Jika namamu baru mendapat catatannya setelah itu, klaim nama .bso-nya sebelum orang lain melakukannya.",
       "label": "Cek nama .eth-mu",
       "placeholder": "memes.eth",
       "check": "Cek",
@@ -1004,8 +1004,7 @@
         "launch": {
           "q": "Apa yang terjadi saat peluncuran?",
           "a": [
-            "Registri dimulai dalam keadaan tertutup. Pertama, setiap nama .bso yang sudah dipakai melalui .eth didaftarkan ke pemegangnya secara gratis (lihat di atas). Siapa pun bisa mengirim pendaftaran itu, dan para pengelola menargetkan semuanya terkirim dalam satu jam setelah deployment. Pendaftaran publik dibuka satu jam setelah pendaftaran terakhir, jadi waktu pembukaannya tercatat di chain satu jam sebelumnya. Jika prosesnya macet, pendaftaran tetap dibuka tujuh hari setelah deployment.",
-            "Kamu bisa memesan nama sebelum pembukaan. Pemesanan yang dibuat paling sedikit satu menit dan paling lama 24 jam sebelum pembukaan bisa diklaim tepat saat dibuka. Orang lain mungkin mengklaim nama yang sama pada saat itu, dan transaksi yang pertama masuk ke blok yang menang."
+            "Registri dimulai dalam keadaan tertutup. Pertama, setiap nama .bso yang sudah dipakai melalui .eth didaftarkan ke pemegangnya secara gratis (lihat di atas). Pendaftaran publik dibuka satu jam setelah pendaftaran terakhir, pada 30 November 2026, dan sejak itu terbuka untuk semua orang."
           ]
         },
         "eth": {

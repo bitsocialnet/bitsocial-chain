@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Kullanımdaki adlar için ücretsiz",
       "title": "Zaten bir .bso adı mı kullanıyorsunuz? O ad sizin.",
-      "lead": "Şimdiye kadar uygulamalar memes.bso adını memes.eth üzerinden okuyordu. Lansmanda, bitsocial kaydı olan her .eth adı, alt adlar dahil, aynı kayıtla ve ilk yılı ödenmiş olarak, aynı .bso adı şeklinde onu elinde tutan cüzdana airdrop edilir. Adınız kaydedildikten sonra talep edilecek ve ödenecek hiçbir şey yok. Airdrop takılırsa kayıtlar yine de sözleşmenin yayına alınmasından yedi gün sonra herkese açılır, bu yüzden adınızı aşağıdan kontrol edin.",
-      "caveat": "Yalnızca lansman anlık görüntüsünde bitsocial kaydı olan adlar dahildir. Adınızın kaydı daha sonra eklendiyse, başkası almadan önce kayıtlar açılır açılmaz .bso adını talep edin.",
+      "lead": "Şimdiye kadar uygulamalar memes.bso adını memes.eth üzerinden okuyordu. Lansmanda, bitsocial kaydı olan her .eth adı, alt adlar dahil, aynı kayıtla ve ilk yılı ödenmiş olarak, aynı .bso adı şeklinde onu elinde tutan cüzdana kaydedildi. Adınız bunlardan biriyse talep edilecek ve ödenecek hiçbir şey yok. Adınızı aşağıdan kontrol edin.",
+      "caveat": "Yalnızca lansman anlık görüntüsünde bitsocial kaydı olan adlar dahil edildi. Adınızın kaydı daha sonra eklendiyse, başkası almadan önce .bso adını talep edin.",
       "label": ".eth adınızı kontrol edin",
       "placeholder": "memes.eth",
       "check": "Kontrol et",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Lansmanda ne olur?",
+          "q": "Lansmanda ne oldu?",
           "a": [
-            "Kayıt defteri kapalı olarak başlar. İlk olarak, .eth üzerinden zaten kullanılan her .bso adı sahibine ücretsiz olarak kaydedilir (yukarıya bakın). Bu kayıt işlemlerini herkes gönderebilir; bakımcılar hepsini sözleşme yayına alındıktan sonraki bir saat içinde göndermeyi hedefliyor. Herkese açık kayıtlar sonuncusundan bir saat sonra açılır, böylece açılış zamanı bir saat önceden zincirde yer alır. Süreç takılırsa kayıtlar yine de sözleşmenin yayına alınmasından yedi gün sonra açılır.",
-            "Açılıştan önce bir ad rezerve edebilirsiniz. Açılıştan en az bir dakika, en fazla 24 saat önce yapılan bir rezervasyon, açıldığı anda talep edilebilir. Başkaları da aynı anda aynı adı talep edebilir; bloğa ilk dahil edilen işlem kazanır."
+            "Kayıt defteri kapalı olarak başladı. İlk olarak, .eth üzerinden zaten kullanılan her .bso adı sahibine ücretsiz olarak kaydedildi (yukarıya bakın). Herkese açık kayıtlar sonuncusundan bir saat sonra, 30 Kasım 2026'da açıldı ve o zamandan beri herkese açık."
           ]
         },
         "eth": {

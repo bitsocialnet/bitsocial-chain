@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Ilmainen käytössä oleville nimille",
       "title": "Käytätkö jo .bso-nimeä? Se on sinun.",
-      "lead": "Tähän asti sovellukset ovat lukeneet memes.bso:n memes.eth:stä. Käynnistyksessä jokainen .eth-nimi, jolla on bitsocial-tietue, alinimet mukaan lukien, jaetaan airdropilla samana .bso-nimenä sen omistavalle lompakolle samalla tietueella ja ensimmäinen vuosi maksettuna. Kun nimesi on rekisteröity, mitään ei tarvitse lunastaa eikä maksaa. Jos airdrop jumittuu, rekisteröinti avautuu silti kaikille seitsemän päivän kuluttua käyttöönotosta, joten tarkista nimesi alta.",
-      "caveat": "Mukana ovat vain nimet, joilla oli bitsocial-tietue käynnistyksen tilannekuvassa. Jos nimesi sai tietueensa myöhemmin, lunasta .bso-nimi heti kun rekisteröinti avautuu, ennen kuin joku muu ehtii.",
+      "lead": "Tähän asti sovellukset ovat lukeneet memes.bso:n memes.eth:stä. Käynnistyksessä jokainen .eth-nimi, jolla oli bitsocial-tietue, alinimet mukaan lukien, rekisteröitiin samana .bso-nimenä sen omistaneelle lompakolle samalla tietueella ja ensimmäinen vuosi maksettuna. Jos nimesi oli yksi niistä, mitään ei tarvitse lunastaa eikä maksaa. Tarkista nimesi alta.",
+      "caveat": "Mukana olivat vain nimet, joilla oli bitsocial-tietue käynnistyksen tilannekuvassa. Jos nimesi sai tietueensa myöhemmin, lunasta .bso-nimi ennen kuin joku muu ehtii.",
       "label": "Tarkista .eth-nimesi",
       "placeholder": "memes.eth",
       "check": "Tarkista",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Mitä käynnistyksessä tapahtuu?",
+          "q": "Mitä käynnistyksessä tapahtui?",
           "a": [
-            "Rekisteri käynnistyy suljettuna. Ensin jokainen .eth-nimen kautta jo käytössä oleva .bso-nimi rekisteröidään ilmaiseksi haltijalleen (ks. yllä). Kuka tahansa voi lähettää nämä rekisteröinnit, ja kehittäjät pyrkivät lähettämään ne kaikki tunnin kuluessa käyttöönotosta. Julkinen rekisteröinti avautuu tunti viimeisen jälkeen, joten avautumisaika näkyy ketjussa tuntia etukäteen. Jos prosessi jumittuu, rekisteröinti avautuu joka tapauksessa seitsemän päivän kuluttua käyttöönotosta.",
-            "Voit varata nimen ennen avautumista. Varauksen, joka on tehty vähintään minuuttia ja enintään 24 tuntia ennen avautumista, voi lunastaa heti avautumishetkellä. Muut voivat lunastaa saman nimen samalla hetkellä, ja ensimmäisenä lohkoon päätynyt transaktio voittaa."
+            "Rekisteri käynnistyi suljettuna. Ensin jokainen .eth-nimen kautta jo käytössä ollut .bso-nimi rekisteröitiin ilmaiseksi haltijalleen (ks. yllä). Julkinen rekisteröinti avautui tunti viimeisen jälkeen, 30. marraskuuta 2026, ja on siitä lähtien ollut avoin kaikille."
           ]
         },
         "eth": {

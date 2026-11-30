@@ -932,8 +932,8 @@
     "eth": {
       "badge": "Zdarma pro používaná jména",
       "title": "Už používáte jméno .bso? Je vaše.",
-      "lead": "Aplikace dosud četly memes.bso z memes.eth. Při spuštění přijde každé jméno .eth se záznamem bitsocial, včetně podjmen, airdropem jako stejné jméno .bso do peněženky, která ho drží, se stejným záznamem a zaplaceným prvním rokem. Jakmile je vaše jméno zaregistrováno, není co vyzvedávat a není co platit. Pokud se airdrop zadrhne, registrace se stejně otevře všem sedm dní po nasazení, takže si své jméno zkontrolujte níže.",
-      "caveat": "Započítají se jen jména, která měla záznam bitsocial ve chvíli snímku při spuštění. Pokud vaše jméno dostalo záznam později, získejte jméno .bso hned po otevření registrace, než to udělá někdo jiný.",
+      "lead": "Aplikace dosud četly memes.bso z memes.eth. Při spuštění bylo každé jméno .eth se záznamem bitsocial, včetně podjmen, zaregistrováno jako stejné jméno .bso na peněženku, která ho držela, se stejným záznamem a zaplaceným prvním rokem. Pokud mezi ně vaše jméno patřilo, není co vyzvedávat a není co platit. Své jméno si zkontrolujte níže.",
+      "caveat": "Započítala se jen jména, která měla záznam bitsocial ve chvíli snímku při spuštění. Pokud vaše jméno dostalo záznam později, získejte jméno .bso, než to udělá někdo jiný.",
       "label": "Ověřte své jméno .eth",
       "placeholder": "memes.eth",
       "check": "Ověřit",
@@ -1017,10 +1017,9 @@
           ]
         },
         "launch": {
-          "q": "Co se stane při spuštění?",
+          "q": "Co se stalo při spuštění?",
           "a": [
-            "Registr startuje uzavřený. Nejdřív se každé jméno .bso, které se už používá přes .eth, zdarma zaregistruje jeho držiteli (viz výše). Tyto registrace může odeslat kdokoli a správci se snaží odeslat je všechny do hodiny od nasazení. Veřejná registrace se otevře hodinu po té poslední, takže čas otevření je na blockchainu známý hodinu předem. Pokud se proces zadrhne, registrace se stejně otevře sedm dní po nasazení.",
-            "Jméno si můžete rezervovat před otevřením. Rezervaci provedenou nejméně minutu a nejvýš 24 hodin před otevřením lze využít k získání jména hned v okamžiku otevření. Ve stejném okamžiku mohou stejné jméno získávat i ostatní a vyhrává transakce, která je do bloku zařazena jako první."
+            "Registr startoval uzavřený. Nejdřív bylo každé jméno .bso, které se už používalo přes .eth, zdarma zaregistrováno jeho držiteli (viz výše). Veřejná registrace se otevřela hodinu po té poslední, 30. listopadu 2026, a od té doby je otevřená všem."
           ]
         },
         "eth": {

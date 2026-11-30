@@ -927,8 +927,8 @@
     "eth": {
       "badge": "Gratis per als noms en ús",
       "title": "Ja fas servir un nom .bso? És teu.",
-      "lead": "Fins ara, les aplicacions llegien memes.bso des de memes.eth. En el llançament, cada nom .eth amb un registre bitsocial, inclosos els subnoms, es reparteix per airdrop com el mateix nom .bso a la cartera que el té, amb el mateix registre i el primer any pagat. Un cop el teu nom estigui registrat, no hi ha res a reclamar ni res a pagar. Si l'airdrop s'encalla, el registre de noms s'obre igualment a tothom set dies després del desplegament, així que comprova el teu nom més avall.",
-      "caveat": "Només s'hi inclouen els noms que tenien un registre bitsocial a la instantània del llançament. Si el teu va rebre el registre més tard, reclama el nom .bso tan aviat com s'obri el registre de noms, abans que ho faci algú altre.",
+      "lead": "Fins ara, les aplicacions llegien memes.bso des de memes.eth. En el llançament, cada nom .eth amb un registre bitsocial, inclosos els subnoms, es va registrar com el mateix nom .bso a la cartera que el tenia, amb el mateix registre i el primer any pagat. Si el teu n'era un, no hi ha res a reclamar ni res a pagar. Comprova el teu nom més avall.",
+      "caveat": "Només s'hi van incloure els noms que tenien un registre bitsocial a la instantània del llançament. Si el teu va rebre el registre més tard, reclama el nom .bso abans que ho faci algú altre.",
       "label": "Comprova el teu nom .eth",
       "placeholder": "memes.eth",
       "check": "Comprova",
@@ -1012,10 +1012,9 @@
           ]
         },
         "launch": {
-          "q": "Què passa en el llançament?",
+          "q": "Què va passar en el llançament?",
           "a": [
-            "El registre comença tancat. Primer, cada nom .bso que ja s'utilitza a través de .eth es registra gratis a nom del seu titular (mira més amunt). Qualsevol pot enviar aquests registres, i els mantenidors es proposen enviar-los tots durant l'hora següent al desplegament. El registre públic s'obre una hora després de l'últim, així que l'hora d'obertura queda on-chain amb una hora d'antelació. Si s'encallen, s'obre igualment set dies després del desplegament.",
-            "Pots reservar un nom abans de l'obertura. Una reserva feta almenys un minut i com a màxim 24 hores abans de l'obertura es pot reclamar en el moment que s'obre. Altres persones poden reclamar el mateix nom en aquell moment, i guanya la primera transacció inclosa en un bloc."
+            "El registre va començar tancat. Primer, cada nom .bso que ja s'utilitzava a través de .eth es va registrar gratis a nom del seu titular (mira més amunt). El registre públic es va obrir una hora després de l'últim, el 30 de novembre de 2026, i des d'aleshores és obert a tothom."
           ]
         },
         "eth": {

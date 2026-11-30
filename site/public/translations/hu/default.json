@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Ingyenes a használatban lévő neveknek",
       "title": "Már használsz .bso nevet? A tiéd.",
-      "lead": "Eddig az alkalmazások a memes.bso nevet a memes.eth-ből olvasták. Induláskor minden bitsocial rekorddal rendelkező .eth név, az alneveket is beleértve, ugyanazon .bso névként airdroppal kerül az azt birtokló tárcához, ugyanazzal a rekorddal és kifizetett első évvel. Amint a neved regisztrálva van, semmit sem kell igényelni, és semmit sem kell fizetni. Ha az airdrop elakad, a regisztráció a telepítés után hét nappal így is megnyílik mindenki számára, ezért ellenőrizd lent a nevedet.",
-      "caveat": "Csak azok a nevek szerepelnek, amelyeknek volt bitsocial rekordjuk az induláskori pillanatképnél. Ha a tiéd később kapta meg a rekordját, igényeld a .bso nevet, amint megnyílik a regisztráció, mielőtt más tenné meg.",
+      "lead": "Eddig az alkalmazások a memes.bso nevet a memes.eth-ből olvasták. Induláskor minden bitsocial rekorddal rendelkező .eth nevet, az alneveket is beleértve, ugyanazon .bso névként regisztráltak az azt birtokló tárcára, ugyanazzal a rekorddal és kifizetett első évvel. Ha a tiéd is köztük volt, semmit sem kell igényelni, és semmit sem kell fizetni. Ellenőrizd lent a nevedet.",
+      "caveat": "Csak azok a nevek kerültek be, amelyeknek volt bitsocial rekordjuk az induláskori pillanatképnél. Ha a tiéd később kapta meg a rekordját, igényeld a .bso nevet, mielőtt más tenné meg.",
       "label": "Ellenőrizd a .eth nevedet",
       "placeholder": "memes.eth",
       "check": "Ellenőrzés",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Mi történik induláskor?",
+          "q": "Mi történt induláskor?",
           "a": [
-            "A nyilvántartás zárva indul. Először minden .eth-en keresztül már használt .bso név ingyen a birtokosára regisztrálódik (lásd fent). Ezeket a regisztrációkat bárki elküldheti, és a karbantartók igyekeznek mindet a telepítést követő egy órán belül elküldeni. A nyilvános regisztráció egy órával az utolsó után nyílik meg, így a megnyitás időpontja egy órával előre a láncon van. Ha elakadnak, a regisztráció a telepítés után hét nappal mindenképp megnyílik.",
-            "A megnyitás előtt lefoglalhatsz egy nevet. A megnyitás előtt legalább egy perccel és legfeljebb 24 órával tett foglalás a megnyitás pillanatában igényelhető. Ugyanabban a pillanatban mások is igényelhetik ugyanazt a nevet, és az elsőként blokkba került tranzakció nyer."
+            "A nyilvántartás zárva indult. Először minden .eth-en keresztül már használt .bso nevet ingyen a birtokosára regisztráltak (lásd fent). A nyilvános regisztráció egy órával az utolsó után, 2026. november 30-án nyílt meg, és azóta mindenki számára nyitva áll."
           ]
         },
         "eth": {

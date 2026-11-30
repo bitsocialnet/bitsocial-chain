@@ -927,8 +927,8 @@
     "eth": {
       "badge": "Gratis per i nomi in uso",
       "title": "Usi già un nome .bso? È tuo.",
-      "lead": "Finora le app leggevano memes.bso da memes.eth. Al lancio, ogni nome .eth con un record bitsocial, sottonomi inclusi, viene assegnato con un airdrop come lo stesso nome .bso al portafoglio che lo detiene, con lo stesso record e il primo anno pagato. Una volta registrato il tuo nome, non c'è niente da rivendicare e niente da pagare. Se l'airdrop si blocca, le registrazioni aprono comunque a tutti sette giorni dopo il deploy, quindi controlla il tuo nome qui sotto.",
-      "caveat": "Sono inclusi solo i nomi che avevano un record bitsocial allo snapshot del lancio. Se il tuo ha ricevuto il record più tardi, rivendica il nome .bso appena aprono le registrazioni, prima che lo faccia qualcun altro.",
+      "lead": "Finora le app leggevano memes.bso da memes.eth. Al lancio, ogni nome .eth con un record bitsocial, sottonomi inclusi, è stato registrato come lo stesso nome .bso al portafoglio che lo deteneva, con lo stesso record e il primo anno pagato. Se il tuo era uno di questi, non c'è niente da rivendicare e niente da pagare. Controlla il tuo nome qui sotto.",
+      "caveat": "Sono stati inclusi solo i nomi che avevano un record bitsocial allo snapshot del lancio. Se il tuo ha ricevuto il record più tardi, rivendica il nome .bso prima che lo faccia qualcun altro.",
       "label": "Controlla il tuo nome .eth",
       "placeholder": "memes.eth",
       "check": "Controlla",
@@ -1012,10 +1012,9 @@
           ]
         },
         "launch": {
-          "q": "Cosa succede al lancio?",
+          "q": "Cosa è successo al lancio?",
           "a": [
-            "Il registro parte chiuso. Prima, ogni nome .bso già in uso tramite .eth viene registrato gratis al suo detentore (vedi sopra). Chiunque può inviare queste registrazioni, e i maintainer puntano a inviarle tutte entro un'ora dal deploy. La registrazione pubblica apre un'ora dopo l'ultima, quindi l'orario di apertura è on-chain con un'ora di anticipo. Se si bloccano, apre comunque sette giorni dopo il deploy.",
-            "Puoi prenotare un nome prima dell'apertura. Una prenotazione fatta almeno un minuto e al massimo 24 ore prima dell'apertura può essere rivendicata nel momento stesso in cui apre. Altri possono rivendicare lo stesso nome in quel momento, e vince la prima transazione inclusa in un blocco."
+            "Il registro è partito chiuso. Prima, ogni nome .bso già in uso tramite .eth è stato registrato gratis al suo detentore (vedi sopra). La registrazione pubblica ha aperto un'ora dopo l'ultima, il 30 novembre 2026, e da allora è aperta a tutti."
           ]
         },
         "eth": {

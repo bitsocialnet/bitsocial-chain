@@ -932,8 +932,8 @@
     "eth": {
       "badge": "Za darmo dla używanych nazw",
       "title": "Już używasz nazwy .bso? Jest twoja.",
-      "lead": "Do tej pory aplikacje odczytywały memes.bso z memes.eth. Przy starcie każda nazwa .eth z rekordem bitsocial, łącznie z nazwami podrzędnymi, trafi w airdropie jako ta sama nazwa .bso do portfela, który ją posiada, z tym samym rekordem i opłaconym pierwszym rokiem. Gdy twoja zostanie zarejestrowana, nie trzeba niczego odbierać ani za nic płacić. Jeśli airdrop utknie, rejestracja i tak ruszy dla wszystkich siedem dni po wdrożeniu, więc sprawdź swoją nazwę poniżej.",
-      "caveat": "Uwzględniane są tylko nazwy, które miały rekord bitsocial w chwili migawki przy starcie. Jeśli twoja dostała rekord później, odbierz nazwę .bso, gdy tylko ruszy rejestracja, zanim zrobi to ktoś inny.",
+      "lead": "Do tej pory aplikacje odczytywały memes.bso z memes.eth. Przy starcie każda nazwa .eth z rekordem bitsocial, łącznie z nazwami podrzędnymi, została zarejestrowana jako ta sama nazwa .bso na portfel, który ją posiadał, z tym samym rekordem i opłaconym pierwszym rokiem. Jeśli twoja była jedną z nich, nie trzeba niczego odbierać ani za nic płacić. Sprawdź swoją nazwę poniżej.",
+      "caveat": "Uwzględniono tylko nazwy, które miały rekord bitsocial w chwili migawki przy starcie. Jeśli twoja dostała rekord później, odbierz nazwę .bso, zanim zrobi to ktoś inny.",
       "label": "Sprawdź swoją nazwę .eth",
       "placeholder": "memes.eth",
       "check": "Sprawdź",
@@ -1017,10 +1017,9 @@
           ]
         },
         "launch": {
-          "q": "Co dzieje się przy starcie?",
+          "q": "Co się stało przy starcie?",
           "a": [
-            "Rejestr startuje zamknięty. Najpierw każda nazwa .bso używana już przez .eth zostaje za darmo zarejestrowana na swojego posiadacza (patrz wyżej). Każdy może wysłać te rejestracje, a opiekunowie projektu chcą wysłać je wszystkie w ciągu godziny od wdrożenia. Publiczna rejestracja rusza godzinę po ostatniej z nich, więc godzina otwarcia jest na łańcuchu z godzinnym wyprzedzeniem. Jeśli proces utknie, rejestracja i tak ruszy siedem dni po wdrożeniu.",
-            "Nazwę możesz zarezerwować przed otwarciem. Rezerwację złożoną co najmniej minutę i najwyżej 24 godziny przed otwarciem można odebrać w chwili otwarcia. Inni mogą w tej samej chwili odbierać tę samą nazwę, a wygrywa transakcja, która zostanie dołączona pierwsza."
+            "Rejestr wystartował zamknięty. Najpierw każda nazwa .bso używana już przez .eth została za darmo zarejestrowana na swojego posiadacza (patrz wyżej). Publiczna rejestracja ruszyła godzinę po ostatniej z nich, 30 listopada 2026 roku, i od tego czasu jest otwarta dla wszystkich."
           ]
         },
         "eth": {

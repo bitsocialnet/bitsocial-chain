@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Gratis voor namen in gebruik",
       "title": "Gebruik je al een .bso-naam? Hij is van jou.",
-      "lead": "Tot nu toe lazen apps memes.bso uit memes.eth. Bij de lancering wordt elke .eth-naam met een bitsocial-record, subnamen inbegrepen, via een airdrop als dezelfde .bso-naam toegewezen aan de wallet die hem bezit, met hetzelfde record en het eerste jaar betaald. Zodra de jouwe geregistreerd is, valt er niets te claimen en niets te betalen. Loopt de airdrop vast, dan opent de registratie zeven dagen na de deployment toch voor iedereen, dus controleer hieronder je naam.",
-      "caveat": "Alleen namen die bij de momentopname van de lancering een bitsocial-record hadden, doen mee. Kreeg de jouwe zijn record later, claim de .bso-naam dan zodra de registratie opent, voordat iemand anders het doet.",
+      "lead": "Tot nu toe lazen apps memes.bso uit memes.eth. Bij de lancering is elke .eth-naam met een bitsocial-record, subnamen inbegrepen, als dezelfde .bso-naam geregistreerd op de wallet die hem bezat, met hetzelfde record en het eerste jaar betaald. Was de jouwe daar een van, dan valt er niets te claimen en niets te betalen. Controleer hieronder je naam.",
+      "caveat": "Alleen namen die bij de momentopname van de lancering een bitsocial-record hadden, deden mee. Kreeg de jouwe zijn record later, claim de .bso-naam dan voordat iemand anders het doet.",
       "label": "Controleer je .eth-naam",
       "placeholder": "memes.eth",
       "check": "Controleren",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Wat gebeurt er bij de lancering?",
+          "q": "Wat gebeurde er bij de lancering?",
           "a": [
-            "Het register start gesloten. Eerst wordt elke .bso-naam die al via .eth in gebruik is gratis geregistreerd op naam van de houder (zie hierboven). Iedereen kan die registraties versturen, en de maintainers willen ze allemaal binnen een uur na de deployment versturen. De publieke registratie opent een uur na de laatste, dus het openingstijdstip staat een uur van tevoren on-chain. Lopen ze vast, dan opent ze toch zeven dagen na de deployment.",
-            "Je kunt een naam vóór de opening reserveren. Een reservering die minstens een minuut en hoogstens 24 uur vóór de opening is gedaan, kan worden geclaimd op het moment dat de registratie opent. Anderen kunnen dezelfde naam op dat moment claimen, en de eerste transactie die in een blok wordt opgenomen wint."
+            "Het register startte gesloten. Eerst werd elke .bso-naam die al via .eth in gebruik was gratis geregistreerd op naam van de houder (zie hierboven). De publieke registratie opende een uur na de laatste daarvan, op 30 november 2026, en staat sindsdien open voor iedereen."
           ]
         },
         "eth": {

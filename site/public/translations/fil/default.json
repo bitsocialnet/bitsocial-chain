@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Libre para sa mga ginagamit nang pangalan",
       "title": "Gumagamit ka na ng .bso name? Sa iyo iyon.",
-      "lead": "Hanggang ngayon, binabasa ng mga app ang memes.bso mula sa memes.eth. Sa paglulunsad, bawat .eth name na may bitsocial record, kasama ang mga subname, ay ia-airdrop bilang parehong .bso name sa wallet na may hawak nito, na may parehong record at bayad na ang unang taon. Kapag na-register na ang pangalan mo, walang kailangang i-claim at walang kailangang bayaran. Kung matigil ang airdrop, magbubukas pa rin ang registration para sa lahat pitong araw pagkatapos ng deployment, kaya tingnan ang pangalan mo sa ibaba.",
-      "caveat": "Kasama lang ang mga pangalang may bitsocial record sa snapshot ng paglulunsad. Kung nakuha ng pangalan mo ang record nito pagkatapos noon, i-claim ang .bso name sa sandaling magbukas ang registration, bago ka maunahan ng iba.",
+      "lead": "Hanggang ngayon, binabasa ng mga app ang memes.bso mula sa memes.eth. Sa paglulunsad, bawat .eth name na may bitsocial record, kasama ang mga subname, ay ni-register bilang parehong .bso name sa wallet na may hawak nito, na may parehong record at bayad na ang unang taon. Kung isa roon ang pangalan mo, walang kailangang i-claim at walang kailangang bayaran. Tingnan ang pangalan mo sa ibaba.",
+      "caveat": "Isinama lang ang mga pangalang may bitsocial record sa snapshot ng paglulunsad. Kung nakuha ng pangalan mo ang record nito pagkatapos noon, i-claim ang .bso name bago ka maunahan ng iba.",
       "label": "Tingnan ang .eth name mo",
       "placeholder": "memes.eth",
       "check": "Tingnan",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Ano ang mangyayari sa paglulunsad?",
+          "q": "Ano ang nangyari sa paglulunsad?",
           "a": [
-            "Sarado ang registry sa simula. Una, ire-register nang libre sa may-hawak nito ang bawat .bso name na ginagamit na sa pamamagitan ng .eth (tingnan sa itaas). Kahit sino ay puwedeng magpadala ng mga registration na iyon, at layunin ng mga maintainer na maipadala ang lahat sa loob ng isang oras mula sa deployment. Magbubukas ang pampublikong registration isang oras pagkatapos ng huli, kaya nasa chain ang oras ng pagbubukas isang oras bago ito. Kung matigil ang mga ito, magbubukas pa rin ito pitong araw pagkatapos ng deployment.",
-            "Puwede kang mag-reserve ng pangalan bago ang pagbubukas. Ang reservation na ginawa nang hindi bababa sa isang minuto at hindi hihigit sa 24 oras bago ang pagbubukas ay puwedeng i-claim sa mismong sandaling magbukas ito. Puwedeng i-claim din ng iba ang parehong pangalan sa sandaling iyon, at ang unang transaction na maisama ang mananalo."
+            "Sarado ang registry noong nagsimula ito. Una, ni-register nang libre sa may-hawak nito ang bawat .bso name na ginagamit na noon sa pamamagitan ng .eth (tingnan sa itaas). Nagbukas ang pampublikong registration isang oras pagkatapos ng huli sa mga iyon, noong Nobyembre 30, 2026, at bukas na ito sa lahat mula noon."
           ]
         },
         "eth": {

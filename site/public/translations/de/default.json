@@ -922,8 +922,8 @@
     "eth": {
       "badge": "Kostenlos für genutzte Namen",
       "title": "Nutzt du schon einen .bso-Namen? Er gehört dir.",
-      "lead": "Bisher lesen Apps memes.bso aus memes.eth. Zum Start wird jeder .eth-Name mit einem bitsocial-Eintrag, Subnamen eingeschlossen, als derselbe .bso-Name per Airdrop an die Wallet verteilt, die ihn hält, mit demselben Eintrag und bezahltem erstem Jahr. Sobald dein Name registriert ist, gibt es nichts zu claimen und nichts zu bezahlen. Falls der Airdrop ins Stocken gerät, öffnet die Registrierung trotzdem sieben Tage nach dem Deployment für alle, also prüfe deinen Namen unten.",
-      "caveat": "Dabei sind nur Namen, die beim Start-Snapshot einen bitsocial-Eintrag hatten. Hat deiner seinen Eintrag erst später bekommen, claime den .bso-Namen, sobald die Registrierung öffnet, bevor es jemand anderes tut.",
+      "lead": "Bisher lesen Apps memes.bso aus memes.eth. Zum Start wurde jeder .eth-Name mit einem bitsocial-Eintrag, Subnamen eingeschlossen, als derselbe .bso-Name auf die Wallet registriert, die ihn hielt, mit demselben Eintrag und bezahltem erstem Jahr. Wenn deiner dabei war, gibt es nichts zu claimen und nichts zu bezahlen. Prüfe deinen Namen unten.",
+      "caveat": "Dabei waren nur Namen, die beim Start-Snapshot einen bitsocial-Eintrag hatten. Hat deiner seinen Eintrag erst später bekommen, claime den .bso-Namen, bevor es jemand anderes tut.",
       "label": "Prüfe deinen .eth-Namen",
       "placeholder": "memes.eth",
       "check": "Prüfen",
@@ -1007,10 +1007,9 @@
           ]
         },
         "launch": {
-          "q": "Was passiert beim Start?",
+          "q": "Was ist beim Start passiert?",
           "a": [
-            "Die Registry startet geschlossen. Zuerst wird jeder .bso-Name, der bereits über .eth genutzt wird, kostenlos auf seinen Halter registriert (siehe oben). Jeder kann diese Registrierungen senden, und die Maintainer wollen sie alle innerhalb einer Stunde nach dem Deployment senden. Die öffentliche Registrierung öffnet eine Stunde nach der letzten, daher steht der Öffnungszeitpunkt eine Stunde vorher on-chain fest. Geraten sie ins Stocken, öffnet sie trotzdem sieben Tage nach dem Deployment.",
-            "Du kannst einen Namen vor der Öffnung reservieren. Eine Reservierung, die mindestens eine Minute und höchstens 24 Stunden vor der Öffnung erfolgt ist, kann im Moment der Öffnung geclaimt werden. Andere können denselben Namen im selben Moment claimen, und die zuerst in einen Block aufgenommene Transaktion gewinnt."
+            "Die Registry startete geschlossen. Zuerst wurde jeder .bso-Name, der bereits über .eth genutzt wurde, kostenlos auf seinen Halter registriert (siehe oben). Die öffentliche Registrierung öffnete eine Stunde nach der letzten dieser Registrierungen, am 30. November 2026, und steht seitdem allen offen."
           ]
         },
         "eth": {
