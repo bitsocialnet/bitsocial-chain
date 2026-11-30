@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Yatırımcılarına değil, kullanıcılarına ait.",
       "supporting": "Hiçbir şirket Bitsocial'ın sahibi değil, dolayısıyla dağıtılacak hisse de yoktu. İlk kullanıcıları ETH ile ödüllendirmek, önce o ETH'yi yatırım yoluyla toplamak demekti; yatırım toplamak da yatırımcılar, bir ortaklık yapısı ve hiç şirketi olmaması gereken bir ağın ortasında bir şirket demek. Bir ağın kendi token'ı, sahipliği o ağı kullanan insanlara vermenin tek yoludur; bu yüzden BSO, ön satış ve ekip tahsisi olmadan ücretsiz dağıtıldı. Bitsocial Chain, bu sahipliğe gerçek bir görev vermek üzere tasarlandı: BSO, Bitsocial uygulamalarının on-chain yaptığı her şeyin gas'ı, yakılan ücretleri ve ortak parası olurdu.",
-      "quote": "ETH'yi airdrop edemezsiniz. Ancak yatırımcılardan toplayabilirsiniz.",
+      "quote": "ETH'yi airdrop etmek için önce fon toplamanız gerekir.",
       "eth": {
         "heading": "ETH ile ödüllendirme",
         "raise": "Önce ETH topla",

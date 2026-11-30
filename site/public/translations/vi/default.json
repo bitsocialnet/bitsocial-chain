@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Thuộc về người dùng, không phải nhà đầu tư.",
       "supporting": "Không công ty nào sở hữu Bitsocial, nên chẳng có cổ phần nào để chia. Muốn thưởng cho người dùng sớm bằng ETH thì trước hết phải gọi vốn để có ETH, mà gọi vốn nghĩa là có nhà đầu tư, có bảng cơ cấu cổ đông và có một công ty đứng giữa một mạng vốn được tạo ra để không có công ty nào. Token riêng của một mạng là cách duy nhất để trao quyền sở hữu cho chính những người dùng nó, vì vậy BSO đã được phát miễn phí, không bán trước và không phân bổ cho đội ngũ. Bitsocial Chain được thiết kế để giao cho quyền sở hữu đó một vai trò: BSO sẽ là phí gas, là phần phí bị đốt và là đồng tiền chung cho mọi hoạt động on-chain của các ứng dụng Bitsocial.",
-      "quote": "Bạn không thể airdrop ETH. Chỉ có thể gọi vốn để có nó.",
+      "quote": "Muốn airdrop ETH, trước hết phải gọi vốn để có nó.",
       "eth": {
         "heading": "Thưởng bằng ETH",
         "raise": "Gọi vốn lấy ETH trước",

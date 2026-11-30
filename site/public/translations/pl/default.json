@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Należy do użytkowników, nie do inwestorów.",
       "supporting": "Bitsocial nie należy do żadnej firmy, więc nie było udziałów do rozdania. Nagrodzenie pierwszych użytkowników w ETH wymagałoby najpierw pozyskania go, a pozyskiwanie kapitału oznacza inwestorów, strukturę udziałową i firmę w samym środku sieci, która miała się obyć bez żadnej firmy. Własny token sieci to jedyny sposób, by przekazać własność ludziom, którzy z niej korzystają, dlatego BSO rozdano za darmo, bez presale i bez puli dla zespołu. Bitsocial Chain zaprojektowano tak, by ta własność miała konkretne zadanie: BSO byłby gazem, spalanymi opłatami i wspólnym pieniądzem wszystkiego, co aplikacje Bitsocial robią on-chain.",
-      "quote": "ETH nie da się rozdać w airdropie. Można je tylko pozyskać od inwestorów.",
+      "quote": "Żeby rozdać ETH w airdropie, trzeba je najpierw pozyskać.",
       "eth": {
         "heading": "Nagrody w ETH",
         "raise": "Najpierw pozyskać ETH",

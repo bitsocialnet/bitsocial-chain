@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "En manos de sus usuarios, no de sus inversores.",
       "supporting": "Ninguna empresa es dueña de Bitsocial, así que no había acciones que repartir. Recompensar a los primeros usuarios en ETH habría exigido recaudarlo primero, y recaudarlo implica inversores, una tabla de capitalización y una empresa en el centro de una red pensada para no tener ninguna. El token propio de una red es la única forma de dar la propiedad a quienes la usan; por eso BSO se regaló, sin preventa y sin asignación para el equipo. Bitsocial Chain está diseñada para darle una función a esa propiedad: BSO sería el gas, las comisiones quemadas y la moneda común de todo lo que las apps de Bitsocial hacen on-chain.",
-      "quote": "No puedes hacer un airdrop de ETH. Solo puedes recaudarlo.",
+      "quote": "Para hacer un airdrop de ETH, primero tienes que recaudarlo.",
       "eth": {
         "heading": "Recompensas en ETH",
         "raise": "Recaudar ETH primero",

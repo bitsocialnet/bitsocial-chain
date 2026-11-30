@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Détenu par ses utilisateurs, pas par ses investisseurs.",
       "supporting": "Aucune entreprise ne possède Bitsocial ; il n’y avait donc aucune action à distribuer. Récompenser les premiers utilisateurs en ETH aurait exigé d’en lever d’abord, et lever de l’ETH implique des investisseurs, une table de capitalisation et une entreprise au cœur d’un réseau conçu pour n’en avoir aucune. Le token propre à un réseau est le seul moyen d’en confier la propriété à ceux qui l’utilisent, c’est pourquoi BSO a été distribué gratuitement, sans prévente et sans allocation pour l’équipe. Bitsocial Chain est conçue pour donner un rôle à cette propriété : BSO serait le gas, les frais brûlés et la monnaie commune de tout ce que les applications Bitsocial font on-chain.",
-      "quote": "On ne peut pas airdropper d’ETH. On ne peut qu’en lever.",
+      "quote": "Pour airdropper de l’ETH, il faut d’abord en lever.",
       "eth": {
         "heading": "Récompenses en ETH",
         "raise": "Lever de l’ETH d’abord",

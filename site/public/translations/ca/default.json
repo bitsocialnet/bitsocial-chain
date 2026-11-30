@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "En mans dels seus usuaris, no dels seus inversors.",
       "supporting": "Cap empresa no és propietària de Bitsocial, així que no hi havia accions per repartir. Recompensar els primers usuaris en ETH hauria exigit captar-lo primer, i captar-lo vol dir inversors, una taula de capitalització i una empresa al centre d'una xarxa pensada per no tenir-ne cap. El token propi d'una xarxa és l'única manera de donar-ne la propietat a qui la fa servir; per això BSO es va regalar, sense preventa i sense assignació per a l'equip. Bitsocial Chain està dissenyada per donar una funció a aquesta propietat: BSO seria el gas, les comissions cremades i la moneda comuna de tot el que les aplicacions de Bitsocial fan on-chain.",
-      "quote": "No pots fer un airdrop d'ETH. Només el pots captar.",
+      "quote": "Per fer un airdrop d'ETH, primer l'has de captar.",
       "eth": {
         "heading": "Recompenses en ETH",
         "raise": "Captar ETH primer",

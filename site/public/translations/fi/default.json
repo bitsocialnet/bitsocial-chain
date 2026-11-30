@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Käyttäjiensä omistama, ei sijoittajiensa.",
       "supporting": "Mikään yritys ei omista Bitsocialia, joten jaettavia osakkeita ei ollut. Varhaisten käyttäjien palkitseminen ETH:lla olisi vaatinut ETH:n keräämistä ensin, ja rahoituksen kerääminen tarkoittaa sijoittajia, osakasluetteloa ja yritystä keskellä verkostoa, jonka on tarkoitus toimia ilman sellaista. Verkoston oma token on ainoa tapa antaa omistajuus niille, jotka sitä käyttävät, joten BSO jaettiin ilmaiseksi, ilman ennakkomyyntiä ja ilman tiimin osuutta. Bitsocial Chain on suunniteltu antamaan tälle omistajuudelle tehtävä: BSO olisi gas, poltetut maksut ja yhteinen raha kaikessa, mitä Bitsocial-sovellukset tekevät on-chain.",
-      "quote": "ETH:ta ei voi jakaa airdropilla. Sitä voi vain kerätä.",
+      "quote": "Jotta ETH:ta voi jakaa airdropilla, se on ensin kerättävä.",
       "eth": {
         "heading": "Palkkiot ETH:na",
         "raise": "Kerää ensin ETH:ta",

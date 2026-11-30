@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "Në pronësi të përdoruesve, jo të investitorëve.",
       "supporting": "Asnjë kompani nuk e zotëron Bitsocial, ndaj nuk kishte aksione për të shpërndarë. Shpërblimi i përdoruesve të parë në ETH do të kërkonte që ETH të mblidhej më parë, dhe mbledhja e tij do të thotë investitorë, një regjistër aksionarësh dhe një kompani në qendër të një rrjeti që është menduar të mos ketë asnjë. Tokeni i vetë rrjetit është mënyra e vetme për t'ua dhënë pronësinë njerëzve që e përdorin, ndaj BSO u shpërnda falas, pa presale dhe pa alokim për ekipin. Bitsocial Chain është projektuar për t'i dhënë kësaj pronësie një funksion: BSO do të ishte gas-i, tarifat e djegura dhe paraja e përbashkët e gjithçkaje që aplikacionet Bitsocial bëjnë on-chain.",
-      "quote": "Nuk mund të bësh airdrop ETH. Mund vetëm ta mbledhësh.",
+      "quote": "Për të bërë airdrop ETH, fillimisht duhet ta mbledhësh.",
       "eth": {
         "heading": "Shpërblime në ETH",
         "raise": "Mblidh fillimisht ETH",

@@ -74,7 +74,7 @@
     "whyBso": {
       "title": "A felhasználóké, nem a befektetőké.",
       "supporting": "A Bitsocialt egyetlen cég sem birtokolja, így nem voltak kiosztható részvények. Ha a korai felhasználókat ETH-ban jutalmazták volna, azt előbb be kellett volna gyűjteni, a tőkebevonás pedig befektetőket, tulajdonosi struktúrát és egy céget jelent egy olyan hálózat közepén, amelyben épp nem kellene cégnek lennie. Egy hálózat saját tokenje az egyetlen módja annak, hogy a tulajdonjogot azok kapják meg, akik használják, ezért a BSO-t ingyen osztották szét, presale és csapatnak félretett rész nélkül. A Bitsocial Chain úgy van megtervezve, hogy feladatot adjon ennek a tulajdonjognak: a BSO lenne a gas, az elégetett díjak és a közös pénz mindabban, amit a Bitsocial alkalmazások on-chain végeznek.",
-      "quote": "Az ETH-t nem lehet airdroppal kiosztani. Csak begyűjteni lehet.",
+      "quote": "Ahhoz, hogy ETH-t airdroppal kioszthass, előbb be kell gyűjtened.",
       "eth": {
         "heading": "Jutalom ETH-ban",
         "raise": "Előbb ETH-t kell begyűjteni",
