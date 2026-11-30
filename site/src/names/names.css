@@ -151,8 +151,9 @@
   border-bottom-color: var(--nm-bad);
 }
 
-.nm-plate-name:focus-within {
-  box-shadow: 0 2px 0 var(--signal);
+/* Focus recolours the one underline. A name being checked keeps its verdict's colour instead. */
+.nm-plate-name:focus-within:not([data-tone="ok"], [data-tone="bad"]) {
+  border-bottom-color: var(--signal);
 }
 
 .nm-plate-sizer,
@@ -618,6 +619,35 @@
   color: var(--ink);
 }
 
+/* Waiting on the wallet or on the chain: the one thing on the page that needs watching. */
+.nm-step-status[data-tone="busy"] {
+  color: var(--nm-warn);
+  font-weight: 600;
+}
+
+.nm-step-status[data-tone="busy"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-end: 0.5em;
+  vertical-align: -0.1em;
+  border: 2px solid var(--nm-warn-soft);
+  border-top-color: var(--nm-warn);
+  border-radius: 50%;
+  animation: nm-spin 0.8s linear infinite;
+}
+
+@keyframes nm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nm-step-actions > .nm-step-status {
+  margin: 0;
+}
+
 .nm-record-row {
   display: flex;
   flex-wrap: wrap;
@@ -980,6 +1010,10 @@
 @media (prefers-reduced-motion: reduce) {
   .nm-faq-question::after {
     transition: none;
+  }
+
+  .nm-step-status[data-tone="busy"]::before {
+    animation: none;
   }
 }
 

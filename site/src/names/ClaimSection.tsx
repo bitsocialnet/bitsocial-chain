@@ -444,7 +444,7 @@ export default function ClaimSection({
     const canStop =
       sentAt !== null && (context !== null || current.step !== "commit" || pending === null);
     return (
-      <p className="nm-step-status" role="status">
+      <p className="nm-step-status" data-tone="busy" role="status">
         {context}
         {current.hash ? t("names.claim.waitingForTx") : t("names.claim.confirmInWallet")}
         {current.hash && <TxLink hash={current.hash} />}
@@ -535,6 +535,11 @@ export default function ClaimSection({
         {t(opening.status === "loading" ? "names.checks.checking" : "names.checks.lookupFailed")}
       </p>
     );
+
+  // A step's status sits beside its button while the button is shown, and below the step otherwise.
+  const reserveShown =
+    mode === "register" && !!wallet && !pending && opening.status === "known" && !tooEarly;
+  const claimShown = !!pending && !!wallet && readyAt !== null;
 
   const connectBlock = !wallet && mode !== "idle" && (
     <div className="nm-connect">
@@ -631,17 +636,20 @@ export default function ClaimSection({
                       {t("names.claim.reserveTooEarly", { date: format.dateTime(reserveFrom) })}
                     </p>
                   ) : (
-                    <button
-                      type="button"
-                      className="nm-button nm-button-primary"
-                      disabled={busy}
-                      onClick={reserve}
-                    >
-                      {t("names.claim.reserveAction", { name })}
-                    </button>
+                    <div className="nm-step-actions">
+                      <button
+                        type="button"
+                        className="nm-button nm-button-primary"
+                        disabled={busy}
+                        onClick={reserve}
+                      >
+                        {t("names.claim.reserveAction", { name })}
+                      </button>
+                      {status("commit")}
+                    </div>
                   )))}
               {pending && !committing && (
-                <p className="nm-step-status" data-tone={pending.confirmed ? "ok" : undefined}>
+                <p className="nm-step-status" data-tone={pending.confirmed ? "ok" : "busy"}>
                   {pending.confirmed
                     ? t("names.claim.reserved", {
                         time: format.dateTime(pending.committedAt + MAX_COMMITMENT_AGE),
@@ -666,7 +674,7 @@ export default function ClaimSection({
                   {t("names.claim.notSaved")}
                 </p>
               )}
-              {status("commit")}
+              {!reserveShown && status("commit")}
             </div>
           </li>
 
@@ -715,9 +723,10 @@ export default function ClaimSection({
                       {t("names.claim.startOver")}
                     </button>
                   )}
+                  {status("reveal")}
                 </div>
               )}
-              {status("reveal")}
+              {!claimShown && status("reveal")}
             </div>
           </li>
 
@@ -787,20 +796,24 @@ export default function ClaimSection({
           <h3 className="nm-step-title">{t("names.claim.renewTitle")}</h3>
           <p className="nm-step-text">{t("names.claim.renewBody")}</p>
           <p className="nm-step-meta">{t("names.claim.renewMeta", { price: format.eth(fee) })}</p>
-          {wallet && (
-            <button
-              type="button"
-              className={cn(
-                "nm-button",
-                state === "current" ? "nm-button-primary" : "nm-button-quiet",
-              )}
-              disabled={busy || blocked("renew")}
-              onClick={renew}
-            >
-              {t("names.claim.renewAction", { name, price: format.eth(fee) })}
-            </button>
+          {wallet ? (
+            <div className="nm-step-actions">
+              <button
+                type="button"
+                className={cn(
+                  "nm-button",
+                  state === "current" ? "nm-button-primary" : "nm-button-quiet",
+                )}
+                disabled={busy || blocked("renew")}
+                onClick={renew}
+              >
+                {t("names.claim.renewAction", { name, price: format.eth(fee) })}
+              </button>
+              {status("renew")}
+            </div>
+          ) : (
+            status("renew")
           )}
-          {status("renew")}
         </div>
       </li>
     );
