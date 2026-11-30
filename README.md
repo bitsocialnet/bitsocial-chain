@@ -84,7 +84,7 @@ There is deliberately **no L1 contract** in the intent path: an intent is any tr
 
 Docs: [SPEC.md](SPEC.md) (normative protocol rules) · [DESIGN.md](DESIGN.md) (rationale and roadmap fit) · [POC_LIMITATIONS.md](POC_LIMITATIONS.md) (shortcuts taken).
 
-Research: [RESEARCH_NATIVE_ROLLUPS.md](RESEARCH_NATIVE_ROLLUPS.md) (production architecture candidate and a `.gwei` fork for names) · [RESEARCH_EEZ.md](RESEARCH_EEZ.md) (Ethereum Economic Zone, synchronous composability with L1) · [RESEARCH_AZTEC_VS_FACET.md](RESEARCH_AZTEC_VS_FACET.md) (privacy lane) · [RESEARCH_INTERFOLD_CRISP.md](RESEARCH_INTERFOLD_CRISP.md) (sealed-bid auctions, secret ballots) · [ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md) (burn vs. liquidity, AgoraSwap, community tokens).
+Research: [RESEARCH_NATIVE_ROLLUPS.md](RESEARCH_NATIVE_ROLLUPS.md) (production architecture candidate and a `.gwei` fork for names) · [RESEARCH_EEZ.md](RESEARCH_EEZ.md) (Ethereum Economic Zone, synchronous composability with L1) · [RESEARCH_AZTEC_VS_FACET.md](RESEARCH_AZTEC_VS_FACET.md) (privacy lane) · [RESEARCH_INTERFOLD_CRISP.md](RESEARCH_INTERFOLD_CRISP.md) (sealed-bid auctions, secret ballots) · [RESEARCH_CREATOR_TOKENS.md](RESEARCH_CREATOR_TOKENS.md) (creator coins burned on admission to a creator collective) · [ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md) (burn vs. liquidity, AgoraSwap, community tokens).
 
 ## Setup
 
