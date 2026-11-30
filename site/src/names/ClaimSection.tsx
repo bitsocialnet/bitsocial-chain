@@ -92,10 +92,9 @@ export default function ClaimSection({
   // and its step stays disabled for its name and account until no transaction with its sender
   // and nonce can be: sending it again could pay twice, as two renewals both charge the fee.
   const [unresolved, setUnresolved] = useState<Unresolved[]>([]);
-  const [problemState, setProblemState] = useState<{
-    for: string;
-    problem: TransactionProblem;
-  } | null>(null);
+  // By scope (see below): a transaction followed in the background for one name can end while
+  // another name is on screen, and must not replace what that name's card reports.
+  const [problems, setProblems] = useState<Record<string, TransactionProblem>>({});
   const [done, setDone] = useState<{ step: Step; hash: Hash; label: string } | null>(null);
   // Kept with the name and account it was typed for (see `scope`), so it never goes to another.
   const [recordDraft, setRecordDraft] = useState({ for: "", value: "" });
@@ -108,9 +107,15 @@ export default function ClaimSection({
   // Errors and the record draft belong to one name and wallet account: switching either hides
   // them, so a message about one name never shows under another.
   const scope = `${label ?? ""}|${account ?? ""}`;
-  const problem = problemState?.for === scope ? problemState.problem : null;
+  const problem = problems[scope] ?? null;
   const setProblem = (next: TransactionProblem | null, forScope = scope) =>
-    setProblemState(next && { for: forScope, problem: next });
+    setProblems((all) =>
+      next
+        ? { ...all, [forScope]: next }
+        : forScope in all
+          ? Object.fromEntries(Object.entries(all).filter(([key]) => key !== forScope))
+          : all,
+    );
   const owned =
     nameState?.status === "taken" && account !== null && isAddressEqual(nameState.owner, account);
   // Anyone can renew a registered name (BSIP-13), so a friend can keep it alive; only its holder
@@ -311,8 +316,9 @@ export default function ClaimSection({
         onSent,
         signal,
       );
-      removePendingClaim(claimToReveal);
-      bumpPending();
+      // The saved secret stays until its 24 hours are up. The reveal's block can still be
+      // replaced, and if the reveal then isn't mined again the commitment is live but only this
+      // secret can claim it. While the name is registered the reservation isn't shown.
       onChanged({
         label: claimToReveal.label,
         block: receipt.blockNumber,
@@ -371,12 +377,6 @@ export default function ClaimSection({
     const { receipt, replaced } = await settleTransaction(item.hash);
     setUnresolved((list) => list.filter((other) => other.hash !== item.hash));
     if (!replaced && receipt.status === "success") {
-      const revealed =
-        item.step === "reveal" && item.account ? findPendingClaim(item.label, item.account) : null;
-      if (revealed) {
-        removePendingClaim(revealed);
-        bumpPending();
-      }
       setDone({ step: item.step, hash: receipt.transactionHash, label: item.label });
     } else {
       setProblem({ kind: "revert", error: replaced ? "Replaced" : "Reverted" }, item.scope);

@@ -3,11 +3,13 @@ import {
   type Address,
   BaseError,
   ContractFunctionRevertedError,
+  createPublicClient,
   createWalletClient,
   custom,
   type EIP1193Provider,
   getAddress,
   type Hash,
+  isAddressEqual,
   numberToHex,
   UserRejectedRequestError,
 } from "viem";
@@ -173,8 +175,20 @@ export async function sendRegistryCall(
   // Read before sending, so the transaction's nonce is still unused at this block.
   const openAt = await publicClient.getBlockNumber();
   const hash = await walletClient.writeContract(request);
-  following.set(hash, { hash, openAt });
+  const followed: Followed = { hash, openAt };
+  following.set(hash, followed);
   onSent(hash);
+  // The wallet's own node has the transaction before the public RPCs do, and for a wallet that
+  // broadcasts privately it can be the only one that ever shows the original. Without its sender
+  // and nonce, a cancel or a replacement could not be told from a transaction that is only slow.
+  void createPublicClient({ chain: NAMES_CHAIN, transport: custom(wallet.provider) })
+    .getTransaction({ hash })
+    .then(
+      (sent) => {
+        if (sent.hash === hash && isAddressEqual(sent.from, account)) followed.sent ??= sent;
+      },
+      () => {},
+    );
   const { receipt, replaced } = await settleTransaction(hash, signal);
   if (replaced) throw new RegistryCallFailed({ kind: "revert", error: "Replaced" });
   if (receipt.status !== "success")

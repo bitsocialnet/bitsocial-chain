@@ -130,6 +130,9 @@ export async function lookupName(label: string, minBlock?: bigint): Promise<Name
   return (await lookupNameAt(label, minBlock)).state;
 }
 
+const CATCH_UP_TRIES = 6;
+const CATCH_UP_MS = 2_000;
+
 /** `lookupName`, with the block it read at, so a later read of the name can stay at or above it. */
 export async function lookupNameAt(
   label: string,
@@ -139,7 +142,17 @@ export async function lookupNameAt(
   const tokenId = tokenIdFor(label);
   // One block for every read below: left at "latest", each call could be answered at a different
   // head, and the block reported back could be older than the state that was read.
-  const head = await publicClient.getBlockNumber();
+  let head = await publicClient.getBlockNumber();
+  // The node answering can be a block behind the one that returned a receipt. Asking it for a
+  // block it doesn't have yet fails the lookup, so give it a block's time to catch up first.
+  for (
+    let tries = 0;
+    minBlock !== undefined && head < minBlock && tries < CATCH_UP_TRIES;
+    tries++
+  ) {
+    await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
+    head = await publicClient.getBlockNumber({ cacheTime: 0 });
+  }
   const blockNumber = minBlock !== undefined && minBlock > head ? minBlock : head;
   const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
   const [record, premium, block] = await Promise.all([

@@ -22,10 +22,15 @@ const { outputFiles } = await build({
   platform: "browser",
   write: false,
 });
-const { checkFollowed, settleFollowed, TransactionNotFoundError, TransactionReceiptNotFoundError } =
-  await import(
-    `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`
-  );
+const {
+  checkFollowed,
+  settleFollowed,
+  REORG_MARGIN,
+  TransactionNotFoundError,
+  TransactionReceiptNotFoundError,
+} = await import(
+  `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`
+);
 
 const visitor = "0xe2eea174e91611ee38705365c2fa11f9c31029b1";
 const registry = "0x5fbdb2315678afecb367f032d93f642f64180aa3";
@@ -176,7 +181,7 @@ test("a dropped transaction stays unsettled until its nonce is used", async () =
     chain.mine();
     assert.equal(await checkFollowed(chain.rpc, followed), null, "its nonce can still be mined");
   }
-  assert.equal(followed.openAt, 105n);
+  assert.equal(followed.openAt, 100n, "a recent block can still be replaced, so the bound stays");
   chain.mine(chain.cancel(tx));
   const settled = await checkFollowed(chain.rpc, followed);
   assert.equal(settled.replaced, true);
@@ -207,6 +212,20 @@ test("a reverted speed-up settles as the same call, with its failed receipt", as
   assert.equal(settled.receipt.status, "reverted");
 });
 
+test("the nonce search's lower bound stays a reorg's depth behind the head", async () => {
+  const chain = fakeChain();
+  const { tx, followed } = sendFollowed(chain);
+  await checkFollowed(chain.rpc, followed);
+  chain.drop(tx);
+  for (let block = 0; block < Number(REORG_MARGIN) + 5; block += 1) chain.mine();
+  assert.equal(await checkFollowed(chain.rpc, followed), null);
+  assert.equal(followed.openAt, chain.head() - REORG_MARGIN);
+  chain.mine(chain.cancel(tx));
+  const settled = await checkFollowed(chain.rpc, followed);
+  assert.equal(settled.replaced, true);
+  assert.equal(settled.receipt.blockNumber, chain.head());
+});
+
 test("following again after a stopped wait carries on from what it saw", async () => {
   const chain = fakeChain();
   const { tx, followed } = sendFollowed(chain);
@@ -221,7 +240,10 @@ test("following again after a stopped wait carries on from what it saw", async (
 
   const faster = chain.speedUp(tx);
   chain.mine(faster);
-  const settled = await settleFollowed(chain.rpc, followed, { pollMs: 5 });
+  const settled = await settleFollowed(chain.rpc, followed, {
+    pollMs: 5,
+    signal: AbortSignal.timeout(2_000),
+  });
   assert.equal(settled.replaced, false);
   assert.equal(settled.receipt.transactionHash, faster.hash);
 });
@@ -239,6 +261,9 @@ test("an RPC error while following is retried", async (t) => {
     },
   };
   chain.mine(tx);
-  const settled = await settleFollowed(flaky, followed, { pollMs: 5 });
+  const settled = await settleFollowed(flaky, followed, {
+    pollMs: 5,
+    signal: AbortSignal.timeout(2_000),
+  });
   assert.equal(settled.receipt.transactionHash, tx.hash);
 });

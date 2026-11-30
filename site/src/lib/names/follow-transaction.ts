@@ -48,6 +48,14 @@ export type Followed = {
  */
 export type Settled = { receipt: TransactionReceipt; replaced: boolean };
 
+/**
+ * How far behind the head the nonce search's lower bound stays. A block more recent than this can
+ * still be replaced, and a bound moved onto it would sit above a transaction that the replacing
+ * block mines, which no later search could find. Ethereum finalizes within about 96 blocks, and
+ * public nodes keep the state of the last 128.
+ */
+export const REORG_MARGIN = 96n;
+
 function missing(error: unknown): null {
   if (error instanceof TransactionReceiptNotFoundError || error instanceof TransactionNotFoundError)
     return null;
@@ -76,7 +84,8 @@ export async function checkFollowed(
   // A node behind the one that answered before can return an older head.
   if (head <= followed.openAt) return null;
   if (!(await usedBy(head))) {
-    followed.openAt = head;
+    const settledBound = head - REORG_MARGIN;
+    if (settledBound > followed.openAt) followed.openAt = settledBound;
     return null;
   }
 
