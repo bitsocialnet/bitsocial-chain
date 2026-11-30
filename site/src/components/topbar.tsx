@@ -19,7 +19,7 @@ import {
   BITSOCIAL_URL,
   CHART_PATH,
   type ExternalLink,
-  DOMAINS_PATH,
+  NAMES_PATH,
   RICH_LIST_PATH,
 } from "@/lib/site";
 import { cn, getScrollBehavior } from "@/lib/utils";
@@ -68,7 +68,7 @@ function NavLink({
 
 const FAQ_ID = "faq";
 
-export type TopbarPage = "home" | "rich-list" | "chart" | "domains";
+export type TopbarPage = "home" | "rich-list" | "chart" | "names";
 
 // Which HTML entry renders the topbar. The FAQ only exists on the landing page.
 const TopbarPageContext = createContext<TopbarPage>("home");
@@ -77,8 +77,8 @@ function FaqNavLink({ onClick, className }: { onClick?: () => void; className?: 
   const { t } = useTranslation();
   const page = useContext(TopbarPageContext);
 
-  // The landing and domains pages have their own FAQ; the other pages link to the landing one.
-  if (page !== "home" && page !== "domains") {
+  // The landing and names pages have their own FAQ; the other pages link to the landing one.
+  if (page !== "home" && page !== "names") {
     return (
       <a href={`/#${FAQ_ID}`} className={cn(navLinkClassName, className)} onClick={onClick}>
         {t("nav.faq")}
@@ -161,9 +161,9 @@ function SiteNavLinks({ onClick, className }: { onClick?: () => void; className?
   return (
     <>
       <PageNavLink
-        page="domains"
-        href={DOMAINS_PATH}
-        label={t("nav.domains")}
+        page="names"
+        href={NAMES_PATH}
+        label={t("nav.names")}
         onClick={onClick}
         className={className}
       />

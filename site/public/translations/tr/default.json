@@ -6,7 +6,7 @@
     "faq": "SSS",
     "richList": "Zengin listesi",
     "chart": "Grafik",
-    "domains": "Alan adları"
+    "names": "Adlar"
   },
   "languageSelector": {
     "title": "Dil seçin",
@@ -30,7 +30,7 @@
     "statusCta": "Zincir henüz yayında değil, güncellemeler için abone olun",
     "title": "Kriptonun eksik <mark>sosyal katmanı</mark>",
     "supporting": "Kripto bir kumarhaneye dönüştü, çünkü Web2, TradFi ve merkezi altyapı dağıtım raylarına sahip ve teşvikleri çarpıtıyor. Bitsocial Chain bunu düzeltir: toplulukların kendi ağlarına, token'larına ve gelirlerine sahip olduğu, durdurulamaz ve tamamen merkezi olmayan bir <l2Link>Ethereum L2</l2Link> <appchainLink>uygulama zinciri</appchainLink>.",
-    "domainsCta": "Bugün .bso alan adınızı alın"
+    "namesCta": "Bugün .bso adınızı alın"
   },
   "layers": {
     "ariaLabel": "Kriptonun üst üste dizilmiş üç katmanı: en üstte Bitsocial ağındaki sosyal uygulamalar, en altta Ethereum L1 mutabakatı ve ikisinin arasındaki boşluğa oturan, parlayan eksik katman olarak alevlenen, BSO ile çalışan Ethereum L2 uygulama zinciri Bitsocial Chain. Katmanların içinden bir enerji omurgası geçiyor.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso Alan Adları - Topluluğunuza veya Profilinize Bir Ad Verin",
-      "description": "Bir Bitsocial topluluğu veya profili için .bso alan adı kaydedin. Ad, cüzdanınızın Ethereum'da sahip olduğu bir NFT'dir; yılda 0,0005 ETH'den başlar ve her Bitsocial uygulamasında açılır."
+      "title": ".bso Adları - Topluluğunuza veya Profilinize Bir Ad Verin",
+      "description": "Bir Bitsocial topluluğu veya profili için .bso adı kaydedin. Ad, cüzdanınızın Ethereum'da sahip olduğu bir NFT'dir; yılda 0,0005 ETH'den başlar ve her Bitsocial uygulamasında açılır."
     },
     "hero": {
       "titleCommunity": "Topluluğunuza bir ad verin",
@@ -811,7 +811,6 @@
       "notDeployed": "Kayıt defteri yayına girince kontrol edilir",
       "yearly": "Yılda {{price}}",
       "yearlyShort": "Yılda {{price}}, {{count}} karakterlik adların fiyatı",
-      "yearlyBytes": "Yılda {{price}}, {{count}} baytlık uzunluğuna göre fiyatlandırılır",
       "withPremium": "İlk yıl için {{premium}} prim dahil {{price}}",
       "tooShort": "Çok kısa: bir ad en az 3 karakter olmalıdır."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "Safe'in {{owners}} anahtarından {{threshold}} tanesinin imzası",
       "signersUnknown": "Safe'in anahtarlarından birkaçının imzası",
-      "priceLength": "Ad uzunluğu",
+      "priceLength": "Karakter sayısı",
       "pricePerYear": "Yıllık",
-      "bytes_one": "{{count}} bayt",
-      "bytes_other": "{{count}} bayt",
-      "bytesOrMore_one": "{{count}} bayt veya daha fazla",
-      "bytesOrMore_other": "{{count}} bayt veya daha fazla",
       "contract": "Kayıt defteri sözleşmesi",
       "safe": "Ücret Safe'i",
       "spec": "BSIP-13'ü okuyun",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Bir adın maliyeti nedir?",
           "a": [
-            "Yıllık fiyat adın bayt cinsinden uzunluğuna bağlıdır ve yenileme de aynı fiyattır. Ethereum gas ücreti ayrıca ödenir. a–z harfleri, rakamlar ve kısa çizgiler birer bayt, aksanlı, Yunan veya Kiril harfleri iki, Çince veya Japonca karakterler üç, emoji ise genellikle dört bayt tutar. Bir ad ayrıca en az 3 karakter olmalıdır ve her karakter bir Unicode kod noktası olarak sayılır; bu yüzden iki harfli bir ad, tek bir Çince karakter veya çoğu tek emoji kaydedilemez."
+            "Yıllık fiyat adın kaç karakter olduğuna bağlıdır ve yenileme de aynı fiyattır. Ethereum gas ücreti ayrıca ödenir. Hangi yazı sisteminde olursa olsun her karakter bir sayılır: bir harf, bir rakam, bir kısa çizgi, bir Çince karakter. Bazı emojiler birkaç karakterden oluşur ve o kadar karakter sayılır. Bir ad en az 3 karakter olmalıdır; bu yüzden iki harfli bir ad veya tek bir Çince karakter kaydedilemez."
           ]
         },
         "claiming": {

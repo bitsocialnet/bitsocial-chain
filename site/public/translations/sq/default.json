@@ -6,7 +6,7 @@
     "faq": "Pyetje të shpeshta",
     "richList": "Lista e mbajtësve",
     "chart": "Grafiku",
-    "domains": "Domene"
+    "names": "Emra"
   },
   "languageSelector": {
     "title": "Zgjidh gjuhën",
@@ -30,7 +30,7 @@
     "statusCta": "Zinxhiri nuk është ende live, abonohu për përditësime",
     "title": "<mark>Shtresa sociale</mark> që i mungon kriptos",
     "supporting": "Kripto u bë kazino sepse Web2, TradFi dhe infrastruktura e centralizuar zotërojnë kanalet e shpërndarjes dhe i shtrembërojnë stimujt. Bitsocial Chain e rregullon këtë: një <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> i pandalshëm, plotësisht i decentralizuar, ku komunitetet zotërojnë rrjetet e tyre, tokenët e tyre dhe të ardhurat e tyre.",
-    "domainsCta": "Merr sot domenin tënd .bso"
+    "namesCta": "Merr sot emrin tënd .bso"
   },
   "layers": {
     "ariaLabel": "Tri shtresa të renditura të kriptos: aplikacionet sociale në rrjetin Bitsocial sipër, shlyerja e Ethereum L1 në bazë, dhe Bitsocial Chain, appchain-i Ethereum L2 i fuqizuar nga BSO, që ndizet si shtresa e munguar e ndritshme e ngjitur në hapësirën mes tyre, e përshkuar nga një shtyllë energjie.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domene .bso - Një emër për komunitetin ose profilin tënd",
-      "description": "Regjistro një domen .bso për një komunitet ose profil Bitsocial. Emri është një NFT në Ethereum që e zotëron portofoli yt, nga 0,0005 ETH në vit, dhe hapet në çdo aplikacion Bitsocial."
+      "title": "Emra .bso - Një emër për komunitetin ose profilin tënd",
+      "description": "Regjistro një emër .bso për një komunitet ose profil Bitsocial. Emri është një NFT në Ethereum që e zotëron portofoli yt, nga 0,0005 ETH në vit, dhe hapet në çdo aplikacion Bitsocial."
     },
     "hero": {
       "titleCommunity": "Jepi një emër komunitetit tënd",
@@ -811,7 +811,6 @@
       "notDeployed": "Kontrollohet kur të niset regjistri",
       "yearly": "{{price}} në vit",
       "yearlyShort": "{{price}} në vit, çmimi për emrat me {{count}} karaktere",
-      "yearlyBytes": "{{price}} në vit, sipas {{count}} bajtëve të tij",
       "withPremium": "{{price}} për vitin e parë, përfshirë një çmim shtesë prej {{premium}}",
       "tooShort": "Shumë i shkurtër: një emër duhet të ketë të paktën 3 karaktere."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{threshold}} nga {{owners}} çelësat e tij duhet të nënshkruajnë çdo veprim",
       "signersUnknown": "Disa nga çelësat e tij duhet të nënshkruajnë çdo veprim",
-      "priceLength": "Gjatësia e emrit",
+      "priceLength": "Karaktere",
       "pricePerYear": "Në vit",
-      "bytes_one": "{{count}} bajt",
-      "bytes_other": "{{count}} bajtë",
-      "bytesOrMore_one": "{{count}} bajt ose më shumë",
-      "bytesOrMore_other": "{{count}} bajtë ose më shumë",
       "contract": "Kontrata e regjistrit",
       "safe": "Safe-i i tarifave",
       "spec": "Lexo BSIP-13",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Sa kushton një emër?",
           "a": [
-            "Çmimi vjetor varet nga gjatësia e emrit në bajtë, dhe rinovimi kushton njësoj. Gas-i i Ethereum paguhet veçmas. Shkronjat a–z, shifrat dhe vizat zënë nga një bajt secila, shkronjat me theks, greke ose cirilike nga dy, karakteret kineze ose japoneze nga tre dhe emoji-t zakonisht nga katër. Një emër duhet të ketë gjithashtu të paktën 3 karaktere, secili i numëruar si një pikë kodi Unicode, kështu që një emër me dy shkronja, një karakter i vetëm kinez ose shumica e emoji-ve të vetme nuk mund të regjistrohen."
+            "Çmimi vjetor varet nga sa karaktere ka emri, dhe rinovimi kushton njësoj. Gas-i i Ethereum paguhet veçmas. Çdo karakter numërohet si një, në çdo sistem shkrimi: një shkronjë, një shifër, një vizë, një karakter kinez. Disa emoji përbëhen nga disa karaktere dhe numërohen si aq karaktere. Një emër duhet të ketë të paktën 3 karaktere, kështu që një emër me dy shkronja ose një karakter i vetëm kinez nuk mund të regjistrohen."
           ]
         },
         "claiming": {

@@ -75,14 +75,10 @@ export default function NamesFaq() {
                           </tr>
                         </thead>
                         <tbody>
-                          {PRICE_LENGTHS.map((bytes) => (
-                            <tr key={bytes}>
-                              <td>
-                                {bytes === 5
-                                  ? t("names.faq.bytesOrMore", { count: bytes })
-                                  : t("names.faq.bytes", { count: bytes })}
-                              </td>
-                              <td>{format.eth(feeForLength(bytes))}</td>
+                          {PRICE_LENGTHS.map((length) => (
+                            <tr key={length}>
+                              <td>{length === 5 ? `${length}+` : length}</td>
+                              <td>{format.eth(feeForLength(length))}</td>
                             </tr>
                           ))}
                         </tbody>

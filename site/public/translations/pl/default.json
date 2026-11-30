@@ -6,7 +6,7 @@
     "faq": "Najczęstsze pytania",
     "richList": "Lista posiadaczy",
     "chart": "Wykres",
-    "domains": "Domeny"
+    "names": "Nazwy"
   },
   "languageSelector": {
     "title": "Wybierz język",
@@ -30,7 +30,7 @@
     "statusCta": "Łańcuch jeszcze nie działa, subskrybuj aktualizacje",
     "title": "Brakująca <mark>warstwa społeczna</mark> kryptowalut",
     "supporting": "Świat krypto stał się kasynem, bo Web2, TradFi i scentralizowana infrastruktura kontrolują szlaki dystrybucji i wypaczają zachęty. Bitsocial Chain to naprawia: niepowstrzymany, w pełni zdecentralizowany <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link>, w którym społeczności są właścicielami swoich sieci, tokenów i przychodów.",
-    "domainsCta": "Zdobądź swoją domenę .bso już dziś"
+    "namesCta": "Zdobądź swoją nazwę .bso już dziś"
   },
   "layers": {
     "ariaLabel": "Trzy ułożone warstwy krypto: aplikacje społecznościowe w sieci Bitsocial na szczycie, rozliczenia Ethereum L1 u podstawy oraz Bitsocial Chain, appchain Ethereum L2 zasilany przez BSO, który rozbłyska jako świecąca brakująca warstwa wsuwająca się w lukę między nimi, a przez całość biegnie energetyczny kręgosłup.",
@@ -759,8 +759,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domeny .bso – nazwij swoją społeczność lub profil",
-      "description": "Zarejestruj domenę .bso dla społeczności lub profilu w Bitsocial. Nazwa to NFT na Ethereum należące do twojego portfela, kosztuje od 0,0005 ETH rocznie i otwiera się w każdej aplikacji Bitsocial."
+      "title": "Nazwy .bso – nazwij swoją społeczność lub profil",
+      "description": "Zarejestruj nazwę .bso dla społeczności lub profilu w Bitsocial. Nazwa to NFT na Ethereum należące do twojego portfela, kosztuje od 0,0005 ETH rocznie i otwiera się w każdej aplikacji Bitsocial."
     },
     "hero": {
       "titleCommunity": "Nadaj nazwę swojej społeczności",
@@ -821,7 +821,6 @@
       "notDeployed": "Sprawdzane po starcie rejestru",
       "yearly": "{{price}} rocznie",
       "yearlyShort": "{{price}} rocznie – cena dla nazw o długości {{count}} zn.",
-      "yearlyBytes": "{{price}} rocznie – cena według rozmiaru w bajtach: {{count}}",
       "withPremium": "{{price}} za pierwszy rok, w tym dopłata {{premium}}",
       "tooShort": "Za krótka: nazwa musi mieć co najmniej 3 znaki."
     },
@@ -957,16 +956,8 @@
       },
       "signers": "wymaga podpisów {{threshold}} z {{owners}} jego kluczy",
       "signersUnknown": "wymaga podpisów kilku jego kluczy",
-      "priceLength": "Długość nazwy",
+      "priceLength": "Znaki",
       "pricePerYear": "Rocznie",
-      "bytes_one": "{{count}} bajt",
-      "bytes_few": "{{count}} bajty",
-      "bytes_many": "{{count}} bajtów",
-      "bytes_other": "{{count}} bajta",
-      "bytesOrMore_one": "{{count}} bajt lub więcej",
-      "bytesOrMore_few": "{{count}} bajty lub więcej",
-      "bytesOrMore_many": "{{count}} bajtów lub więcej",
-      "bytesOrMore_other": "{{count}} bajta lub więcej",
       "contract": "Kontrakt rejestru",
       "safe": "Safe na opłaty",
       "spec": "Przeczytaj BSIP-13",
@@ -989,7 +980,7 @@
         "cost": {
           "q": "Ile kosztuje nazwa?",
           "a": [
-            "Roczna cena zależy od długości nazwy w bajtach, a odnowienie kosztuje tyle samo. Do tego dochodzi gas na Ethereum. Litery a–z, cyfry i łączniki zajmują po jednym bajcie, litery ze znakami diakrytycznymi, greckie lub cyrylickie po dwa, znaki chińskie lub japońskie po trzy, a emoji zwykle po cztery. Nazwa musi też mieć co najmniej 3 znaki, z których każdy liczy się jako jeden punkt kodowy Unicode, więc nie da się zarejestrować nazwy dwuliterowej, pojedynczego chińskiego znaku ani większości pojedynczych emoji."
+            "Roczna cena zależy od tego, ile znaków ma nazwa, a odnowienie kosztuje tyle samo. Do tego dochodzi gas na Ethereum. Każdy znak liczy się jako jeden, w dowolnym piśmie: litera, cyfra, łącznik, chiński znak. Niektóre emoji składają się z kilku znaków i liczy się każdy z nich. Nazwa musi mieć co najmniej 3 znaki, więc nie da się zarejestrować nazwy dwuliterowej ani pojedynczego chińskiego znaku."
           ]
         },
         "claiming": {

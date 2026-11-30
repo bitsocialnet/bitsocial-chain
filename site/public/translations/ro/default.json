@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Lista deținătorilor",
     "chart": "Grafic",
-    "domains": "Domenii"
+    "names": "Nume"
   },
   "languageSelector": {
     "title": "Selectează limba",
@@ -30,7 +30,7 @@
     "statusCta": "Lanțul nu este încă activ, abonează-te pentru actualizări",
     "title": "<mark>Stratul social</mark> care lipsește din lumea cripto",
     "supporting": "Lumea cripto a devenit un cazinou pentru că Web2, TradFi și infrastructura centralizată dețin canalele de distribuție și distorsionează stimulentele. Bitsocial Chain rezolvă această problemă: un <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> de neoprit, complet descentralizat, în care comunitățile își dețin rețelele, tokenurile și veniturile.",
-    "domainsCta": "Ia-ți astăzi domeniul .bso"
+    "namesCta": "Ia-ți astăzi numele .bso"
   },
   "layers": {
     "ariaLabel": "Trei straturi suprapuse ale lumii cripto: aplicațiile sociale din rețeaua Bitsocial deasupra, decontarea Ethereum L1 la bază și Bitsocial Chain, appchain-ul Ethereum L2 alimentat de BSO, care se aprinde ca stratul luminos lipsă și se potrivește în golul dintre ele, străbătut de o coloană de energie.",
@@ -754,8 +754,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domenii .bso - Un nume pentru comunitatea sau profilul tău",
-      "description": "Înregistrează un domeniu .bso pentru o comunitate sau un profil Bitsocial. Numele este un NFT pe Ethereum deținut de portofelul tău, de la 0,0005 ETH pe an, și se deschide în fiecare aplicație Bitsocial."
+      "title": "Nume .bso - Un nume pentru comunitatea sau profilul tău",
+      "description": "Înregistrează un nume .bso pentru o comunitate sau un profil Bitsocial. Numele este un NFT pe Ethereum deținut de portofelul tău, de la 0,0005 ETH pe an, și se deschide în fiecare aplicație Bitsocial."
     },
     "hero": {
       "titleCommunity": "Dă-i un nume comunității tale",
@@ -816,7 +816,6 @@
       "notDeployed": "Se verifică după lansarea registrului",
       "yearly": "{{price}} pe an",
       "yearlyShort": "{{price}} pe an, prețul pentru nume de {{count}} caractere",
-      "yearlyBytes": "{{price}} pe an, calculat după cei {{count}} octeți ai săi",
       "withPremium": "{{price}} pentru primul an, inclusiv o suprataxă de {{premium}}",
       "tooShort": "Prea scurt: un nume trebuie să aibă cel puțin 3 caractere."
     },
@@ -952,14 +951,8 @@
       },
       "signers": "{{threshold}} din cele {{owners}} chei ale sale trebuie să semneze orice operațiune",
       "signersUnknown": "Mai multe dintre cheile sale trebuie să semneze orice operațiune",
-      "priceLength": "Lungimea numelui",
+      "priceLength": "Caractere",
       "pricePerYear": "Pe an",
-      "bytes_one": "{{count}} octet",
-      "bytes_few": "{{count}} octeți",
-      "bytes_other": "{{count}} de octeți",
-      "bytesOrMore_one": "{{count}} octet sau mai mult",
-      "bytesOrMore_few": "{{count}} octeți sau mai mult",
-      "bytesOrMore_other": "{{count}} de octeți sau mai mult",
       "contract": "Contractul registrului",
       "safe": "Safe-ul de taxe",
       "spec": "Citește BSIP-13",
@@ -982,7 +975,7 @@
         "cost": {
           "q": "Cât costă un nume?",
           "a": [
-            "Prețul anual depinde de lungimea numelui în octeți, iar reînnoirea costă la fel. Gasul Ethereum se plătește separat. Literele a–z, cifrele și cratimele ocupă câte un octet, literele cu diacritice, grecești sau chirilice câte doi, caracterele chinezești sau japoneze câte trei, iar emoji-urile de obicei câte patru. Un nume trebuie să aibă și cel puțin 3 caractere, fiecare numărat ca un punct de cod Unicode, așa că un nume din două litere, un singur caracter chinezesc sau majoritatea emoji-urilor singure nu pot fi înregistrate."
+            "Prețul anual depinde de câte caractere are numele, iar reînnoirea costă la fel. Gasul Ethereum se plătește separat. Fiecare caracter contează ca unul, în orice sistem de scriere: o literă, o cifră, o cratimă, un caracter chinezesc. Unele emoji-uri sunt formate din mai multe caractere și contează ca tot atâtea. Un nume trebuie să aibă cel puțin 3 caractere, așa că un nume din două litere sau un singur caracter chinezesc nu pot fi înregistrate."
           ]
         },
         "claiming": {

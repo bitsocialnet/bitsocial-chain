@@ -6,7 +6,7 @@
     "faq": "常见问题",
     "richList": "富豪榜",
     "chart": "图表",
-    "domains": "域名"
+    "names": "名称"
   },
   "languageSelector": {
     "title": "选择语言",
@@ -30,7 +30,7 @@
     "statusCta": "链尚未上线，订阅以获取更新",
     "title": "加密世界缺失的<mark>社交层</mark>",
     "supporting": "加密世界之所以变成赌场，是因为 Web2、TradFi 和中心化基础设施掌控着分发渠道，并扭曲了激励机制。Bitsocial Chain 要解决这个问题：一条不可阻挡、完全去中心化的 <l2Link>Ethereum L2</l2Link> <appchainLink>应用链</appchainLink>，社区在其上拥有自己的网络、代币和收益。",
-    "domainsCta": "立即获取你的 .bso 域名"
+    "namesCta": "立即获取你的 .bso 名称"
   },
   "layers": {
     "ariaLabel": "加密世界的三个堆叠层：顶部是 Bitsocial 网络上的社交应用，底部是 Ethereum L1 结算层，而由 BSO 驱动的 Ethereum L2 应用链 Bitsocial Chain，作为发光的缺失层被点亮，嵌入两者之间的空隙，并由一条能量主干贯穿其间。",
@@ -744,8 +744,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso 域名 - 为你的社区或个人资料命名",
-      "description": "为 Bitsocial 社区或个人资料注册 .bso 域名。该名称是你的钱包在 Ethereum 上拥有的 NFT，每年最低 0.0005 ETH，可在所有 Bitsocial 应用中打开。"
+      "title": ".bso 名称 - 为你的社区或个人资料命名",
+      "description": "为 Bitsocial 社区或个人资料注册 .bso 名称。该名称是你的钱包在 Ethereum 上拥有的 NFT，每年最低 0.0005 ETH，可在所有 Bitsocial 应用中打开。"
     },
     "hero": {
       "titleCommunity": "给你的社区起个名字",
@@ -806,7 +806,6 @@
       "notDeployed": "注册表上线后即可查询",
       "yearly": "每年 {{price}}",
       "yearlyShort": "每年 {{price}}，即 {{count}} 字符名称的价格",
-      "yearlyBytes": "每年 {{price}}，按其 {{count}} 字节计价",
       "withPremium": "首年 {{price}}，含 {{premium}} 溢价",
       "tooShort": "太短：名称至少需要 3 个字符。"
     },
@@ -942,10 +941,8 @@
       },
       "signers": "需要其 {{owners}} 把密钥中的 {{threshold}} 把签名",
       "signersUnknown": "需要其中多把密钥签名",
-      "priceLength": "名称长度",
+      "priceLength": "字符数",
       "pricePerYear": "每年",
-      "bytes_other": "{{count}} 字节",
-      "bytesOrMore_other": "{{count}} 字节或以上",
       "contract": "注册表合约",
       "safe": "费用 Safe",
       "spec": "阅读 BSIP-13",
@@ -968,7 +965,7 @@
         "cost": {
           "q": "名称需要多少钱？",
           "a": [
-            "每年的价格取决于名称以字节计的长度，续费价格相同。Ethereum gas 费另计。字母 a–z、数字和连字符各占一个字节，带重音符号的字母、希腊字母或西里尔字母占两个字节，中文或日文字符占三个字节，emoji 通常占四个字节。名称还需要至少 3 个字符，每个字符按一个 Unicode 码位计算，因此两个字母的名称、单个中文字符或大多数单个 emoji 都无法注册。"
+            "每年的价格取决于名称的字符数，续费价格相同。Ethereum gas 费另计。无论哪种文字，每个字符都按一个计算：一个字母、一个数字、一个连字符、一个汉字。有些 emoji 由多个字符组成，按相应的字符数计算。名称至少需要 3 个字符，因此两个字母的名称或单个汉字都无法注册。"
           ]
         },
         "claiming": {

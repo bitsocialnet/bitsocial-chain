@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rikelista",
     "chart": "Diagram",
-    "domains": "Domäner"
+    "names": "Namn"
   },
   "languageSelector": {
     "title": "Välj språk",
@@ -30,7 +30,7 @@
     "statusCta": "Kedjan är inte live än, prenumerera för uppdateringar",
     "title": "Kryptovärldens saknade <mark>sociala lager</mark>",
     "supporting": "Krypto blev ett kasino eftersom Web2, TradFi och centraliserad infrastruktur äger distributionskanalerna och snedvrider incitamenten. Bitsocial Chain rättar till detta: en ostoppbar, fullt decentraliserad <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> där gemenskaper äger sina nätverk, sina tokens och sina intäkter.",
-    "domainsCta": "Skaffa din .bso-domän redan idag"
+    "namesCta": "Skaffa ditt .bso-namn redan idag"
   },
   "layers": {
     "ariaLabel": "Tre staplade lager av krypto: sociala appar på Bitsocial-nätverket överst, Ethereum L1-avveckling i botten, och Bitsocial Chain, Ethereum L2-appchainen som drivs av BSO, som tänds som det glödande saknade lagret och glider in i mellanrummet mellan dem, genomdraget av en ryggrad av energi.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso-domäner - Namnge din gemenskap eller profil",
-      "description": "Registrera en .bso-domän för en gemenskap eller profil på Bitsocial. Namnet är en NFT som din plånbok äger på Ethereum, från 0,0005 ETH per år, och det öppnas i alla Bitsocial-appar."
+      "title": ".bso-namn - Namnge din gemenskap eller profil",
+      "description": "Registrera ett .bso-namn för en gemenskap eller profil på Bitsocial. Namnet är en NFT som din plånbok äger på Ethereum, från 0,0005 ETH per år, och det öppnas i alla Bitsocial-appar."
     },
     "hero": {
       "titleCommunity": "Ge din gemenskap ett namn",
@@ -811,7 +811,6 @@
       "notDeployed": "Kontrolleras när registret lanseras",
       "yearly": "{{price}} per år",
       "yearlyShort": "{{price}} per år, priset för namn med {{count}} tecken",
-      "yearlyBytes": "{{price}} per år, prissatt efter dess {{count}} byte",
       "withPremium": "{{price}} första året, inklusive ett pristillägg på {{premium}}",
       "tooShort": "För kort: ett namn måste ha minst 3 tecken."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{threshold}} av dess {{owners}} nycklar måste signera",
       "signersUnknown": "Flera av dess nycklar måste signera",
-      "priceLength": "Namnlängd",
+      "priceLength": "Tecken",
       "pricePerYear": "Per år",
-      "bytes_one": "{{count}} byte",
-      "bytes_other": "{{count}} byte",
-      "bytesOrMore_one": "{{count}} byte eller mer",
-      "bytesOrMore_other": "{{count}} byte eller mer",
       "contract": "Registerkontrakt",
       "safe": "Avgifts-Safe",
       "spec": "Läs BSIP-13",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Vad kostar ett namn?",
           "a": [
-            "Årspriset beror på namnets längd i byte, och en förnyelse kostar lika mycket. Gas på Ethereum betalas utöver det. Bokstäverna a–z, siffror och bindestreck tar en byte var, bokstäver med accent, grekiska eller kyrilliska bokstäver två, kinesiska eller japanska tecken tre och emoji oftast fyra. Ett namn måste också ha minst 3 tecken, där varje tecken räknas som en Unicode-kodpunkt, så ett namn på två bokstäver, ett enda kinesiskt tecken eller de flesta enskilda emoji kan inte registreras."
+            "Årspriset beror på hur många tecken namnet har, och en förnyelse kostar lika mycket. Gas på Ethereum betalas utöver det. Varje tecken räknas som ett, oavsett skriftsystem: en bokstav, en siffra, ett bindestreck, ett kinesiskt tecken. Vissa emoji består av flera tecken och räknas som så många. Ett namn måste ha minst 3 tecken, så ett namn på två bokstäver eller ett enda kinesiskt tecken kan inte registreras."
           ]
         },
         "claiming": {

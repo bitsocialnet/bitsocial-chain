@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Llista de posseïdors",
     "chart": "Gràfic",
-    "domains": "Dominis"
+    "names": "Noms"
   },
   "languageSelector": {
     "title": "Selecciona l'idioma",
@@ -30,7 +30,7 @@
     "statusCta": "La cadena encara no està en marxa, subscriu-te per rebre novetats",
     "title": "La <mark>capa social</mark> que falta al món cripto",
     "supporting": "El món cripto s'ha convertit en un casino perquè Web2, TradFi i la infraestructura centralitzada posseeixen les vies de distribució i distorsionen els incentius. Bitsocial Chain ho soluciona: una <appchainLink>appchain</appchainLink> <l2Link>L2 d'Ethereum</l2Link> imparable i totalment descentralitzada on les comunitats posseeixen les seves xarxes, els seus tokens i els seus ingressos.",
-    "domainsCta": "Aconsegueix avui el teu domini .bso"
+    "namesCta": "Aconsegueix avui el teu nom .bso"
   },
   "layers": {
     "ariaLabel": "Tres capes apilades del món cripto: a dalt, les aplicacions socials de la xarxa Bitsocial; a la base, la liquidació d'Ethereum L1; i Bitsocial Chain, l'appchain L2 d'Ethereum impulsada per BSO, que s'encén com la capa lluminosa que faltava i encaixa al buit entre les altres dues, travessada per un eix d'energia.",
@@ -754,8 +754,8 @@
   },
   "names": {
     "meta": {
-      "title": "Dominis .bso - Un nom per a la teva comunitat o el teu perfil",
-      "description": "Registra un domini .bso per a una comunitat o un perfil de Bitsocial. El nom és un NFT a Ethereum que pertany a la teva cartera, des de 0,0005 ETH l'any, i s'obre a totes les aplicacions de Bitsocial."
+      "title": "Noms .bso - Un nom per a la teva comunitat o el teu perfil",
+      "description": "Registra un nom .bso per a una comunitat o un perfil de Bitsocial. El nom és un NFT a Ethereum que pertany a la teva cartera, des de 0,0005 ETH l'any, i s'obre a totes les aplicacions de Bitsocial."
     },
     "hero": {
       "titleCommunity": "Posa nom a la teva comunitat",
@@ -816,7 +816,6 @@
       "notDeployed": "Es comprovarà quan es llanci el registre",
       "yearly": "{{price}} l'any",
       "yearlyShort": "{{price}} l'any, el preu dels noms de {{count}} caràcters",
-      "yearlyBytes": "{{price}} l'any, segons els seus {{count}} bytes",
       "withPremium": "{{price}} el primer any, amb un recàrrec de {{premium}} inclòs",
       "tooShort": "Massa curt: un nom ha de tenir com a mínim 3 caràcters."
     },
@@ -952,14 +951,8 @@
       },
       "signers": "{{threshold}} de les seves {{owners}} claus han de signar qualsevol operació",
       "signersUnknown": "Diverses de les seves claus han de signar qualsevol operació",
-      "priceLength": "Longitud del nom",
+      "priceLength": "Caràcters",
       "pricePerYear": "Per any",
-      "bytes_one": "{{count}} byte",
-      "bytes_many": "{{count}} bytes",
-      "bytes_other": "{{count}} bytes",
-      "bytesOrMore_one": "{{count}} byte o més",
-      "bytesOrMore_many": "{{count}} bytes o més",
-      "bytesOrMore_other": "{{count}} bytes o més",
       "contract": "Contracte del registre",
       "safe": "Safe de comissions",
       "spec": "Llegeix BSIP-13",
@@ -982,7 +975,7 @@
         "cost": {
           "q": "Quant costa un nom?",
           "a": [
-            "El preu anual depèn de la longitud del nom en bytes, i renovar-lo costa el mateix. El gas d'Ethereum es paga a part. Les lletres a–z, els dígits i els guionets ocupen un byte cadascun, les lletres accentuades, gregues o ciríl·liques dos, els caràcters xinesos o japonesos tres i els emojis normalment quatre. A més, un nom ha de tenir com a mínim 3 caràcters, cadascun comptat com un punt de codi Unicode, de manera que un nom de dues lletres, un sol caràcter xinès o la majoria d'emojis sols no es poden registrar."
+            "El preu anual depèn de quants caràcters té el nom, i renovar-lo costa el mateix. El gas d'Ethereum es paga a part. Cada caràcter compta com un, en qualsevol sistema d'escriptura: una lletra, un dígit, un guionet, un caràcter xinès. Alguns emojis estan formats per diversos caràcters i compten com tots aquests caràcters. Un nom ha de tenir com a mínim 3 caràcters, de manera que un nom de dues lletres o un sol caràcter xinès no es poden registrar."
           ]
         },
         "claiming": {

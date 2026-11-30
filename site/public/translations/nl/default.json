@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rijkenlijst",
     "chart": "Grafiek",
-    "domains": "Domeinen"
+    "names": "Namen"
   },
   "languageSelector": {
     "title": "Taal selecteren",
@@ -30,7 +30,7 @@
     "statusCta": "De chain is nog niet live, abonneer je op updates",
     "title": "De ontbrekende <mark>sociale laag</mark> van crypto",
     "supporting": "Crypto is een casino geworden omdat Web2, TradFi en gecentraliseerde infrastructuur de distributiekanalen bezitten en de prikkels verdraaien. Bitsocial Chain lost dit op: een onstuitbare, volledig gedecentraliseerde <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> waarin communities zelf hun netwerken, tokens en inkomsten bezitten.",
-    "domainsCta": "Claim vandaag je .bso-domein"
+    "namesCta": "Claim vandaag je .bso-naam"
   },
   "layers": {
     "ariaLabel": "Drie gestapelde lagen van crypto: sociale apps op het Bitsocial-netwerk bovenaan, Ethereum L1-afwikkeling onderaan, en Bitsocial Chain, de door BSO aangedreven Ethereum L2-appchain, die opvlamt als de gloeiende ontbrekende laag die in de opening tussen beide past, doorlopen door een ruggengraat van energie.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso-domeinen - Een naam voor je community of profiel",
-      "description": "Registreer een .bso-domein voor een Bitsocial-community of -profiel. De naam is een NFT op Ethereum die van je wallet is, vanaf 0,0005 ETH per jaar, en hij opent in elke Bitsocial-app."
+      "title": ".bso-namen - Een naam voor je community of profiel",
+      "description": "Registreer een .bso-naam voor een Bitsocial-community of -profiel. De naam is een NFT op Ethereum die van je wallet is, vanaf 0,0005 ETH per jaar, en hij opent in elke Bitsocial-app."
     },
     "hero": {
       "titleCommunity": "Geef je community een naam",
@@ -811,7 +811,6 @@
       "notDeployed": "Gecontroleerd zodra het register live is",
       "yearly": "{{price}} per jaar",
       "yearlyShort": "{{price}} per jaar, de prijs voor namen van {{count}} tekens",
-      "yearlyBytes": "{{price}} per jaar, berekend op de {{count}} bytes",
       "withPremium": "{{price}} voor het eerste jaar, inclusief {{premium}} toeslag",
       "tooShort": "Te kort: een naam heeft minstens 3 tekens nodig."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{threshold}} van de {{owners}} sleutels moeten elke transactie ondertekenen",
       "signersUnknown": "Meerdere van de sleutels moeten elke transactie ondertekenen",
-      "priceLength": "Naamlengte",
+      "priceLength": "Tekens",
       "pricePerYear": "Per jaar",
-      "bytes_one": "{{count}} byte",
-      "bytes_other": "{{count}} bytes",
-      "bytesOrMore_one": "{{count}} byte of meer",
-      "bytesOrMore_other": "{{count}} bytes of meer",
       "contract": "Registercontract",
       "safe": "Kosten-Safe",
       "spec": "BSIP-13 lezen",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Wat kost een naam?",
           "a": [
-            "De jaarprijs hangt af van de lengte van de naam in bytes, en verlengen kost hetzelfde. Ethereum-gas komt daar nog bij. Letters a–z, cijfers en koppeltekens nemen elk één byte in, letters met accenten en Griekse of Cyrillische letters twee, Chinese of Japanse tekens drie en emoji meestal vier. Een naam heeft ook minstens 3 tekens nodig, die elk als één Unicode-codepunt worden geteld, dus een naam van twee letters, één Chinees teken of de meeste losse emoji kunnen niet worden geregistreerd."
+            "De jaarprijs hangt af van het aantal tekens in de naam, en verlengen kost hetzelfde. Ethereum-gas komt daar nog bij. Elk teken telt als één, in elk schrift: een letter, een cijfer, een koppelteken, een Chinees teken. Sommige emoji bestaan uit meerdere tekens en tellen voor dat aantal. Een naam heeft minstens 3 tekens nodig, dus een naam van twee letters of één Chinees teken kan niet worden geregistreerd."
           ]
         },
         "claiming": {

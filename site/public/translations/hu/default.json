@@ -6,7 +6,7 @@
     "faq": "GYIK",
     "richList": "Birtokosok listája",
     "chart": "Grafikon",
-    "domains": "Domainek"
+    "names": "Nevek"
   },
   "languageSelector": {
     "title": "Nyelv kiválasztása",
@@ -30,7 +30,7 @@
     "statusCta": "A Chain még nincs élesben, iratkozz fel a frissítésekért",
     "title": "A kriptovilág hiányzó <mark>közösségi rétege</mark>",
     "supporting": "A kriptovilág kaszinóvá vált, mert a Web2, a TradFi és a központosított infrastruktúra birtokolja a terjesztési csatornákat, és elferdíti az ösztönzőket. A Bitsocial Chain ezt orvosolja: egy megállíthatatlan, teljesen decentralizált <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, ahol a közösségek birtokolják a hálózataikat, a tokenjeiket és a bevételeiket.",
-    "domainsCta": "Szerezd meg a .bso domainedet még ma"
+    "namesCta": "Szerezd meg a .bso nevedet még ma"
   },
   "layers": {
     "ariaLabel": "A kriptovilág három egymásra épülő rétege: felül a Bitsocial hálózat közösségi alkalmazásai, alul az Ethereum L1 elszámolási rétege, és a kettő közötti résbe illeszkedve, izzó hiányzó rétegként lobban fel a Bitsocial Chain, a BSO által hajtott Ethereum L2 appchain, amelyet egy energiagerinc fon át.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso domainek – Nevezd el a közösségedet vagy a profilodat",
-      "description": "Regisztrálj .bso domaint egy Bitsocial-közösségnek vagy -profilnak. A név egy NFT, amely az Ethereumon a tárcád tulajdonában van, évi 0,0005 ETH-tól, és minden Bitsocial alkalmazásban megnyílik."
+      "title": ".bso nevek – Nevezd el a közösségedet vagy a profilodat",
+      "description": "Regisztrálj .bso nevet egy Bitsocial-közösségnek vagy -profilnak. A név egy NFT, amely az Ethereumon a tárcád tulajdonában van, évi 0,0005 ETH-tól, és minden Bitsocial alkalmazásban megnyílik."
     },
     "hero": {
       "titleCommunity": "Adj nevet a közösségednek",
@@ -811,7 +811,6 @@
       "notDeployed": "A nyilvántartás indulása után ellenőrizzük",
       "yearly": "évi {{price}}",
       "yearlyShort": "évi {{price}}: {{count}} karakteres nevek ára",
-      "yearlyBytes": "évi {{price}}, a mérete alapján ({{count}} bájt)",
       "withPremium": "{{price}} az első évre, benne {{premium}} felárral",
       "tooShort": "Túl rövid: egy névnek legalább 3 karakterből kell állnia."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{owners}} kulcsából {{threshold}} aláírása szükséges",
       "signersUnknown": "több kulcsának aláírása szükséges",
-      "priceLength": "Névhossz",
+      "priceLength": "Karakterszám",
       "pricePerYear": "Évente",
-      "bytes_one": "{{count}} bájt",
-      "bytes_other": "{{count}} bájt",
-      "bytesOrMore_one": "{{count}} bájt vagy több",
-      "bytesOrMore_other": "{{count}} bájt vagy több",
       "contract": "A nyilvántartás szerződése",
       "safe": "Díjgyűjtő Safe",
       "spec": "BSIP-13 elolvasása",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Mennyibe kerül egy név?",
           "a": [
-            "Az éves ár a név bájtban mért hosszától függ, és a megújítás ugyanennyibe kerül. Az Ethereum gas díját ezen felül kell fizetni. Az a–z betűk, a számjegyek és a kötőjelek egy-egy bájtot foglalnak, az ékezetes, görög vagy cirill betűk kettőt, a kínai vagy japán írásjegyek hármat, az emojik pedig általában négyet. Egy névnek emellett legalább 3 karakterből kell állnia, és mindegyik karakter egy Unicode-kódpontnak számít, így kétbetűs név, egyetlen kínai írásjegy vagy a legtöbb önálló emoji nem regisztrálható."
+            "Az éves ár attól függ, hány karakterből áll a név, és a megújítás ugyanennyibe kerül. Az Ethereum gas díját ezen felül kell fizetni. Minden karakter egynek számít, bármilyen írásrendszerben: egy betű, egy számjegy, egy kötőjel, egy kínai írásjegy. Egyes emojik több karakterből állnak, és annyinak is számítanak. Egy névnek legalább 3 karakterből kell állnia, így kétbetűs név vagy egyetlen kínai írásjegy nem regisztrálható."
           ]
         },
         "claiming": {

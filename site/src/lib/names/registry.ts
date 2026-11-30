@@ -77,6 +77,9 @@ export const REGISTRY_ABI = parseAbi([
   "error CommitmentNotFound()",
   "error InvalidName()",
   "error InvalidLength()",
+  "error NotOpen()",
+  "error Frozen()",
+  "error LabelTooShort()",
 ]);
 
 const SAFE_ABI = parseAbi([
@@ -93,12 +96,15 @@ export const RECORD_KEY = "bitsocial";
 
 const ETHER = 10n ** 18n;
 
-/** Price per 365 days by UTF-8 byte length, as the registry's `getFee` computes it. */
-export function feeForLength(bytes: number): bigint {
-  if (bytes === 1) return ETHER / 2n;
-  if (bytes === 2) return ETHER / 10n;
-  if (bytes === 3) return ETHER / 20n;
-  if (bytes === 4) return ETHER / 100n;
+/**
+ * Price per 365 days by length in Unicode code points, as the registry's `getFee` computes it
+ * (BSIP-13 change 5).
+ */
+export function feeForLength(codePoints: number): bigint {
+  if (codePoints === 1) return ETHER / 2n;
+  if (codePoints === 2) return ETHER / 10n;
+  if (codePoints === 3) return ETHER / 20n;
+  if (codePoints === 4) return ETHER / 100n;
   return ETHER / 2000n;
 }
 

@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rich list",
     "chart": "Graphique",
-    "domains": "Domaines"
+    "names": "Noms"
   },
   "languageSelector": {
     "title": "Sélectionner la langue",
@@ -30,7 +30,7 @@
     "statusCta": "La chaîne n’est pas encore en ligne, abonnez-vous pour rester informé",
     "title": "La <mark>couche sociale</mark> manquante de la crypto",
     "supporting": "La crypto est devenue un casino parce que le Web2, la TradFi et les infrastructures centralisées possèdent les rails de distribution et faussent les incitations. Bitsocial Chain corrige cela : une <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> imparable et entièrement décentralisée, où les communautés possèdent leurs réseaux, leurs tokens et leurs revenus.",
-    "domainsCta": "Obtenez votre domaine .bso dès aujourd’hui"
+    "namesCta": "Obtenez votre nom .bso dès aujourd’hui"
   },
   "layers": {
     "ariaLabel": "Trois couches de crypto empilées : les applications sociales du réseau Bitsocial au sommet, le règlement Ethereum L1 à la base, et Bitsocial Chain, l’appchain Ethereum L2 alimentée par BSO, qui s’allume comme la couche manquante et lumineuse venant se glisser dans l’espace entre elles, traversée par une colonne d’énergie.",
@@ -754,8 +754,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domaines .bso - Un nom pour votre communauté ou votre profil",
-      "description": "Enregistrez un domaine .bso pour une communauté ou un profil Bitsocial. Le nom est un NFT sur Ethereum détenu par votre portefeuille, à partir de 0,0005 ETH par an, et il s’ouvre dans toutes les applications Bitsocial."
+      "title": "Noms .bso - Un nom pour votre communauté ou votre profil",
+      "description": "Enregistrez un nom .bso pour une communauté ou un profil Bitsocial. Le nom est un NFT sur Ethereum détenu par votre portefeuille, à partir de 0,0005 ETH par an, et il s’ouvre dans toutes les applications Bitsocial."
     },
     "hero": {
       "titleCommunity": "Donnez un nom à votre communauté",
@@ -816,7 +816,6 @@
       "notDeployed": "Vérifié dès le lancement du registre",
       "yearly": "{{price}} par an",
       "yearlyShort": "{{price}} par an, le prix des noms de {{count}} caractères",
-      "yearlyBytes": "{{price}} par an, calculé sur ses {{count}} octets",
       "withPremium": "{{price}} pour la première année, dont {{premium}} de majoration",
       "tooShort": "Trop court : un nom doit faire au moins 3 caractères."
     },
@@ -952,14 +951,8 @@
       },
       "signers": "{{threshold}} de ses {{owners}} clés doivent signer chaque opération",
       "signersUnknown": "Plusieurs de ses clés doivent signer chaque opération",
-      "priceLength": "Longueur du nom",
+      "priceLength": "Caractères",
       "pricePerYear": "Par an",
-      "bytes_one": "{{count}} octet",
-      "bytes_many": "{{count}} octets",
-      "bytes_other": "{{count}} octets",
-      "bytesOrMore_one": "{{count}} octet ou plus",
-      "bytesOrMore_many": "{{count}} octets ou plus",
-      "bytesOrMore_other": "{{count}} octets ou plus",
       "contract": "Contrat du registre",
       "safe": "Safe des frais",
       "spec": "Lire BSIP-13",
@@ -982,7 +975,7 @@
         "cost": {
           "q": "Combien coûte un nom ?",
           "a": [
-            "Le prix annuel dépend de la longueur du nom en octets, et le renouvellement coûte le même prix. Le gas Ethereum s’ajoute en plus. Les lettres a–z, les chiffres et les traits d’union prennent un octet chacun, les lettres accentuées, grecques ou cyrilliques deux, les caractères chinois ou japonais trois, et les emoji généralement quatre. Un nom doit aussi faire au moins 3 caractères, chacun compté comme un point de code Unicode, si bien qu’un nom de deux lettres, un seul caractère chinois ou la plupart des emoji seuls ne peuvent pas être enregistrés."
+            "Le prix annuel dépend du nombre de caractères du nom, et le renouvellement coûte le même prix. Le gas Ethereum s’ajoute en plus. Chaque caractère compte pour un, quelle que soit l’écriture : une lettre, un chiffre, un trait d’union, un caractère chinois. Certains emoji sont composés de plusieurs caractères et comptent pour autant. Un nom doit faire au moins 3 caractères, si bien qu’un nom de deux lettres ou un seul caractère chinois ne peuvent pas être enregistrés."
           ]
         },
         "claiming": {

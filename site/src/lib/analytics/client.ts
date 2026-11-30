@@ -13,9 +13,9 @@ const PAGE_PATHS = new Map([
   ["/rich-list", "/rich-list"],
   ["/rich-list/", "/rich-list"],
   ["/rich-list/index.html", "/rich-list"],
-  ["/domains", "/domains"],
-  ["/domains/", "/domains"],
-  ["/domains/index.html", "/domains"],
+  ["/names", "/names"],
+  ["/names/", "/names"],
+  ["/names/index.html", "/names"],
 ]);
 // Only the five standard campaign tags are kept: any other utm_ name could itself carry an identifier.
 const UTM_KEYS = new Set(["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]);

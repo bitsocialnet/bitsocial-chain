@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Lista de poseedores",
     "chart": "Gráfico",
-    "domains": "Dominios"
+    "names": "Nombres"
   },
   "languageSelector": {
     "title": "Seleccionar idioma",
@@ -30,7 +30,7 @@
     "statusCta": "Chain aún no está activa, suscríbete para recibir novedades",
     "title": "La <mark>capa social</mark> que falta en las criptomonedas",
     "supporting": "Las criptomonedas se convirtieron en un casino porque Web2, TradFi y la infraestructura centralizada poseen los canales de distribución y distorsionan los incentivos. Bitsocial Chain lo soluciona: una <appchainLink>appchain</appchainLink> <l2Link>L2 de Ethereum</l2Link> imparable y totalmente descentralizada donde las comunidades son dueñas de sus redes, sus tokens y sus ingresos.",
-    "domainsCta": "Consigue hoy tu dominio .bso"
+    "namesCta": "Consigue hoy tu nombre .bso"
   },
   "layers": {
     "ariaLabel": "Tres capas apiladas de las criptomonedas: las apps sociales de la red Bitsocial arriba, la liquidación de Ethereum L1 en la base, y Bitsocial Chain, la appchain L2 de Ethereum impulsada por BSO, que se enciende como la capa luminosa que faltaba y encaja en el hueco entre ambas, atravesada por una columna de energía.",
@@ -754,8 +754,8 @@
   },
   "names": {
     "meta": {
-      "title": "Dominios .bso - Un nombre para tu comunidad o tu perfil",
-      "description": "Registra un dominio .bso para una comunidad o un perfil de Bitsocial. El nombre es un NFT en Ethereum que pertenece a tu billetera, desde 0,0005 ETH al año, y se abre en todas las apps de Bitsocial."
+      "title": "Nombres .bso - Un nombre para tu comunidad o tu perfil",
+      "description": "Registra un nombre .bso para una comunidad o un perfil de Bitsocial. El nombre es un NFT en Ethereum que pertenece a tu billetera, desde 0,0005 ETH al año, y se abre en todas las apps de Bitsocial."
     },
     "hero": {
       "titleCommunity": "Ponle nombre a tu comunidad",
@@ -816,7 +816,6 @@
       "notDeployed": "Se comprobará cuando se lance el registro",
       "yearly": "{{price}} al año",
       "yearlyShort": "{{price}} al año, el precio de los nombres de {{count}} caracteres",
-      "yearlyBytes": "{{price}} al año, según sus {{count}} bytes",
       "withPremium": "{{price}} el primer año, incluido un recargo de {{premium}}",
       "tooShort": "Demasiado corto: un nombre necesita al menos 3 caracteres."
     },
@@ -952,14 +951,8 @@
       },
       "signers": "{{threshold}} de sus {{owners}} claves deben firmar cualquier operación",
       "signersUnknown": "Varias de sus claves deben firmar cualquier operación",
-      "priceLength": "Longitud del nombre",
+      "priceLength": "Caracteres",
       "pricePerYear": "Al año",
-      "bytes_one": "{{count}} byte",
-      "bytes_many": "{{count}} bytes",
-      "bytes_other": "{{count}} bytes",
-      "bytesOrMore_one": "{{count}} byte o más",
-      "bytesOrMore_many": "{{count}} bytes o más",
-      "bytesOrMore_other": "{{count}} bytes o más",
       "contract": "Contrato del registro",
       "safe": "Safe de comisiones",
       "spec": "Leer BSIP-13",
@@ -982,7 +975,7 @@
         "cost": {
           "q": "¿Cuánto cuesta un nombre?",
           "a": [
-            "El precio anual depende de la longitud del nombre en bytes, y renovarlo cuesta lo mismo. El gas de Ethereum se paga aparte. Las letras a–z, los dígitos y los guiones ocupan un byte cada uno, las letras acentuadas, griegas o cirílicas dos, los caracteres chinos o japoneses tres, y los emoji normalmente cuatro. Además, un nombre necesita al menos 3 caracteres, cada uno contado como un punto de código Unicode, así que no se pueden registrar un nombre de dos letras, un solo carácter chino ni la mayoría de los emoji sueltos."
+            "El precio anual depende de cuántos caracteres tiene el nombre, y renovarlo cuesta lo mismo. El gas de Ethereum se paga aparte. Cada carácter cuenta como uno, en cualquier sistema de escritura: una letra, un dígito, un guion, un carácter chino. Algunos emoji están formados por varios caracteres y cuentan como ese número de caracteres. Un nombre necesita al menos 3 caracteres, así que no se pueden registrar un nombre de dos letras ni un solo carácter chino."
           ]
         },
         "claiming": {

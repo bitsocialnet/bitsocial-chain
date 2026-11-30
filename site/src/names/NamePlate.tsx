@@ -49,7 +49,7 @@ export default function NamePlate({
   const isProfile = kind === "profile";
   const label = spelling?.ok ? spelling.label : null;
   const name = label ? `${label}.bso` : null;
-  const fee = spelling?.ok ? feeForLength(spelling.bytes) : null;
+  const fee = spelling?.ok ? feeForLength(spelling.length) : null;
   const now = nowMs / 1000;
   const openingAt = opening.status === "known" ? opening.at : null;
   const notOpen = openingAt !== null && now < openingAt;
@@ -164,11 +164,9 @@ export default function NamePlate({
         tone: "warn",
       };
     }
-    const ascii = spelling.bytes === spelling.label.length;
-    const text = !ascii
-      ? t("names.checks.yearlyBytes", { price: format.eth(fee), count: spelling.bytes })
-      : spelling.bytes < 5
-        ? t("names.checks.yearlyShort", { price: format.eth(fee), count: spelling.bytes })
+    const text =
+      spelling.length < 5
+        ? t("names.checks.yearlyShort", { price: format.eth(fee), count: spelling.length })
         : t("names.checks.yearly", { price: format.eth(fee) });
     return { ...base, text, tone: "ok" };
   }

@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rich list",
     "chart": "Grafik",
-    "domains": "Domain"
+    "names": "Nama"
   },
   "languageSelector": {
     "title": "Pilih bahasa",
@@ -30,7 +30,7 @@
     "statusCta": "Chain belum aktif, berlangganan untuk mendapat pembaruan",
     "title": "<mark>Lapisan sosial</mark> yang hilang dari kripto",
     "supporting": "Kripto menjadi kasino karena Web2, TradFi, dan infrastruktur terpusat menguasai jalur distribusi dan membelokkan insentif. Bitsocial Chain memperbaikinya: <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> yang tak terhentikan dan sepenuhnya terdesentralisasi, tempat komunitas memiliki jaringan, token, dan pendapatan mereka.",
-    "domainsCta": "Dapatkan domain .bso-mu hari ini"
+    "namesCta": "Dapatkan nama .bso-mu hari ini"
   },
   "layers": {
     "ariaLabel": "Tiga lapisan kripto yang bertumpuk: aplikasi sosial di jaringan Bitsocial di puncak, settlement Ethereum L1 di dasar, dan Bitsocial Chain, appchain Ethereum L2 yang ditenagai BSO, menyala sebagai lapisan hilang yang berpendar dan mengisi celah di antara keduanya, dijalin oleh tulang punggung energi.",
@@ -744,8 +744,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domain .bso - Beri Nama Komunitas atau Profilmu",
-      "description": "Daftarkan domain .bso untuk komunitas atau profil Bitsocial. Nama ini adalah NFT yang dimiliki dompetmu di Ethereum, mulai 0,0005 ETH per tahun, dan terbuka di setiap aplikasi Bitsocial."
+      "title": "Nama .bso - Beri Nama Komunitas atau Profilmu",
+      "description": "Daftarkan nama .bso untuk komunitas atau profil Bitsocial. Nama ini adalah NFT yang dimiliki dompetmu di Ethereum, mulai 0,0005 ETH per tahun, dan terbuka di setiap aplikasi Bitsocial."
     },
     "hero": {
       "titleCommunity": "Beri nama komunitasmu",
@@ -806,7 +806,6 @@
       "notDeployed": "Dicek setelah registri diluncurkan",
       "yearly": "{{price}} per tahun",
       "yearlyShort": "{{price}} per tahun, harga untuk nama {{count}} karakter",
-      "yearlyBytes": "{{price}} per tahun, dihitung dari {{count}} byte-nya",
       "withPremium": "{{price}} untuk tahun pertama, termasuk premi {{premium}}",
       "tooShort": "Terlalu pendek: nama minimal 3 karakter."
     },
@@ -942,10 +941,8 @@
       },
       "signers": "{{threshold}} dari {{owners}} kuncinya",
       "signersUnknown": "beberapa kuncinya",
-      "priceLength": "Panjang nama",
+      "priceLength": "Jumlah karakter",
       "pricePerYear": "Per tahun",
-      "bytes_other": "{{count}} byte",
-      "bytesOrMore_other": "{{count}} byte atau lebih",
       "contract": "Kontrak registri",
       "safe": "Safe biaya",
       "spec": "Baca BSIP-13",
@@ -968,7 +965,7 @@
         "cost": {
           "q": "Berapa harga sebuah nama?",
           "a": [
-            "Harga tahunan bergantung pada panjang nama dalam byte, dan perpanjangan berharga sama. Gas Ethereum dibayar terpisah. Huruf a–z, angka, dan tanda hubung masing-masing satu byte, huruf beraksen, Yunani, atau Sirilik dua byte, karakter Tionghoa atau Jepang tiga byte, dan emoji biasanya empat byte. Nama juga harus terdiri dari minimal 3 karakter, masing-masing dihitung sebagai satu titik kode Unicode, jadi nama dua huruf, satu karakter Tionghoa, atau sebagian besar emoji tunggal tidak bisa didaftarkan."
+            "Harga tahunan bergantung pada jumlah karakter nama, dan perpanjangan berharga sama. Gas Ethereum dibayar terpisah. Setiap karakter dihitung satu, dalam aksara apa pun: satu huruf, satu angka, satu tanda hubung, satu karakter Tionghoa. Beberapa emoji terdiri dari beberapa karakter dan dihitung sebanyak itu. Nama harus terdiri dari minimal 3 karakter, jadi nama dua huruf atau satu karakter Tionghoa tidak bisa didaftarkan."
           ]
         },
         "claiming": {

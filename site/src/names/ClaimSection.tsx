@@ -64,7 +64,7 @@ const CONFIRM_POLL_MS = 12_000;
 export default function ClaimSection({
   kind,
   label,
-  bytes,
+  length,
   nameState,
   opening,
   nowMs,
@@ -74,7 +74,7 @@ export default function ClaimSection({
 }: {
   kind: Kind;
   label: string | null;
-  bytes: number;
+  length: number;
   nameState: NameState | null;
   opening: Opening;
   nowMs: number;
@@ -125,7 +125,7 @@ export default function ClaimSection({
           : "renew";
   // Read on every render: savePendingClaim/removePendingClaim bump the version to re-render.
   const pending = mode === "register" && label && account ? findPendingClaim(label, account) : null;
-  const fee = feeForLength(bytes);
+  const fee = feeForLength(length);
   const premium = nameState?.status === "premium" ? nameState.premium : 0n;
   const busy = activity !== null;
   const blocked = (step: Step) =>

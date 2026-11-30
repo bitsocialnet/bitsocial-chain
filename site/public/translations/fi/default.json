@@ -6,7 +6,7 @@
     "faq": "UKK",
     "richList": "Haltijalista",
     "chart": "Kaavio",
-    "domains": "Verkkotunnukset"
+    "names": "Nimet"
   },
   "languageSelector": {
     "title": "Valitse kieli",
@@ -30,7 +30,7 @@
     "statusCta": "Ketju ei ole vielä käytössä, tilaa päivitykset",
     "title": "Kryptomaailman puuttuva <mark>sosiaalinen kerros</mark>",
     "supporting": "Krypto muuttui kasinoksi, koska Web2, TradFi ja keskitetty infrastruktuuri omistavat jakeluväylät ja vääristävät kannustimet. Bitsocial Chain korjaa tämän: pysäyttämätön, täysin hajautettu <l2Link>Ethereum L2</l2Link> -<appchainLink>appchain</appchainLink>, jossa yhteisöt omistavat verkkonsa, tokeninsa ja tulonsa.",
-    "domainsCta": "Hanki oma .bso-verkkotunnuksesi jo tänään"
+    "namesCta": "Hanki oma .bso-nimesi jo tänään"
   },
   "layers": {
     "ariaLabel": "Kryptomaailman kolme päällekkäistä kerrosta: ylhäällä sosiaaliset sovellukset Bitsocial-verkossa, alhaalla Ethereum L1 -selvityskerros, ja niiden välisen aukon täyttävänä hehkuvana puuttuvana kerroksena syttyy Bitsocial Chain, BSO:n voimalla toimiva Ethereum L2 -appchain, jota energiaselkäranka yhdistää läpi kerrosten.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso-verkkotunnukset – nimeä yhteisösi tai profiilisi",
-      "description": "Rekisteröi .bso-verkkotunnus Bitsocial-yhteisölle tai -profiilille. Nimi on NFT, jonka lompakkosi omistaa Ethereumissa, se maksaa alkaen 0,0005 ETH vuodessa ja avautuu jokaisessa Bitsocial-sovelluksessa."
+      "title": ".bso-nimet – nimeä yhteisösi tai profiilisi",
+      "description": "Rekisteröi .bso-nimi Bitsocial-yhteisölle tai -profiilille. Nimi on NFT, jonka lompakkosi omistaa Ethereumissa, se maksaa alkaen 0,0005 ETH vuodessa ja avautuu jokaisessa Bitsocial-sovelluksessa."
     },
     "hero": {
       "titleCommunity": "Anna yhteisöllesi nimi",
@@ -811,7 +811,6 @@
       "notDeployed": "Tarkistetaan, kun rekisteri käynnistyy",
       "yearly": "{{price}} vuodessa",
       "yearlyShort": "{{price}} vuodessa, {{count}} merkin nimien hinta",
-      "yearlyBytes": "{{price}} vuodessa, hinta sen {{count}} tavun mukaan",
       "withPremium": "{{price}} ensimmäiseltä vuodelta, sisältää lisähinnan {{premium}}",
       "tooShort": "Liian lyhyt: nimessä on oltava vähintään 3 merkkiä."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "vaativat {{threshold}} allekirjoitusta sen {{owners}} avaimesta",
       "signersUnknown": "vaativat allekirjoituksen useammalta sen avaimelta",
-      "priceLength": "Nimen pituus",
+      "priceLength": "Merkkejä",
       "pricePerYear": "Vuodessa",
-      "bytes_one": "{{count}} tavu",
-      "bytes_other": "{{count}} tavua",
-      "bytesOrMore_one": "{{count}} tavu tai enemmän",
-      "bytesOrMore_other": "{{count}} tavua tai enemmän",
       "contract": "Rekisterin älysopimus",
       "safe": "Maksu-Safe",
       "spec": "Lue BSIP-13",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Paljonko nimi maksaa?",
           "a": [
-            "Vuosihinta riippuu nimen pituudesta tavuina, ja uusiminen maksaa saman verran. Ethereumin gas-maksu tulee päälle. Kirjaimet a–z, numerot ja yhdysmerkit vievät kukin yhden tavun, tarkkeelliset, kreikkalaiset tai kyrilliset kirjaimet kaksi, kiinalaiset tai japanilaiset merkit kolme ja emojit yleensä neljä. Nimessä on myös oltava vähintään 3 merkkiä, joista kukin lasketaan yhdeksi Unicode-koodipisteeksi, joten kahden kirjaimen nimeä, yksittäistä kiinalaista merkkiä tai useimpia yksittäisiä emojeja ei voi rekisteröidä."
+            "Vuosihinta riippuu siitä, montako merkkiä nimessä on, ja uusiminen maksaa saman verran. Ethereumin gas-maksu tulee päälle. Jokainen merkki lasketaan yhdeksi kirjoitusjärjestelmästä riippumatta: kirjain, numero, yhdysmerkki tai kiinalainen merkki. Jotkin emojit koostuvat useasta merkistä, ja ne lasketaan yhtä monena merkkinä. Nimessä on oltava vähintään 3 merkkiä, joten kahden kirjaimen nimeä tai yksittäistä kiinalaista merkkiä ei voi rekisteröidä."
           ]
         },
         "claiming": {

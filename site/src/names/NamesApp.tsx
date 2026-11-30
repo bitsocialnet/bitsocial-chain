@@ -92,7 +92,7 @@ export default function NamesApp() {
   return (
     <div className="shell rl-page nm-page">
       <PolygonMeshBackground />
-      <Topbar page="domains" />
+      <Topbar page="names" />
       <TopbarSpacer />
 
       <main className="shell-main">
@@ -140,7 +140,7 @@ export default function NamesApp() {
             <ClaimSection
               kind={kind}
               label={label}
-              bytes={spelling?.ok ? spelling.bytes : 0}
+              length={spelling?.ok ? spelling.length : 0}
               nameState={lookup.status === "ready" ? lookup.state : null}
               opening={opening}
               nowMs={nowMs}

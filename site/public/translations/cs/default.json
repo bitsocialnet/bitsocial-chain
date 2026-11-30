@@ -6,7 +6,7 @@
     "faq": "Časté dotazy",
     "richList": "Seznam držitelů",
     "chart": "Graf",
-    "domains": "Domény"
+    "names": "Jména"
   },
   "languageSelector": {
     "title": "Vyberte jazyk",
@@ -30,7 +30,7 @@
     "statusCta": "Blockchain zatím není spuštěn, přihlaste se k odběru novinek",
     "title": "Chybějící <mark>sociální vrstva</mark> kryptoměn",
     "supporting": "Kryptoměny se staly kasinem, protože Web2, TradFi a centralizovaná infrastruktura vlastní distribuční kanály a deformují pobídky. Bitsocial Chain to napravuje: nezastavitelný, plně decentralizovaný <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, kde komunity vlastní své sítě, své tokeny a své příjmy.",
-    "domainsCta": "Získejte svou doménu .bso ještě dnes"
+    "namesCta": "Získejte své jméno .bso ještě dnes"
   },
   "layers": {
     "ariaLabel": "Tři vrstvy kryptoměn nad sebou: sociální aplikace v síti Bitsocial nahoře, vypořádání na Ethereum L1 dole a Bitsocial Chain, Ethereum L2 appchain poháněný BSO, který se rozsvěcuje jako zářící chybějící vrstva zapadající do mezery mezi nimi a je provázán energetickou páteří.",
@@ -759,8 +759,8 @@
   },
   "names": {
     "meta": {
-      "title": "Domény .bso – pojmenujte svou komunitu nebo profil",
-      "description": "Zaregistrujte si doménu .bso pro komunitu nebo profil na Bitsocialu. Jméno je NFT na Ethereu, které vlastní vaše peněženka, stojí od 0,0005 ETH ročně a otevře se v každé aplikaci Bitsocial."
+      "title": "Jména .bso – pojmenujte svou komunitu nebo profil",
+      "description": "Zaregistrujte si jméno .bso pro komunitu nebo profil na Bitsocialu. Jméno je NFT na Ethereu, které vlastní vaše peněženka, stojí od 0,0005 ETH ročně a otevře se v každé aplikaci Bitsocial."
     },
     "hero": {
       "titleCommunity": "Pojmenujte svou komunitu",
@@ -821,7 +821,6 @@
       "notDeployed": "Ověří se po spuštění registru",
       "yearly": "{{price}} ročně",
       "yearlyShort": "{{price}} ročně – cena pro jména o délce {{count}} zn.",
-      "yearlyBytes": "{{price}} ročně – cena podle velikosti v bajtech: {{count}}",
       "withPremium": "{{price}} za první rok včetně příplatku {{premium}}",
       "tooShort": "Příliš krátké: jméno musí mít alespoň 3 znaky."
     },
@@ -957,16 +956,8 @@
       },
       "signers": "musí podepsat {{threshold}} z jeho {{owners}} klíčů",
       "signersUnknown": "musí podepsat několik jeho klíčů",
-      "priceLength": "Délka jména",
+      "priceLength": "Znaky",
       "pricePerYear": "Ročně",
-      "bytes_one": "{{count}} bajt",
-      "bytes_few": "{{count}} bajty",
-      "bytes_many": "{{count}} bajtu",
-      "bytes_other": "{{count}} bajtů",
-      "bytesOrMore_one": "{{count}} bajt a více",
-      "bytesOrMore_few": "{{count}} bajty a více",
-      "bytesOrMore_many": "{{count}} bajtu a více",
-      "bytesOrMore_other": "{{count}} bajtů a více",
       "contract": "Kontrakt registru",
       "safe": "Safe na poplatky",
       "spec": "Přečíst BSIP-13",
@@ -989,7 +980,7 @@
         "cost": {
           "q": "Kolik jméno stojí?",
           "a": [
-            "Roční cena závisí na délce jména v bajtech a obnovení stojí stejně. Gas na Ethereu se platí navíc. Písmena a–z, číslice a spojovníky zabírají po jednom bajtu, písmena s diakritikou, řecká nebo cyrilická po dvou, čínské nebo japonské znaky po třech a emoji obvykle po čtyřech. Jméno navíc musí mít alespoň 3 znaky, z nichž každý se počítá jako jeden kódový bod Unicode, takže nelze zaregistrovat dvoupísmenné jméno, jediný čínský znak ani většinu samotných emoji."
+            "Roční cena závisí na tom, kolik má jméno znaků, a obnovení stojí stejně. Gas na Ethereu se platí navíc. Každý znak se počítá jako jeden, v jakémkoli písmu: písmeno, číslice, spojovník i čínský znak. Některá emoji se skládají z několika znaků a počítá se každý z nich. Jméno musí mít alespoň 3 znaky, takže dvoupísmenné jméno ani jediný čínský znak zaregistrovat nelze."
           ]
         },
         "claiming": {

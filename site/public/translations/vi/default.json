@@ -6,7 +6,7 @@
     "faq": "Câu hỏi thường gặp",
     "richList": "Bảng xếp hạng ví",
     "chart": "Biểu đồ",
-    "domains": "Tên miền"
+    "names": "Tên"
   },
   "languageSelector": {
     "title": "Chọn ngôn ngữ",
@@ -30,7 +30,7 @@
     "statusCta": "Chain chưa hoạt động, đăng ký để nhận cập nhật",
     "title": "<mark>Lớp xã hội</mark> còn thiếu của crypto",
     "supporting": "Crypto trở thành sòng bạc vì Web2, TradFi và hạ tầng tập trung nắm giữ các kênh phân phối và bóp méo cơ chế khuyến khích. Bitsocial Chain khắc phục điều đó: một <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> không thể ngăn chặn, hoàn toàn phi tập trung, nơi các cộng đồng sở hữu mạng, token và doanh thu của mình.",
-    "domainsCta": "Sở hữu tên miền .bso ngay hôm nay"
+    "namesCta": "Sở hữu tên .bso ngay hôm nay"
   },
   "layers": {
     "ariaLabel": "Ba lớp xếp chồng của crypto: các ứng dụng xã hội trên mạng Bitsocial ở trên cùng, lớp quyết toán Ethereum L1 ở nền móng, và Bitsocial Chain, appchain Ethereum L2 chạy bằng BSO, bừng sáng như lớp còn thiếu phát sáng, khớp vào khoảng trống giữa hai lớp kia, được một trục năng lượng xuyên qua.",
@@ -744,8 +744,8 @@
   },
   "names": {
     "meta": {
-      "title": "Tên miền .bso - Đặt tên cho cộng đồng hoặc hồ sơ của bạn",
-      "description": "Đăng ký tên miền .bso cho một cộng đồng hoặc hồ sơ Bitsocial. Tên là một NFT mà ví của bạn sở hữu trên Ethereum, từ 0,0005 ETH mỗi năm, và mở được trong mọi ứng dụng Bitsocial."
+      "title": "Tên .bso - Đặt tên cho cộng đồng hoặc hồ sơ của bạn",
+      "description": "Đăng ký tên .bso cho một cộng đồng hoặc hồ sơ Bitsocial. Tên là một NFT mà ví của bạn sở hữu trên Ethereum, từ 0,0005 ETH mỗi năm, và mở được trong mọi ứng dụng Bitsocial."
     },
     "hero": {
       "titleCommunity": "Đặt tên cho cộng đồng của bạn",
@@ -806,7 +806,6 @@
       "notDeployed": "Sẽ kiểm tra khi sổ đăng ký ra mắt",
       "yearly": "{{price}} mỗi năm",
       "yearlyShort": "{{price}} mỗi năm, giá cho tên {{count}} ký tự",
-      "yearlyBytes": "{{price}} mỗi năm, tính giá theo {{count}} byte của tên",
       "withPremium": "{{price}} cho năm đầu, bao gồm {{premium}} phụ phí",
       "tooShort": "Quá ngắn: tên cần ít nhất 3 ký tự."
     },
@@ -942,10 +941,8 @@
       },
       "signers": "chữ ký của {{threshold}} trong số {{owners}} khóa của Safe",
       "signersUnknown": "chữ ký của nhiều khóa của Safe",
-      "priceLength": "Độ dài tên",
+      "priceLength": "Số ký tự",
       "pricePerYear": "Mỗi năm",
-      "bytes_other": "{{count}} byte",
-      "bytesOrMore_other": "{{count}} byte trở lên",
       "contract": "Hợp đồng sổ đăng ký",
       "safe": "Safe phí",
       "spec": "Đọc BSIP-13",
@@ -968,7 +965,7 @@
         "cost": {
           "q": "Một tên giá bao nhiêu?",
           "a": [
-            "Giá hằng năm phụ thuộc vào độ dài của tên tính bằng byte, và gia hạn cũng có giá như vậy. Phí gas Ethereum được trả thêm. Chữ cái a–z, chữ số và dấu gạch nối mỗi ký tự chiếm một byte, chữ có dấu, chữ Hy Lạp hoặc Kirin chiếm hai byte, chữ Trung Quốc hoặc Nhật Bản chiếm ba byte, còn emoji thường chiếm bốn byte. Tên cũng cần có ít nhất 3 ký tự, mỗi ký tự được tính là một điểm mã Unicode, nên không thể đăng ký tên hai chữ cái, một chữ Trung Quốc đơn lẻ hay hầu hết các emoji đơn lẻ."
+            "Giá hằng năm phụ thuộc vào số ký tự của tên, và gia hạn cũng có giá như vậy. Phí gas Ethereum được trả thêm. Mỗi ký tự được tính là một, ở bất kỳ hệ chữ viết nào: một chữ cái, một chữ số, một dấu gạch nối, một chữ Trung Quốc. Một số emoji được tạo thành từ nhiều ký tự và được tính đúng bằng số ký tự đó. Tên cần có ít nhất 3 ký tự, nên không thể đăng ký tên hai chữ cái hay một chữ Trung Quốc đơn lẻ."
           ]
         },
         "claiming": {

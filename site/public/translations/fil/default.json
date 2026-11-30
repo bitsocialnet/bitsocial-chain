@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rich list",
     "chart": "Chart",
-    "domains": "Mga domain"
+    "names": "Mga pangalan"
   },
   "languageSelector": {
     "title": "Pumili ng wika",
@@ -30,7 +30,7 @@
     "statusCta": "Hindi pa live ang Chain, mag-subscribe para sa mga update",
     "title": "Ang nawawalang <mark>social layer</mark> ng crypto",
     "supporting": "Naging casino ang crypto dahil ang Web2, TradFi, at sentralisadong imprastraktura ang nagmamay-ari ng mga distribution rail at binabaluktot ang mga insentibo. Inaayos ito ng Bitsocial Chain: isang hindi mapipigilan at ganap na desentralisadong <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> kung saan pagmamay-ari ng mga komunidad ang kanilang mga network, token at kita.",
-    "domainsCta": "Kunin ang .bso domain mo ngayon"
+    "namesCta": "Kunin ang .bso name mo ngayon"
   },
   "layers": {
     "ariaLabel": "Tatlong nakapatong na layer ng crypto: mga social app sa Bitsocial network sa itaas, ang settlement ng Ethereum L1 sa base, at ang Bitsocial Chain, ang Ethereum L2 appchain na pinapagana ng BSO, na umiilaw bilang kumikinang na nawawalang layer na pumapasok sa puwang sa pagitan ng dalawa, at tinutuhog ng isang energy spine.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": "Mga .bso Domain - Pangalanan ang Komunidad o Profile Mo",
-      "description": "Mag-register ng .bso domain para sa isang Bitsocial na komunidad o profile. Ang pangalan ay isang NFT na pag-aari ng wallet mo sa Ethereum, mula 0.0005 ETH bawat taon, at bumubukas ito sa bawat Bitsocial app."
+      "title": "Mga .bso Name - Pangalanan ang Komunidad o Profile Mo",
+      "description": "Mag-register ng .bso name para sa isang Bitsocial na komunidad o profile. Ang pangalan ay isang NFT na pag-aari ng wallet mo sa Ethereum, mula 0.0005 ETH bawat taon, at bumubukas ito sa bawat Bitsocial app."
     },
     "hero": {
       "titleCommunity": "Bigyan ng pangalan ang komunidad mo",
@@ -811,7 +811,6 @@
       "notDeployed": "Titingnan kapag nailunsad na ang registry",
       "yearly": "{{price}} bawat taon",
       "yearlyShort": "{{price}} bawat taon, ang presyo para sa mga pangalang may {{count}} karakter",
-      "yearlyBytes": "{{price}} bawat taon, batay sa {{count}} byte nito",
       "withPremium": "{{price}} para sa unang taon, kasama ang {{premium}} na premium",
       "tooShort": "Masyadong maikli: kailangang may hindi bababa sa 3 karakter ang pangalan."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{threshold}} sa {{owners}} na susi nito",
       "signersUnknown": "ilan sa mga susi nito",
-      "priceLength": "Haba ng pangalan",
+      "priceLength": "Mga karakter",
       "pricePerYear": "Bawat taon",
-      "bytes_one": "{{count}} byte",
-      "bytes_other": "{{count}} byte",
-      "bytesOrMore_one": "{{count}} byte o higit pa",
-      "bytesOrMore_other": "{{count}} byte o higit pa",
       "contract": "Kontrata ng registry",
       "safe": "Fee Safe",
       "spec": "Basahin ang BSIP-13",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Magkano ang isang pangalan?",
           "a": [
-            "Nakadepende ang taunang presyo sa haba ng pangalan sa byte, at pareho ang halaga ng pag-renew. Hiwalay na binabayaran ang Ethereum gas. Tig-isang byte ang mga letrang a–z, mga digit at gitling, dalawa ang mga letrang may accent, Griyego o Cyrillic, tatlo ang mga karakter na Chinese o Japanese, at karaniwang apat ang emoji. Kailangan ding may hindi bababa sa 3 karakter ang pangalan, at binibilang ang bawat isa bilang isang Unicode code point, kaya hindi mare-register ang pangalang may dalawang letra, ang iisang karakter na Chinese, o ang karamihan ng emoji na nag-iisa."
+            "Nakadepende ang taunang presyo sa dami ng karakter ng pangalan, at pareho ang halaga ng pag-renew. Hiwalay na binabayaran ang Ethereum gas. Binibilang na isa ang bawat karakter, sa anumang sistema ng pagsulat: isang letra, isang digit, isang gitling, isang karakter na Chinese. May mga emoji na binubuo ng ilang karakter, at ganoon din karami ang bilang ng mga ito. Kailangang may hindi bababa sa 3 karakter ang pangalan, kaya hindi mare-register ang pangalang may dalawang letra o ang iisang karakter na Chinese."
           ]
         },
         "claiming": {

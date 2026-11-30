@@ -12,7 +12,7 @@ export type SpellingProblem =
   | "character";
 
 export type Spelling =
-  | { ok: true; label: string; bytes: number }
+  | { ok: true; label: string; length: number }
   | { ok: false; problem: SpellingProblem; character?: string; suggestion: string | null };
 
 const MAX_BYTES = 255;
@@ -59,11 +59,12 @@ export function checkSpelling(input: string, { topLevel = true } = {}): Spelling
 
   // The registry rejects these even though ENSIP-15 allows them.
   if (label.startsWith("-") || label.endsWith("-")) return rejected("hyphenEdge");
-  const bytes = byteLength(label);
-  if (bytes > MAX_BYTES) return rejected("tooLong");
-  // The string iterator yields code points, which is what the registry counts.
-  if (topLevel && [...label].length < MIN_TOP_LEVEL_CODE_POINTS) return rejected("tooShort");
-  return { ok: true, label, bytes };
+  if (byteLength(label) > MAX_BYTES) return rejected("tooLong");
+  // The string iterator yields code points, which is what the registry counts, for the minimum
+  // length and for the price.
+  const length = [...label].length;
+  if (topLevel && length < MIN_TOP_LEVEL_CODE_POINTS) return rejected("tooShort");
+  return { ok: true, label, length };
 }
 
 /**

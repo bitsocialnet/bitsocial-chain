@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "chart": "Chart",
     "richList": "Rich list",
-    "domains": "Domains"
+    "names": "Names"
   },
   "languageSelector": {
     "title": "Select Language",
@@ -28,7 +28,7 @@
   },
   "hero": {
     "statusCta": "Chain is not live yet, subscribe for updates",
-    "domainsCta": "Get your .bso domain today",
+    "namesCta": "Get your .bso name today",
     "title": "The missing <mark>social layer</mark> of crypto",
     "supporting": "Crypto became a casino because Web2, TradFi, and centralized infrastructure own the distribution rails and bend the incentives. Bitsocial Chain fixes this: an unstoppable, fully decentralized <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> where communities own their networks, their tokens and their revenue."
   },
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso Domains - Name Your Community or Profile",
-      "description": "Register a .bso domain for a Bitsocial community or profile. The name is an NFT your wallet owns on Ethereum, from 0.0005 ETH a year, and it opens in every Bitsocial app."
+      "title": ".bso Names - Name Your Community or Profile",
+      "description": "Register a .bso name for a Bitsocial community or profile. The name is an NFT your wallet owns on Ethereum, from 0.0005 ETH a year, and it opens in every Bitsocial app."
     },
     "hero": {
       "titleCommunity": "Give your community a name",
@@ -811,7 +811,6 @@
       "notDeployed": "Checked once the registry launches",
       "yearly": "{{price}} a year",
       "yearlyShort": "{{price}} a year, the price for {{count}}-character names",
-      "yearlyBytes": "{{price}} a year, priced by its {{count}} bytes",
       "withPremium": "{{price}} for the first year, including a {{premium}} premium",
       "tooShort": "Too short: a name needs at least 3 characters."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "{{threshold}} of its {{owners}} keys must sign",
       "signersUnknown": "Several of its keys must sign",
-      "priceLength": "Name length",
+      "priceLength": "Characters",
       "pricePerYear": "Per year",
-      "bytes_one": "{{count}} byte",
-      "bytes_other": "{{count}} bytes",
-      "bytesOrMore_one": "{{count}} byte or more",
-      "bytesOrMore_other": "{{count}} bytes or more",
       "contract": "Registry contract",
       "safe": "Fee Safe",
       "spec": "Read BSIP-13",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "What does a name cost?",
           "a": [
-            "The yearly price depends on the name's length in bytes, and renewing costs the same. Ethereum gas is paid on top. Letters a–z, digits and hyphens take one byte each, accented, Greek or Cyrillic letters two, Chinese or Japanese characters three, and emoji usually four. A name also needs at least 3 characters, each counted as one Unicode code point, so a two-letter name, a single Chinese character or most single emoji can't be registered."
+            "The yearly price depends on how many characters the name has, and renewing costs the same. Ethereum gas is paid on top. Every character counts as one, in any script: a letter, a digit, a hyphen, a Chinese character. Some emoji are made of several characters and count as that many. A name needs at least 3 characters, so a two-letter name or a single Chinese character can't be registered."
           ]
         },
         "claiming": {

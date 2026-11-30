@@ -6,7 +6,7 @@
     "faq": "FAQ",
     "richList": "Rich List",
     "chart": "Chart",
-    "domains": "Domains"
+    "names": "Namen"
   },
   "languageSelector": {
     "title": "Sprache auswählen",
@@ -30,7 +30,7 @@
     "statusCta": "Die Chain ist noch nicht live, abonniere Updates",
     "title": "Die fehlende <mark>soziale Schicht</mark> der Kryptowelt",
     "supporting": "Krypto wurde zum Casino, weil Web2, TradFi und zentralisierte Infrastruktur die Vertriebskanäle besitzen und die Anreize verbiegen. Bitsocial Chain löst das: eine unaufhaltsame, vollständig dezentralisierte <l2Link>Ethereum-L2</l2Link>-<appchainLink>Appchain</appchainLink>, in der Communities ihre Netzwerke, ihre Tokens und ihre Einnahmen besitzen.",
-    "domainsCta": "Hol dir heute deine .bso-Domain"
+    "namesCta": "Hol dir heute deinen .bso-Namen"
   },
   "layers": {
     "ariaLabel": "Drei gestapelte Schichten der Kryptowelt: soziale Apps im Bitsocial-Netzwerk oben, Ethereum-L1-Settlement an der Basis und dazwischen Bitsocial Chain, die von BSO angetriebene Ethereum-L2-Appchain, die als leuchtende fehlende Schicht aufflammt, in die Lücke zwischen den beiden passt und von einem Energiestrang durchzogen wird.",
@@ -749,8 +749,8 @@
   },
   "names": {
     "meta": {
-      "title": ".bso-Domains - Ein Name für deine Community oder dein Profil",
-      "description": "Registriere eine .bso-Domain für eine Bitsocial-Community oder ein Profil. Der Name ist ein NFT auf Ethereum, das deiner Wallet gehört, kostet ab 0,0005 ETH pro Jahr und öffnet sich in jeder Bitsocial-App."
+      "title": ".bso-Namen - Ein Name für deine Community oder dein Profil",
+      "description": "Registriere einen .bso-Namen für eine Bitsocial-Community oder ein Profil. Der Name ist ein NFT auf Ethereum, das deiner Wallet gehört, kostet ab 0,0005 ETH pro Jahr und öffnet sich in jeder Bitsocial-App."
     },
     "hero": {
       "titleCommunity": "Gib deiner Community einen Namen",
@@ -811,7 +811,6 @@
       "notDeployed": "Wird geprüft, sobald die Registry startet",
       "yearly": "{{price}} pro Jahr",
       "yearlyShort": "{{price}} pro Jahr, der Preis für Namen mit {{count}} Zeichen",
-      "yearlyBytes": "{{price}} pro Jahr, berechnet nach seinen {{count}} Bytes",
       "withPremium": "{{price}} für das erste Jahr, inklusive {{premium}} Aufschlag",
       "tooShort": "Zu kurz: Ein Name braucht mindestens 3 Zeichen."
     },
@@ -947,12 +946,8 @@
       },
       "signers": "Jede Transaktion müssen {{threshold}} seiner {{owners}} Schlüssel unterschreiben",
       "signersUnknown": "Jede Transaktion müssen mehrere seiner Schlüssel unterschreiben",
-      "priceLength": "Namenslänge",
+      "priceLength": "Zeichen",
       "pricePerYear": "Pro Jahr",
-      "bytes_one": "{{count}} Byte",
-      "bytes_other": "{{count}} Bytes",
-      "bytesOrMore_one": "{{count}} Byte oder mehr",
-      "bytesOrMore_other": "{{count}} Bytes oder mehr",
       "contract": "Registry-Contract",
       "safe": "Gebühren-Safe",
       "spec": "BSIP-13 lesen",
@@ -975,7 +970,7 @@
         "cost": {
           "q": "Was kostet ein Name?",
           "a": [
-            "Der Jahrespreis hängt von der Länge des Namens in Bytes ab, und eine Verlängerung kostet gleich viel. Ethereum-Gas kommt noch dazu. Buchstaben a–z, Ziffern und Bindestriche belegen je ein Byte, Buchstaben mit Akzent sowie griechische oder kyrillische Buchstaben zwei, chinesische oder japanische Zeichen drei und Emoji meist vier. Ein Name braucht außerdem mindestens 3 Zeichen, die jeweils als ein Unicode-Codepunkt zählen, daher lassen sich ein Name aus zwei Buchstaben, ein einzelnes chinesisches Zeichen oder die meisten einzelnen Emoji nicht registrieren."
+            "Der Jahrespreis hängt davon ab, wie viele Zeichen der Name hat, und eine Verlängerung kostet gleich viel. Ethereum-Gas kommt noch dazu. Jedes Zeichen zählt als eins, in jeder Schrift: ein Buchstabe, eine Ziffer, ein Bindestrich, ein chinesisches Zeichen. Manche Emoji bestehen aus mehreren Zeichen und zählen als entsprechend viele. Ein Name braucht mindestens 3 Zeichen, daher lassen sich ein Name aus zwei Buchstaben oder ein einzelnes chinesisches Zeichen nicht registrieren."
           ]
         },
         "claiming": {
