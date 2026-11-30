@@ -920,15 +920,6 @@
       "unresolved": "Ez a tranzakció még nincs megerősítve. Ez a lépés zárva marad, amíg meg nem erősítik, vagy a tárcád vissza nem vonja, hogy ne fizess kétszer.",
       "noAccount": "A tárca nem adott vissza fiókot."
     },
-    "activity": {
-      "title": "Legújabb nevek",
-      "live": "Élőben az Ethereumról",
-      "registered": "{{name}} regisztrálva",
-      "empty": "Még nincs regisztrált név.",
-      "notDeployed": "A nevek a nyilvántartás indulása után jelennek meg itt.",
-      "failed": "Nem sikerült betölteni a legújabb neveket.",
-      "browse": "Az összes név böngészése"
-    },
     "lifecycle": {
       "eyebrow": "Megtartás",
       "title": "Egy név mindig egy évre szól",

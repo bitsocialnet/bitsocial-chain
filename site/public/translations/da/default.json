@@ -920,15 +920,6 @@
       "unresolved": "Denne transaktion er ikke bekræftet endnu. Dette trin forbliver lukket, indtil den er bekræftet, eller din wallet annullerer den, så du ikke betaler to gange.",
       "noAccount": "Din wallet returnerede ingen konto."
     },
-    "activity": {
-      "title": "Seneste navne",
-      "live": "Live fra Ethereum",
-      "registered": "{{name}} registreret",
-      "empty": "Ingen navne registreret endnu.",
-      "notDeployed": "Navne vises her, når registret er lanceret.",
-      "failed": "Kunne ikke indlæse de seneste navne.",
-      "browse": "Gennemse alle navne"
-    },
     "lifecycle": {
       "eyebrow": "Behold det",
       "title": "Et navn gælder et år ad gangen",

@@ -15,15 +15,10 @@ import {
 import { mainnet } from "viem/chains";
 import { namehash } from "viem/ens";
 import { BSO_FEE_SAFE_ADDRESS } from "@/lib/site";
-import { checkSpelling } from "./spelling";
 
-/**
- * The BSIP-13 registry on Ethereum mainnet: its address and the block it was deployed in, where
- * the activity feed starts reading.
- */
-const DEPLOYED_REGISTRY: { address: Address; fromBlock: bigint } | null = {
+/** The BSIP-13 registry on Ethereum mainnet. */
+const DEPLOYED_REGISTRY: { address: Address } | null = {
   address: "0x85085e9074542F7608D6B54F1151448f0f54b011",
-  fromBlock: 26_527_619n,
 };
 
 // The dev server can point the page at a local test chain instead (see chain/README.md,
@@ -41,9 +36,7 @@ export const NAMES_CHAIN: Chain = devRpcUrl
     })
   : mainnet;
 
-export const REGISTRY = devRegistry
-  ? { address: devRegistry as Address, fromBlock: BigInt(env.VITE_NAMES_FROM_BLOCK ?? 0) }
-  : DEPLOYED_REGISTRY;
+export const REGISTRY = devRegistry ? { address: devRegistry as Address } : DEPLOYED_REGISTRY;
 
 export const publicClient = createPublicClient({
   chain: NAMES_CHAIN,
@@ -251,64 +244,6 @@ export async function readCommitmentTime(commitment: Hex): Promise<number | null
   return committedAt > 0n ? Number(committedAt) : null;
 }
 
-export type Registration = {
-  tokenId: bigint;
-  label: string;
-  owner: Address;
-  registeredAt: number;
-  txHash: Hex;
-};
-
-const LOG_WINDOW = 50_000n;
-
-/**
- * The newest registrations, read backwards from the head in windows public RPCs accept. A
- * superseded refresh aborts `signal`, which stops the scan at the next window.
- */
-export async function readRecentRegistrations(
-  limit: number,
-  signal?: AbortSignal,
-): Promise<Registration[]> {
-  const registry = requireRegistry();
-  const head = await publicClient.getBlockNumber();
-  const found: Registration[] = [];
-
-  for (let to = head; to >= registry.fromBlock && found.length < limit; to -= LOG_WINDOW) {
-    signal?.throwIfAborted();
-    const from =
-      to - LOG_WINDOW + 1n > registry.fromBlock ? to - LOG_WINDOW + 1n : registry.fromBlock;
-    const logs = await publicClient.getContractEvents({
-      address: registry.address,
-      abi: REGISTRY_ABI,
-      eventName: "NameRegistered",
-      fromBlock: from,
-      toBlock: to,
-    });
-    for (const log of logs.reverse()) {
-      const { tokenId, label, owner, expiresAt } = log.args;
-      if (tokenId === undefined || !label || !owner || expiresAt === undefined) continue;
-      // A subname (seeded at launch, or created by its parent's holder) has no expiry, and its
-      // event carries only its own label, so the feed lists top-level names only.
-      if (expiresAt === 0n) continue;
-      // The registry does not enforce ENS normalization (BSIP-13 leaves it to clients), so a
-      // direct call can register a look-alike of another name or a label with control
-      // characters. Apps never resolve such a name, and the feed leaves it out.
-      const spelling = checkSpelling(label);
-      if (!spelling?.ok || spelling.label !== label) continue;
-      // Every top-level registration runs 365 days, so its time needs no block lookup.
-      found.push({
-        tokenId,
-        label,
-        owner,
-        registeredAt: Number(expiresAt) - YEAR,
-        txHash: log.transactionHash,
-      });
-    }
-    if (from === registry.fromBlock) break;
-  }
-  return found.slice(0, limit);
-}
-
 export async function readFeeSafe(): Promise<{ threshold: number; owners: number }> {
   const read = { address: BSO_FEE_SAFE_ADDRESS, abi: SAFE_ABI } as const;
   const [threshold, owners] = await Promise.all([
@@ -340,7 +275,7 @@ function requireRegistry() {
   return REGISTRY;
 }
 
-export function etherscanUrl(kind: "address" | "tx" | "token", value: string): string | null {
+export function etherscanUrl(kind: "address" | "tx", value: string): string | null {
   if (NAMES_CHAIN.id !== mainnet.id) return null;
   return `https://etherscan.io/${kind}/${value}`;
 }

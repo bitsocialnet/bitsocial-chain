@@ -925,15 +925,6 @@
       "unresolved": "Aquesta transacció encara no s'ha confirmat. Aquest pas queda tancat fins que es confirmi o fins que la teva cartera la cancel·li, perquè no paguis dues vegades.",
       "noAccount": "La cartera no ha retornat cap compte."
     },
-    "activity": {
-      "title": "Últims noms",
-      "live": "En directe des d'Ethereum",
-      "registered": "{{name}} registrat",
-      "empty": "Encara no s'ha registrat cap nom.",
-      "notDeployed": "Els noms apareixeran aquí quan es llanci el registre.",
-      "failed": "No s'han pogut carregar els últims noms.",
-      "browse": "Mostra tots els noms"
-    },
     "lifecycle": {
       "eyebrow": "Conservar-lo",
       "title": "Un nom dura un any cada vegada",

@@ -920,15 +920,6 @@
       "unresolved": "This transaction isn't confirmed yet. This step stays closed until it is, or until your wallet cancels it, so you can't pay twice.",
       "noAccount": "The wallet returned no account."
     },
-    "activity": {
-      "title": "Latest names",
-      "live": "Live from Ethereum",
-      "registered": "{{name}} registered",
-      "empty": "No names registered yet.",
-      "notDeployed": "Names appear here once the registry launches.",
-      "failed": "Couldn't load the latest names.",
-      "browse": "Browse every name"
-    },
     "lifecycle": {
       "eyebrow": "Keeping it",
       "title": "A name lasts a year at a time",

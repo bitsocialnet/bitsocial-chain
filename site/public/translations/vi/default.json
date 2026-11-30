@@ -915,15 +915,6 @@
       "unresolved": "Giao dịch này chưa được xác nhận. Bước này sẽ đóng cho đến khi giao dịch được xác nhận hoặc ví của bạn hủy nó, để bạn không thanh toán hai lần.",
       "noAccount": "Ví không trả về tài khoản nào."
     },
-    "activity": {
-      "title": "Tên mới nhất",
-      "live": "Trực tiếp từ Ethereum",
-      "registered": "{{name}} đã được đăng ký",
-      "empty": "Chưa có tên nào được đăng ký.",
-      "notDeployed": "Các tên sẽ xuất hiện ở đây khi sổ đăng ký ra mắt.",
-      "failed": "Không thể tải các tên mới nhất.",
-      "browse": "Xem tất cả các tên"
-    },
     "lifecycle": {
       "eyebrow": "Giữ tên",
       "title": "Mỗi lần, một tên có hiệu lực một năm",

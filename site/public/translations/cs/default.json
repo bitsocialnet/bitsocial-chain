@@ -930,15 +930,6 @@
       "unresolved": "Tato transakce ještě není potvrzená. Tento krok zůstane zavřený, dokud nebude potvrzená nebo dokud ji vaše peněženka nezruší, abyste nezaplatili dvakrát.",
       "noAccount": "Peněženka nevrátila žádný účet."
     },
-    "activity": {
-      "title": "Nejnovější jména",
-      "live": "Živě z Etherea",
-      "registered": "{{name}} zaregistrováno",
-      "empty": "Zatím nebylo zaregistrováno žádné jméno.",
-      "notDeployed": "Jména se tu objeví po spuštění registru.",
-      "failed": "Nejnovější jména se nepodařilo načíst.",
-      "browse": "Procházet všechna jména"
-    },
     "lifecycle": {
       "eyebrow": "Udržení jména",
       "title": "Jméno platí vždy na jeden rok",

@@ -19,7 +19,6 @@ import {
   type NameState,
   publicClient,
   readCommitmentTime,
-  type Registration,
   randomSecret,
   RECORD_KEY,
   REGISTRY,
@@ -86,7 +85,7 @@ export default function ClaimSection({
   wallet: ConnectedWallet | null;
   onWallet: (wallet: ConnectedWallet) => void;
   // Re-reads the name on screen; after a mined transaction, `label` no older than its block.
-  onChanged: (after?: { label: string; block: bigint; registration?: Registration }) => void;
+  onChanged: (after?: { label: string; block: bigint }) => void;
 }) {
   const { t, i18n } = useTranslation();
   const format = useNamesFormat();
@@ -324,17 +323,7 @@ export default function ClaimSection({
       // The saved secret stays until its 24 hours are up. The reveal's block can still be
       // replaced, and if the reveal then isn't mined again the commitment is live but only this
       // secret can claim it. While the name is registered the reservation isn't shown.
-      onChanged({
-        label: claimToReveal.label,
-        block: receipt.blockNumber,
-        registration: {
-          tokenId: tokenIdFor(claimToReveal.label),
-          label: claimToReveal.label,
-          owner: wallet.account,
-          registeredAt: Math.floor(Date.now() / 1000),
-          txHash: receipt.transactionHash,
-        },
-      });
+      onChanged({ label: claimToReveal.label, block: receipt.blockNumber });
       return receipt.transactionHash;
     });
   }

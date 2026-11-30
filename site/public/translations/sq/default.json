@@ -920,15 +920,6 @@
       "unresolved": "Ky transaksion nuk është konfirmuar ende. Ky hap mbetet i mbyllur derisa të konfirmohet ose portofoli yt ta anulojë, që të mos paguash dy herë.",
       "noAccount": "Portofoli nuk ktheu asnjë llogari."
     },
-    "activity": {
-      "title": "Emrat më të rinj",
-      "live": "Drejtpërdrejt nga Ethereum",
-      "registered": "{{name}} u regjistrua",
-      "empty": "Ende nuk është regjistruar asnjë emër.",
-      "notDeployed": "Emrat shfaqen këtu kur të niset regjistri.",
-      "failed": "Emrat më të rinj nuk u ngarkuan.",
-      "browse": "Shfleto të gjithë emrat"
-    },
     "lifecycle": {
       "eyebrow": "Ruajtja e tij",
       "title": "Një emër zgjat një vit çdo herë",

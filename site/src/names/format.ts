@@ -15,7 +15,6 @@ export function useNamesFormat() {
     const large = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
     const day = new Intl.DateTimeFormat(language, { dateStyle: "medium" });
     const moment = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" });
-    const relative = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
 
     return {
       eth: (wei: bigint) => {
@@ -24,14 +23,6 @@ export function useNamesFormat() {
       },
       date: (seconds: number) => day.format(seconds * 1000),
       dateTime: (seconds: number) => moment.format(seconds * 1000),
-      ago: (seconds: number, nowMs: number) => {
-        const diff = seconds - nowMs / 1000;
-        const abs = Math.abs(diff);
-        if (abs < 60) return relative.format(Math.round(diff), "second");
-        if (abs < 3600) return relative.format(Math.round(diff / 60), "minute");
-        if (abs < 86_400) return relative.format(Math.round(diff / 3600), "hour");
-        return relative.format(Math.round(diff / 86_400), "day");
-      },
     };
   }, [language]);
 }

@@ -920,15 +920,6 @@
       "unresolved": "Hindi pa nakukumpirma ang transaction na ito. Mananatiling sarado ang hakbang na ito hanggang makumpirma ito o kanselahin ito ng iyong wallet, para hindi ka magbayad nang dalawang beses.",
       "noAccount": "Walang ibinalik na account ang wallet."
     },
-    "activity": {
-      "title": "Mga pinakabagong pangalan",
-      "live": "Live mula sa Ethereum",
-      "registered": "Na-register ang {{name}}",
-      "empty": "Wala pang naka-register na pangalan.",
-      "notDeployed": "Lalabas dito ang mga pangalan kapag nailunsad na ang registry.",
-      "failed": "Hindi ma-load ang mga pinakabagong pangalan.",
-      "browse": "Tingnan ang lahat ng pangalan"
-    },
     "lifecycle": {
       "eyebrow": "Pagpapanatili nito",
       "title": "Isang taon ang tagal ng pangalan sa bawat pagkakataon",

@@ -925,15 +925,6 @@
       "unresolved": "Questa transazione non è ancora confermata. Questo passaggio resta chiuso finché non viene confermata o il tuo portafoglio non la annulla, così non paghi due volte.",
       "noAccount": "Il portafoglio non ha restituito alcun account."
     },
-    "activity": {
-      "title": "Ultimi nomi",
-      "live": "In diretta da Ethereum",
-      "registered": "{{name}} registrato",
-      "empty": "Ancora nessun nome registrato.",
-      "notDeployed": "I nomi compariranno qui quando il registro sarà attivo.",
-      "failed": "Impossibile caricare gli ultimi nomi.",
-      "browse": "Sfoglia tutti i nomi"
-    },
     "lifecycle": {
       "eyebrow": "Mantenerlo",
       "title": "Un nome dura un anno alla volta",

@@ -925,15 +925,6 @@
       "unresolved": "Esta transação ainda não foi confirmada. Esta etapa fica fechada até que ela seja confirmada ou sua carteira a cancele, para que você não pague duas vezes.",
       "noAccount": "A carteira não retornou nenhuma conta."
     },
-    "activity": {
-      "title": "Nomes mais recentes",
-      "live": "Ao vivo do Ethereum",
-      "registered": "{{name}} registrado",
-      "empty": "Nenhum nome registrado ainda.",
-      "notDeployed": "Os nomes aparecem aqui quando o registro for lançado.",
-      "failed": "Não foi possível carregar os nomes mais recentes.",
-      "browse": "Ver todos os nomes"
-    },
     "lifecycle": {
       "eyebrow": "Mantendo o nome",
       "title": "Um nome dura um ano por vez",

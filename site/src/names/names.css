@@ -466,7 +466,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Claiming and activity ---------- */
+/* ---------- Claiming ---------- */
 
 .nm-eyebrow {
   margin: 0 0 0.75rem;
@@ -478,16 +478,7 @@
   color: var(--ink-faint);
 }
 
-.nm-claim-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 2.5rem;
-}
-
 .nm-claim {
-  flex: 999 1 34rem;
-  min-width: 0;
   scroll-margin-top: 5.5rem;
 }
 
@@ -655,20 +646,6 @@
   margin-top: 0.5rem;
 }
 
-.nm-activity {
-  flex: 1 1 20rem;
-  min-width: 0;
-  padding: 1.4rem;
-  border-radius: 1.5rem;
-}
-
-.nm-activity-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
 .nm-card-title {
   margin: 0;
   font-family: var(--font-display);
@@ -687,90 +664,10 @@
   color: var(--ink-muted);
 }
 
-.nm-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--ink-faint);
-}
-
-.nm-live-dot,
-.nm-activity-dot {
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--signal);
-}
-
-.nm-activity-list {
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nm-activity-row {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.6rem 0;
-  border-top: 1px solid var(--rl-divider);
-}
-
-.nm-activity-dot {
-  margin-top: 0.45rem;
-}
-
-.nm-activity-text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.nm-activity-name {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-.nm-activity-name a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.nm-activity-name a:hover {
-  color: var(--signal);
-}
-
-.nm-activity-detail {
-  display: block;
-  font-family: var(--rl-mono);
-  font-size: 0.75rem;
-  color: var(--ink-faint);
-}
-
-.nm-activity-when {
-  flex: none;
-  font-size: 0.75rem;
-  color: var(--ink-faint);
-}
-
-.nm-activity-empty {
-  margin: 0.75rem 0 0;
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-}
-
 .nm-outbound {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-}
-
-.nm-activity-browse {
-  min-height: 2.75rem;
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
 }
 
 /* ---------- Lifecycle ---------- */

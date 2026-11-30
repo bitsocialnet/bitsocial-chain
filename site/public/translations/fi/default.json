@@ -920,15 +920,6 @@
       "unresolved": "Tätä transaktiota ei ole vielä vahvistettu. Tämä vaihe pysyy suljettuna, kunnes se vahvistetaan tai lompakkosi peruuttaa sen, jottet maksa kahdesti.",
       "noAccount": "Lompakko ei palauttanut tiliä."
     },
-    "activity": {
-      "title": "Uusimmat nimet",
-      "live": "Suoraan Ethereumista",
-      "registered": "{{name}} rekisteröity",
-      "empty": "Nimiä ei ole vielä rekisteröity.",
-      "notDeployed": "Nimet näkyvät tässä, kun rekisteri käynnistyy.",
-      "failed": "Uusimpia nimiä ei voitu ladata.",
-      "browse": "Selaa kaikkia nimiä"
-    },
     "lifecycle": {
       "eyebrow": "Nimen pitäminen",
       "title": "Nimi on voimassa vuoden kerrallaan",

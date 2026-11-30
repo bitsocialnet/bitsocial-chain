@@ -925,15 +925,6 @@
       "unresolved": "Esta transacción aún no está confirmada. Este paso queda cerrado hasta que se confirme o tu billetera la cancele, para que no pagues dos veces.",
       "noAccount": "La billetera no devolvió ninguna cuenta."
     },
-    "activity": {
-      "title": "Últimos nombres",
-      "live": "En directo desde Ethereum",
-      "registered": "{{name}} registrado",
-      "empty": "Aún no hay nombres registrados.",
-      "notDeployed": "Los nombres aparecerán aquí cuando se lance el registro.",
-      "failed": "No se pudieron cargar los últimos nombres.",
-      "browse": "Ver todos los nombres"
-    },
     "lifecycle": {
       "eyebrow": "Conservarlo",
       "title": "Un nombre dura un año cada vez",

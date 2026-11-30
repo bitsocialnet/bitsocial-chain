@@ -920,15 +920,6 @@
       "unresolved": "Deze transactie is nog niet bevestigd. Deze stap blijft dicht tot ze bevestigd is of je wallet haar annuleert, zodat je niet twee keer betaalt.",
       "noAccount": "De wallet gaf geen account terug."
     },
-    "activity": {
-      "title": "Nieuwste namen",
-      "live": "Live van Ethereum",
-      "registered": "{{name}} geregistreerd",
-      "empty": "Nog geen namen geregistreerd.",
-      "notDeployed": "Namen verschijnen hier zodra het register live is.",
-      "failed": "De nieuwste namen konden niet worden geladen.",
-      "browse": "Alle namen bekijken"
-    },
     "lifecycle": {
       "eyebrow": "Behouden",
       "title": "Een naam geldt telkens voor een jaar",

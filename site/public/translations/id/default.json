@@ -915,15 +915,6 @@
       "unresolved": "Transaksi ini belum dikonfirmasi. Langkah ini tetap tertutup sampai transaksinya dikonfirmasi atau dibatalkan oleh dompetmu, agar kamu tidak membayar dua kali.",
       "noAccount": "Dompet tidak mengembalikan akun apa pun."
     },
-    "activity": {
-      "title": "Nama terbaru",
-      "live": "Langsung dari Ethereum",
-      "registered": "{{name}} terdaftar",
-      "empty": "Belum ada nama yang terdaftar.",
-      "notDeployed": "Nama akan muncul di sini setelah registri diluncurkan.",
-      "failed": "Tidak bisa memuat nama terbaru.",
-      "browse": "Jelajahi semua nama"
-    },
     "lifecycle": {
       "eyebrow": "Mempertahankannya",
       "title": "Nama berlaku satu tahun setiap kali",

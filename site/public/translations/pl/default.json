@@ -930,15 +930,6 @@
       "unresolved": "Ta transakcja nie jest jeszcze potwierdzona. Ten krok pozostaje zamknięty, dopóki nie zostanie potwierdzona albo twój portfel jej nie anuluje, żeby nie zapłacić dwa razy.",
       "noAccount": "Portfel nie zwrócił żadnego konta."
     },
-    "activity": {
-      "title": "Najnowsze nazwy",
-      "live": "Na żywo z Ethereum",
-      "registered": "Zarejestrowano {{name}}",
-      "empty": "Nie zarejestrowano jeszcze żadnej nazwy.",
-      "notDeployed": "Nazwy pojawią się tutaj po starcie rejestru.",
-      "failed": "Nie udało się wczytać najnowszych nazw.",
-      "browse": "Przeglądaj wszystkie nazwy"
-    },
     "lifecycle": {
       "eyebrow": "Utrzymanie nazwy",
       "title": "Nazwa jest ważna rok po roku",

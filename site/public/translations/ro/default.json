@@ -925,15 +925,6 @@
       "unresolved": "Această tranzacție nu este încă confirmată. Acest pas rămâne închis până când este confirmată sau portofelul tău o anulează, ca să nu plătești de două ori.",
       "noAccount": "Portofelul nu a returnat niciun cont."
     },
-    "activity": {
-      "title": "Cele mai noi nume",
-      "live": "În direct de pe Ethereum",
-      "registered": "{{name}} înregistrat",
-      "empty": "Încă nu a fost înregistrat niciun nume.",
-      "notDeployed": "Numele apar aici după lansarea registrului.",
-      "failed": "Cele mai noi nume nu au putut fi încărcate.",
-      "browse": "Răsfoiește toate numele"
-    },
     "lifecycle": {
       "eyebrow": "Păstrarea lui",
       "title": "Un nume ține câte un an",

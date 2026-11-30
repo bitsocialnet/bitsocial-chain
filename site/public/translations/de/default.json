@@ -920,15 +920,6 @@
       "unresolved": "Diese Transaktion ist noch nicht bestätigt. Dieser Schritt bleibt gesperrt, bis sie bestätigt ist oder deine Wallet sie abbricht, damit du nicht doppelt zahlst.",
       "noAccount": "Die Wallet hat kein Konto zurückgegeben."
     },
-    "activity": {
-      "title": "Neueste Namen",
-      "live": "Live von Ethereum",
-      "registered": "{{name}} registriert",
-      "empty": "Noch keine Namen registriert.",
-      "notDeployed": "Namen erscheinen hier, sobald die Registry startet.",
-      "failed": "Die neuesten Namen konnten nicht geladen werden.",
-      "browse": "Alle Namen durchsuchen"
-    },
     "lifecycle": {
       "eyebrow": "Behalten",
       "title": "Ein Name gilt jeweils ein Jahr",

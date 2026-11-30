@@ -920,15 +920,6 @@
       "unresolved": "Bu işlem henüz onaylanmadı. İki kez ödeme yapmamanız için bu adım, işlem onaylanana veya cüzdanınız iptal edene kadar kapalı kalır.",
       "noAccount": "Cüzdan herhangi bir hesap döndürmedi."
     },
-    "activity": {
-      "title": "Son adlar",
-      "live": "Ethereum'dan canlı",
-      "registered": "{{name}} kaydedildi",
-      "empty": "Henüz kayıtlı ad yok.",
-      "notDeployed": "Kayıt defteri yayına girince adlar burada görünür.",
-      "failed": "Son adlar yüklenemedi.",
-      "browse": "Tüm adlara göz at"
-    },
     "lifecycle": {
       "eyebrow": "Adı korumak",
       "title": "Bir ad her seferinde bir yıl geçerlidir",

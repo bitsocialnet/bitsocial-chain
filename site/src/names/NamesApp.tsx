@@ -5,13 +5,12 @@ import { getAddress } from "viem";
 import BackToTop from "@/components/back-to-top";
 import Footer from "@/components/footer";
 import Topbar, { TopbarSpacer } from "@/components/topbar";
-import { readOpening, REGISTRY, type Registration } from "@/lib/names/registry";
+import { readOpening, REGISTRY } from "@/lib/names/registry";
 import { checkSpelling } from "@/lib/names/spelling";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useLiveData } from "@/lib/use-live-data";
 import { useNow } from "@/lib/use-now";
 import PolygonMeshBackground from "@/PolygonMeshBackground";
-import Activity from "./Activity";
 import ClaimSection, { type ConnectedWallet } from "./ClaimSection";
 import EthCheck from "./EthCheck";
 import { cancelQueryWrite, type Kind, readQuery, writeQuery } from "./kind";
@@ -30,7 +29,6 @@ export default function NamesApp() {
   const [query, setQuery] = useState(initial.name);
   const [kind, setKind] = useState<Kind>(initial.kind);
   const [wallet, setWallet] = useState<ConnectedWallet | null>(null);
-  const [local, setLocal] = useState<Registration[]>([]);
   // Coarse on purpose: countdowns tick on their own (Ticking), so the page re-renders rarely.
   const nowMs = useNow(15_000);
   const {
@@ -83,11 +81,7 @@ export default function NamesApp() {
     return () => provider.removeListener("accountsChanged", onAccounts);
   }, [wallet?.option.provider]);
 
-  const onChanged = (after?: { label: string; block: bigint; registration?: Registration }) => {
-    refresh(after && { label: after.label, block: after.block });
-    const registration = after?.registration;
-    if (registration) setLocal((current) => [registration, ...current]);
-  };
+  const onChanged = (after?: { label: string; block: bigint }) => refresh(after);
 
   return (
     <div className="shell rl-page nm-page">
@@ -136,7 +130,7 @@ export default function NamesApp() {
             />
           </section>
 
-          <section className="rl-section nm-claim-row">
+          <section className="rl-section">
             <ClaimSection
               kind={kind}
               label={label}
@@ -148,7 +142,6 @@ export default function NamesApp() {
               onWallet={setWallet}
               onChanged={onChanged}
             />
-            <Activity local={local} nowMs={nowMs} />
           </section>
 
           <Lifecycle />

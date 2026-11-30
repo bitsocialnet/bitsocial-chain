@@ -925,15 +925,6 @@
       "unresolved": "Cette transaction n’est pas encore confirmée. Cette étape reste fermée jusqu’à sa confirmation ou son annulation par votre portefeuille, pour que vous ne payiez pas deux fois.",
       "noAccount": "Le portefeuille n’a renvoyé aucun compte."
     },
-    "activity": {
-      "title": "Derniers noms",
-      "live": "En direct d’Ethereum",
-      "registered": "{{name}} enregistré",
-      "empty": "Aucun nom enregistré pour l’instant.",
-      "notDeployed": "Les noms apparaîtront ici dès le lancement du registre.",
-      "failed": "Impossible de charger les derniers noms.",
-      "browse": "Parcourir tous les noms"
-    },
     "lifecycle": {
       "eyebrow": "Le conserver",
       "title": "Un nom dure un an à la fois",
