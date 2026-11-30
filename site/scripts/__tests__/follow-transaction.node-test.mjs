@@ -26,6 +26,7 @@ const {
   checkFollowed,
   settleFollowed,
   REORG_MARGIN,
+  settledBound,
   TransactionNotFoundError,
   TransactionReceiptNotFoundError,
 } = await import(
@@ -123,13 +124,18 @@ function fakeChain() {
       for (const tx of txs) pending.delete(tx.hash);
       blocks.push({ number: head() + 1n, transactions: txs });
     },
+    // A one-block reorg: the newest block is replaced by one with these transactions.
+    replaceHead(...txs) {
+      for (const tx of txs) pending.delete(tx.hash);
+      blocks.at(-1).transactions = txs;
+    },
   };
   return chain;
 }
 
 /** Sends a renewal as the page does: the head is read first, then the wallet signs. */
 function sendFollowed(chain) {
-  const openAt = chain.head();
+  const openAt = settledBound(chain.head());
   const tx = chain.send();
   return { tx, followed: { hash: tx.hash, openAt } };
 }
@@ -181,7 +187,7 @@ test("a dropped transaction stays unsettled until its nonce is used", async () =
     chain.mine();
     assert.equal(await checkFollowed(chain.rpc, followed), null, "its nonce can still be mined");
   }
-  assert.equal(followed.openAt, 100n, "a recent block can still be replaced, so the bound stays");
+  assert.equal(followed.openAt, settledBound(105n), "a recent block can still be replaced");
   chain.mine(chain.cancel(tx));
   const settled = await checkFollowed(chain.rpc, followed);
   assert.equal(settled.replaced, true);
@@ -224,6 +230,38 @@ test("the nonce search's lower bound stays a reorg's depth behind the head", asy
   const settled = await checkFollowed(chain.rpc, followed);
   assert.equal(settled.replaced, true);
   assert.equal(settled.receipt.blockNumber, chain.head());
+});
+
+test("a cancellation mined in a block that replaces the head read before sending settles", async () => {
+  const chain = fakeChain();
+  const { tx, followed } = sendFollowed(chain);
+  await checkFollowed(chain.rpc, followed);
+  // A reorg: the block that was the head when the transaction was sent now holds its cancel.
+  chain.replaceHead(chain.cancel(tx));
+  chain.mine();
+  const settled = await checkFollowed(chain.rpc, followed);
+  assert.equal(settled.replaced, true);
+  assert.equal(settled.receipt.blockNumber, 100n);
+});
+
+test("a sighting from the wallet during a public lookup that finds nothing is kept", async () => {
+  const chain = fakeChain();
+  const { tx, followed } = sendFollowed(chain);
+  const walletSaw = { ...tx };
+  chain.drop(tx);
+  const slow = {
+    ...chain.rpc,
+    async getTransaction(args) {
+      // The wallet's own node answers while the public RPC is still being asked.
+      followed.sent ??= walletSaw;
+      return chain.rpc.getTransaction(args);
+    },
+  };
+  assert.equal(await checkFollowed(slow, followed), null);
+  assert.equal(followed.sent, walletSaw);
+  chain.mine(chain.cancel(tx));
+  const settled = await checkFollowed(chain.rpc, followed);
+  assert.equal(settled.replaced, true);
 });
 
 test("following again after a stopped wait carries on from what it saw", async () => {

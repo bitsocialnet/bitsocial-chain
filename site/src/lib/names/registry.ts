@@ -145,21 +145,32 @@ export async function lookupNameAt(
   let head = await publicClient.getBlockNumber();
   // The node answering can be a block behind the one that returned a receipt. Asking it for a
   // block it doesn't have yet fails the lookup, so give it a block's time to catch up first.
-  for (
-    let tries = 0;
-    minBlock !== undefined && head < minBlock && tries < CATCH_UP_TRIES;
-    tries++
-  ) {
+  let tries = 0;
+  for (; minBlock !== undefined && head < minBlock && tries < CATCH_UP_TRIES; tries++) {
     await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
     head = await publicClient.getBlockNumber({ cacheTime: 0 });
   }
   const blockNumber = minBlock !== undefined && minBlock > head ? minBlock : head;
   const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
-  const [record, premium, block] = await Promise.all([
-    publicClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
-    publicClient.readContract({ ...read, functionName: "getPremium", args: [tokenId] }),
-    publicClient.getBlock({ blockNumber }),
-  ]);
+  const readAll = () =>
+    Promise.all([
+      publicClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
+      publicClient.readContract({ ...read, functionName: "getPremium", args: [tokenId] }),
+      publicClient.getBlock({ blockNumber }),
+    ]);
+  // After a transaction, the node that reads the block can lag the one that reported the head,
+  // so these reads get what is left of the same wait before the lookup is reported as failed.
+  let result: Awaited<ReturnType<typeof readAll>> | undefined;
+  while (!result) {
+    try {
+      result = await readAll();
+    } catch (error) {
+      if (minBlock === undefined || tries >= CATCH_UP_TRIES) throw error;
+      tries++;
+      await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
+    }
+  }
+  const [record, premium, block] = result;
   const [storedLabel, , expiresAtRaw] = record;
   const now = Number(block.timestamp);
   const expiresAt = Number(expiresAtRaw);

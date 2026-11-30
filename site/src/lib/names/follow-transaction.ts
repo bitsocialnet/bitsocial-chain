@@ -36,7 +36,8 @@ export type FollowReads = {
  */
 export type Followed = {
   hash: Hash;
-  // A block at which the transaction's nonce was still unused: at first one read before sending.
+  // A block at which the transaction's nonce was still unused, and too old to be replaced: at
+  // first `settledBound` of the head read before sending.
   openAt: bigint;
   // The transaction as the RPC first showed it.
   sent?: SentTransaction;
@@ -56,6 +57,13 @@ export type Settled = { receipt: TransactionReceipt; replaced: boolean };
  */
 export const REORG_MARGIN = 96n;
 
+/**
+ * The newest block that can serve as the search's lower bound when the head is `head`. The first
+ * bound is taken this way too: the head read before sending can itself be replaced by a block
+ * that mines a transaction with the same nonce.
+ */
+export const settledBound = (head: bigint) => (head > REORG_MARGIN ? head - REORG_MARGIN : 0n);
+
 function missing(error: unknown): null {
   if (error instanceof TransactionReceiptNotFoundError || error instanceof TransactionNotFoundError)
     return null;
@@ -73,8 +81,11 @@ export async function checkFollowed(
 ): Promise<Settled | null> {
   const receipt = await reads.getTransactionReceipt({ hash: followed.hash }).catch(missing);
   if (receipt) return { receipt, replaced: false };
-  followed.sent ??=
-    (await reads.getTransaction({ hash: followed.hash }).catch(missing)) ?? undefined;
+  if (!followed.sent) {
+    const observed = await reads.getTransaction({ hash: followed.hash }).catch(missing);
+    // Checked again: the wallet's own node may have answered during the read (see wallet.ts).
+    followed.sent ??= observed ?? undefined;
+  }
   const sent = followed.sent;
   if (!sent) return null;
 
@@ -84,8 +95,8 @@ export async function checkFollowed(
   // A node behind the one that answered before can return an older head.
   if (head <= followed.openAt) return null;
   if (!(await usedBy(head))) {
-    const settledBound = head - REORG_MARGIN;
-    if (settledBound > followed.openAt) followed.openAt = settledBound;
+    const bound = settledBound(head);
+    if (bound > followed.openAt) followed.openAt = bound;
     return null;
   }
 

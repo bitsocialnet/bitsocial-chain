@@ -13,7 +13,7 @@ import {
   numberToHex,
   UserRejectedRequestError,
 } from "viem";
-import { type Followed, settleFollowed } from "./follow-transaction";
+import { type Followed, settledBound, settleFollowed } from "./follow-transaction";
 import { NAMES_CHAIN, publicClient, REGISTRY, REGISTRY_ABI } from "./registry";
 
 export type WalletOption = {
@@ -173,7 +173,7 @@ export async function sendRegistryCall(
     transport: custom(wallet.provider),
   });
   // Read before sending, so the transaction's nonce is still unused at this block.
-  const openAt = await publicClient.getBlockNumber();
+  const openAt = settledBound(await publicClient.getBlockNumber());
   const hash = await walletClient.writeContract(request);
   const followed: Followed = { hash, openAt };
   following.set(hash, followed);

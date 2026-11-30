@@ -379,6 +379,15 @@ export default function ClaimSection({
     if (!replaced && receipt.status === "success") {
       setDone({ step: item.step, hash: receipt.transactionHash, label: item.label });
     } else {
+      // A commit known not to have run lets go of its secret, as in `reserve`: nothing else
+      // would, since the reservation's own check looks only for the original transaction. A
+      // newer reservation for the same name has another commit and is left alone.
+      const stale =
+        item.step === "commit" && item.account ? findPendingClaim(item.label, item.account) : null;
+      if (stale && !stale.confirmed && stale.commitTx === item.hash) {
+        removePendingClaim(stale);
+        bumpPending();
+      }
       setProblem({ kind: "revert", error: replaced ? "Replaced" : "Reverted" }, item.scope);
     }
     onChanged({ label: item.label, block: receipt.blockNumber });
