@@ -34,8 +34,11 @@ function pagePreloadPlugin(): Plugin {
           const current = chunks.get(fileName);
           if (!current || scripts.has(fileName)) return;
           scripts.add(fileName);
-          current.viteMetadata?.importedCss.forEach((css) => styles.add(css));
+          // A chunk's stylesheets go after those of the chunks it imports, the order the CSS has
+          // in the source and in the dev server. Listed first, a page's own rules lose to shared
+          // rules of the same specificity, such as the names page's hero title to `.section-title`.
           current.imports.forEach(collect);
+          current.viteMetadata?.importedCss.forEach((css) => styles.add(css));
         };
         // Only the entry's own dynamic imports: deeper ones are optional, such as the charts.
         chunk.dynamicImports.forEach(collect);
