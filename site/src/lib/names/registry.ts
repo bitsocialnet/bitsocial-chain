@@ -17,10 +17,13 @@ import { namehash } from "viem/ens";
 import { BSO_FEE_SAFE_ADDRESS } from "@/lib/site";
 
 /**
- * The BSIP-13 registry once it is deployed: its address and the block it was deployed in, where
- * the activity feed starts reading. Null until then, and the page says registration opens soon.
+ * The BSIP-13 registry on Ethereum mainnet: its address and the block it was deployed in, where
+ * the activity feed starts reading.
  */
-const DEPLOYED_REGISTRY: { address: Address; fromBlock: bigint } | null = null;
+const DEPLOYED_REGISTRY: { address: Address; fromBlock: bigint } | null = {
+  address: "0x85085e9074542F7608D6B54F1151448f0f54b011",
+  fromBlock: 26_527_619n,
+};
 
 // The dev server can point the page at a local test chain instead (see chain/README.md,
 // "Testing the Names Page Against a Local Chain").
