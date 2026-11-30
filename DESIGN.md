@@ -18,7 +18,7 @@ Phase 1 builds the wedge apps (5chan, Seedit) and the public RPC layer; Phase 2 
 
 ## Why its own L2
 
-Bitsocial Chain is an Ethereum L2 dedicated to Bitsocial, rather than a new L1, contracts on Ethereum L1, or contracts on a shared L2. Each alternative fails a different requirement.
+Bitsocial Chain is proposed as an Ethereum L2 dedicated to Bitsocial, rather than a new L1, contracts on Ethereum L1, or contracts on a shared L2. Each alternative fails a different requirement.
 
 **A new L1** would have to bootstrap its own validator security and developer base, and would need a new token when BSO is already fully distributed. Namecoin is the precedent for what self-secured naming costs ([below](#decentralization-properties-inherited-from-ethereum)).
 

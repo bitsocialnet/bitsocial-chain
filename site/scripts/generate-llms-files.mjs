@@ -34,6 +34,7 @@ const docsOrigin = "https://docs.bitsocial.net";
 const proofOfConceptRepo = "bitsocialnet/bitsocial-chain";
 
 const docsCorpusUrl = `${docsOrigin}/llms-full.txt`;
+const fetchTimeoutMs = 30_000;
 /** The official docs inlined into llms-full.txt, in output order. */
 const chainDocUrls = [`${docsOrigin}/bitsocial-network/`, `${docsOrigin}/token-history/`];
 
@@ -80,7 +81,9 @@ function rewriteMarkdownLinks(value, resolveTarget) {
     const targetMatch = rawTarget.match(/^(\S+)([\s\S]*)$/u);
     if (!targetMatch) return match;
     const [, target, title] = targetMatch;
-    return `${prefix}${resolveTarget(target)}${title}${suffix}`;
+    // CommonMark allows a destination wrapped in angle brackets; resolve what is inside them.
+    const destination = target.replace(/^<(.*)>$/u, "$1");
+    return `${prefix}${resolveTarget(destination)}${title}${suffix}`;
   });
 }
 
@@ -219,27 +222,37 @@ function extractDocBlocks(corpus, startHeading, endHeading, sourceLabel) {
 
 async function fetchChainDocs() {
   log(`fetching ${docsCorpusUrl}`);
-  const response = await fetch(docsCorpusUrl);
-  if (!response.ok) {
-    throw new Error(
-      `${docsCorpusUrl} answered ${response.status}; rerun with --offline to keep the docs already in public/llms-full.txt`,
-    );
+  const offlineHint = "rerun with --offline to keep the docs already in public/llms-full.txt";
+  // The signal stays attached to the response, so the deadline also covers reading the body.
+  const signal = AbortSignal.timeout(fetchTimeoutMs);
+  let corpus;
+  try {
+    const response = await fetch(docsCorpusUrl, { signal });
+    if (!response.ok) {
+      throw new Error(`${docsCorpusUrl} answered ${response.status}; ${offlineHint}`);
+    }
+    corpus = await response.text();
+  } catch (error) {
+    if (signal.aborted) {
+      throw new Error(
+        `${docsCorpusUrl} did not answer within ${fetchTimeoutMs / 1000} seconds; ${offlineHint}`,
+      );
+    }
+    throw error;
   }
 
-  return extractDocBlocks(
-    await response.text(),
-    "Full docs corpus",
-    "Companion project READMEs",
-    docsCorpusUrl,
-  );
+  return extractDocBlocks(corpus, "Full docs corpus", "Companion project READMEs", docsCorpusUrl);
 }
 
 async function readInlinedChainDocs() {
   let current;
   try {
     current = await readFile(paths.llmsFull, "utf8");
-  } catch {
-    throw new Error("public/llms-full.txt does not exist yet; run without --offline once");
+  } catch (error) {
+    if (error?.code === "ENOENT") {
+      throw new Error("public/llms-full.txt does not exist yet; run without --offline once");
+    }
+    throw error;
   }
 
   return extractDocBlocks(
@@ -314,7 +327,7 @@ async function readLandingData() {
   }
 
   const sectionFiles = [
-    ...sectionsIndexSource.matchAll(/^import\s+\w+\s+from\s+"\.\/([^"]+)";$/gmu),
+    ...sectionsIndexSource.matchAll(/^import\s+\w+\s+from\s+"(?:\.\/|@\/sections\/)([^"]+)";$/gmu),
   ].map((match) => `${match[1]}.tsx`);
   if (sectionFiles.length === 0) {
     throw new Error("could not parse the sections from src/sections/index.tsx");
@@ -527,6 +540,25 @@ async function main() {
     ],
   ];
   for (const [name, , contents] of outputs) validateOutput(name, contents, landing);
+
+  // The next offline run reads the docs back out of this file, so make sure it can: a heading in a
+  // fetched doc that matches a corpus boundary would otherwise only fail on that later run.
+  let reread;
+  try {
+    reread = extractDocBlocks(
+      outputs[1][2],
+      "Inline docs corpus",
+      "Proof of concept README",
+      "the rendered public/llms-full.txt",
+    );
+  } catch {
+    reread = [];
+  }
+  if (docs.some((doc, index) => reread[index]?.block !== doc.block)) {
+    throw new Error(
+      "an inlined doc contains a heading that collides with the llms-full.txt corpus boundaries; nothing was written",
+    );
+  }
 
   if (!check) {
     for (const [name, outputPath, contents] of outputs) {
