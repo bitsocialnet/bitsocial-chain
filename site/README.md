@@ -35,17 +35,25 @@ corepack yarn build
 
 ## Translations
 
-All copy, including the sections and FAQ, is read through i18next from `public/translations/{lang}/default.json`. English (`en`) is the source for the other 35 locales. The language resolves from `?lang=`, then localStorage, then the browser locale, and RTL locales flip the document direction. For workflow details, see [`docs/agent-playbooks/translations.md`](https://github.com/bitsocialnet/bitsocial-web/blob/master/docs/agent-playbooks/translations.md) in bitsocial-web. To change one key in every locale, use [`scripts/update-translations.js`](./scripts/update-translations.js).
+All copy, including the sections and FAQ, is read through i18next from `public/translations/{lang}/default.json`. English (`en`) is the source for the other 35 locales. The language resolves from `?lang=`, then localStorage, then the browser locale, and RTL locales flip the document direction. For workflow details, see [`agent-playbooks/translations.md`](https://github.com/bitsocialnet/bitsocial-docs/blob/master/agent-playbooks/translations.md) in bitsocial-docs. To change one key in every locale, use [`scripts/update-translations.js`](./scripts/update-translations.js).
 
 ## LLM Indexes
 
-[`scripts/generate-llms-files.mjs`](https://github.com/bitsocialnet/bitsocial-web/blob/master/scripts/generate-llms-files.mjs) in bitsocial-web builds `public/llms.txt` and `public/llms-full.txt` from the English translations plus the structure of `index.html`, `src/App.tsx`, `src/sections/`, and `src/lib/faq.ts`. The FAQ's Ask ChatGPT row points assistants at those files. The generator parses source text, so it fails when:
+`public/llms.txt` and `public/llms-full.txt` are the plain-text indexes the FAQ's Ask ChatGPT row points assistants at. They are committed build output of [`scripts/generate-llms-files.mjs`](./scripts/generate-llms-files.mjs), which reads:
+
+- the English translations plus the structure of `index.html`, `src/App.tsx`, `src/sections/`, and `src/lib/faq.ts`, for the hero and every section's question and answer in page order
+- the repository's root [`README.md`](../README.md), inlined into `llms-full.txt` as the proof-of-concept README
+- the Bitsocial Chain and BSO token history docs, taken from the docs site's published [`llms-full.txt`](https://docs.bitsocial.net/llms-full.txt) rather than its source tree
+
+After changing English copy, section structure, or the root README, run `corepack yarn llms` and commit both files. Without network access, `corepack yarn llms --offline` keeps the docs already inlined in `llms-full.txt` and regenerates everything else. `corepack yarn test` runs `corepack yarn llms:check`, which is offline and fails while either file is out of date, so the Site checks workflow catches a missed regeneration; it also runs when only the root README changes. The docs only refresh on an online run.
+
+The generator parses source text, so it fails when:
 
 - the `<title>` or meta description in `index.html` drifts from `meta.title` / `meta.description` in the English copy
 - `SECTION_IDS` stops using double-quoted ids, or a `useSectionCopy` entry stops being shaped as `{ eyebrow: t("key"), question: t("key") }`
+- a section's `title` or `supporting` prop stops being `t("key")` or `<Trans i18nKey="key" … />` with a literal key
 - a FAQ entry has no rendered section, or a section has no FAQ entry
-
-The generator also reads the other Bitsocial sites, so it has not moved here and does not run from this repository. After changing English copy or section structure, regenerate both files with it and commit the result here.
+- the docs corpus no longer renders each doc as `### Title`, a blank line, then `Source: <url>` between its `## Full docs corpus` and `## Companion project READMEs` headings
 
 ## Newsletter Env Vars
 
