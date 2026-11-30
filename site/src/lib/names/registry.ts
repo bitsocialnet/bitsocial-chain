@@ -15,6 +15,7 @@ import {
 import { mainnet } from "viem/chains";
 import { namehash } from "viem/ens";
 import { BSO_FEE_SAFE_ADDRESS } from "@/lib/site";
+import { checkSpelling } from "./spelling";
 
 /**
  * The BSIP-13 registry on Ethereum mainnet: its address and the block it was deployed in, where
@@ -289,6 +290,11 @@ export async function readRecentRegistrations(
       // A subname (seeded at launch, or created by its parent's holder) has no expiry, and its
       // event carries only its own label, so the feed lists top-level names only.
       if (expiresAt === 0n) continue;
+      // The registry does not enforce ENS normalization (BSIP-13 leaves it to clients), so a
+      // direct call can register a look-alike of another name or a label with control
+      // characters. Apps never resolve such a name, and the feed leaves it out.
+      const spelling = checkSpelling(label);
+      if (!spelling?.ok || spelling.label !== label) continue;
       // Every top-level registration runs 365 days, so its time needs no block lookup.
       found.push({
         tokenId,

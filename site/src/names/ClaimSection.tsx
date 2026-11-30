@@ -55,6 +55,11 @@ type Unresolved = { step: Step; hash: Hash } & For;
 // one 12-second slot, and the clocks can differ by a few seconds. Waiting this much past the
 // 60-second minimum keeps the reveal from being checked against a block that is still too early.
 const CLOCK_MARGIN = 15;
+// A reveal mined after the reservation's 24 hours reverts and its gas is lost, and the reveal's
+// simulation can't catch that: it runs against a block from before the visitor approves in the
+// wallet. So the claim stops being offered this long before the end, which covers the approval
+// and the wait to be mined.
+const CLAIM_END_MARGIN = 120;
 // How long a sent transaction waits before the visitor is offered to stop waiting for it: long
 // enough that a normal one is mined first, since sending the same action again could pay twice.
 const STOP_WAITING_AFTER = 5 * 60;
@@ -713,6 +718,12 @@ export default function ClaimSection({
                                 seconds: Math.ceil(readyAt - nowSeconds),
                               })}
                         </button>
+                      ) : !busy &&
+                        nowSeconds >=
+                          pending.committedAt + MAX_COMMITMENT_AGE - CLAIM_END_MARGIN ? (
+                        <p className="nm-step-status" role="status">
+                          {t("names.claim.errors.CommitmentTooOld")}
+                        </p>
                       ) : (
                         <button
                           type="button"
