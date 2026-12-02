@@ -292,6 +292,11 @@ function NameEditorBody({
     allowClearingUnknown: customRecords.status === "error",
   });
 
+  // Until the name's custom records load, a new row's key may already be on chain, and writing it
+  // would overwrite a value the holder never saw. Other changes don't depend on them.
+  const customRecordsPending =
+    (customRecords.status === "loading" || customRecords.status === "idle") &&
+    plan.changes.some((change) => change.kind === "text");
   const bitsocialChanged = plan.changes.some((change) => change.kind === "bitsocial");
   const advancedChanged = plan.changes.some((change) => change.kind !== "bitsocial");
   const advancedHasError = plan.ethAddressError || Object.keys(plan.customRowErrors).length > 0;
@@ -595,6 +600,7 @@ function NameEditorBody({
         hasFailed={hasFailed}
         remainingCount={remainingCount}
         plan={plan}
+        customRecordsPending={customRecordsPending}
         onBack={() => {
           if (busy) return;
           reviewRunRef.current += 1;
@@ -602,7 +608,7 @@ function NameEditorBody({
           setTxStates({});
         }}
         onReview={() => {
-          if (plan.hasErrors || plan.changes.length === 0) return;
+          if (plan.hasErrors || customRecordsPending || plan.changes.length === 0) return;
           reviewRunRef.current += 1;
           setReviewChanges(plan.changes);
           setTxStates({});
@@ -1242,6 +1248,7 @@ function EditorFooter({
   hasFailed,
   remainingCount,
   plan,
+  customRecordsPending,
   onBack,
   onReview,
   onSave,
@@ -1255,6 +1262,7 @@ function EditorFooter({
   hasFailed: boolean;
   remainingCount: number;
   plan: EditorPlan;
+  customRecordsPending: boolean;
   onBack: () => void;
   onReview: () => void;
   onSave: () => void;
@@ -1318,11 +1326,13 @@ function EditorFooter({
       <span className="nm-dialog-footer-note" data-tone={plan.hasErrors ? "bad" : undefined}>
         {plan.hasErrors
           ? t("names.editor.fixErrors")
-          : plan.changes.length === 0
-            ? t("names.editor.noChanges")
-            : plan.changes.length === 1
-              ? t("names.editor.oneChange")
-              : t("names.editor.manyChanges", { count: plan.changes.length })}
+          : customRecordsPending
+            ? t("names.manage.loadingCustomRecords")
+            : plan.changes.length === 0
+              ? t("names.editor.noChanges")
+              : plan.changes.length === 1
+                ? t("names.editor.oneChange")
+                : t("names.editor.manyChanges", { count: plan.changes.length })}
       </span>
       <div className="nm-dialog-footer-actions">
         <button type="button" className="nm-button nm-button-quiet" onClick={onClose}>
@@ -1331,7 +1341,7 @@ function EditorFooter({
         <button
           type="button"
           className="nm-button nm-button-primary"
-          disabled={plan.hasErrors || plan.changes.length === 0}
+          disabled={plan.hasErrors || customRecordsPending || plan.changes.length === 0}
           onClick={onReview}
         >
           {t("names.editor.review")}
