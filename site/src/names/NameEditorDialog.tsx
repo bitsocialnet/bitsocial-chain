@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { type Hash, isAddressEqual } from "viem";
+import { type Address, type Hash, isAddress, isAddressEqual, zeroAddress } from "viem";
 import {
   buildEditorPlan,
   type CustomRowDraft,
@@ -143,6 +143,7 @@ export default function NameEditorDialog({
         >
           {open && (
             <NameEditorBody
+              key={displayName}
               displayName={displayName}
               target={target}
               targetStatus={targetStatus}
@@ -170,7 +171,7 @@ export default function NameEditorDialog({
 
 function NameEditorBody({
   displayName,
-  target,
+  target: liveTarget,
   targetStatus,
   onRetryTarget,
   initialTab,
@@ -204,7 +205,10 @@ function NameEditorBody({
   // null means untouched (read live from target); non-null holds the visitor's edits.
   const [bitsocialDraft, setBitsocialDraft] = useState<string | null>(null);
   const [ethAddressDraft, setEthAddressDraft] = useState<string | null>(null);
-  const [existingOverrides, setExistingOverrides] = useState<Record<string, string>>({});
+  // A Map, not an object: record keys such as `constructor` must not read inherited properties.
+  const [existingOverrides, setExistingOverrides] = useState<ReadonlyMap<string, string>>(
+    () => new Map(),
+  );
   const [addedRows, setAddedRows] = useState<CustomRowDraft[]>([]);
   const nextRowIdRef = useRef(0);
 
@@ -213,11 +217,19 @@ function NameEditorBody({
   const [txStates, setTxStates] = useState<Record<string, ChangeTxState>>({});
   const [busy, setBusy] = useState(false);
   const runningRef = useRef<{ controller: AbortController; changeId: string } | null>(null);
+  // Counts reviews opened, so a transaction that settles after its review was left updates only
+  // the records, not the status of a newer review's change with the same id.
+  const reviewRunRef = useRef(0);
+  // Each saved change reads the name again, and no target arrives until that read does. Keep the
+  // last one meanwhile, so the review, its progress and its busy lock stay on screen.
+  const [lastTarget, setLastTarget] = useState(liveTarget);
+  if (liveTarget && liveTarget !== lastTarget) setLastTarget(liveTarget);
+  const target = liveTarget ?? lastTarget;
 
   const labelPart = displayName.replace(/\.bso$/i, "");
   const initialChar = ([...labelPart][0] ?? "").toUpperCase() || "?";
 
-  if (targetStatus === "loading" || !target) {
+  if (!target) {
     return (
       <>
         <EditorHeader
@@ -261,7 +273,7 @@ function NameEditorBody({
     id: `existing:${entry.key}`,
     originalKey: entry.key,
     key: entry.key,
-    value: entry.key in existingOverrides ? existingOverrides[entry.key] : entry.value,
+    value: existingOverrides.get(entry.key) ?? entry.value,
   }));
   const allCustomRows = [...existingRows, ...addedRows];
 
@@ -299,12 +311,10 @@ function NameEditorBody({
 
   function updateExistingValue(key: string, nextValue: string, originalValue: string) {
     setExistingOverrides((prev) => {
-      if (nextValue === originalValue) {
-        const rest = { ...prev };
-        delete rest[key];
-        return rest;
-      }
-      return { ...prev, [key]: nextValue };
+      const next = new Map(prev);
+      if (nextValue === originalValue) next.delete(key);
+      else next.set(key, nextValue);
+      return next;
     });
   }
 
@@ -316,22 +326,56 @@ function NameEditorBody({
     setAddedRows((rows) => rows.filter((row) => row.id !== id));
   }
 
-  function clearDraftForChange(change: RecordChange) {
+  // A saved change's draft is now on chain. A transaction the visitor stopped waiting for can land
+  // after they edited the field again, so only a draft that still holds the saved value is dropped.
+  function clearDraftForChange(change: RecordChange, owner: Address) {
     if (change.kind === "bitsocial") {
-      setBitsocialDraft(null);
+      setBitsocialDraft((draft) => (draft?.trim() === change.after ? null : draft));
       return;
     }
     if (change.kind === "addr") {
-      setEthAddressDraft(null);
+      setEthAddressDraft((draft) => {
+        const typed = draft?.trim() ?? "";
+        if (typed !== "" && !isAddress(typed)) return draft;
+        // Blank, the zero address and the owner's own address all mean "resolve to the owner".
+        const wanted =
+          typed === "" || isAddressEqual(typed, zeroAddress) || isAddressEqual(typed, owner)
+            ? null
+            : typed;
+        const saved =
+          wanted === null
+            ? change.after === null
+            : change.after !== null && isAddressEqual(wanted, change.after);
+        return saved ? null : draft;
+      });
       return;
     }
     setExistingOverrides((prev) => {
-      if (!(change.key in prev)) return prev;
-      const rest = { ...prev };
-      delete rest[change.key];
-      return rest;
+      if (prev.get(change.key)?.trim() !== change.after) return prev;
+      const next = new Map(prev);
+      next.delete(change.key);
+      return next;
     });
-    setAddedRows((rows) => rows.filter((row) => row.key.trim() !== change.key));
+    setAddedRows((rows) =>
+      rows.filter((row) => row.key.trim() !== change.key || row.value.trim() !== change.after),
+    );
+  }
+
+  function markSaved(
+    activeTarget: ManagedNameDetails,
+    change: RecordChange,
+    receipt: { transactionHash: Hash; blockNumber: bigint },
+    inCurrentReview = true,
+  ) {
+    if (inCurrentReview) {
+      setTxStates((prev) => ({
+        ...prev,
+        [change.id]: { status: "saved", hash: receipt.transactionHash },
+      }));
+    }
+    if (change.kind === "text") rememberCustomTextKey(activeTarget.fullName, change.key);
+    clearDraftForChange(change, activeTarget.owner);
+    onSaved({ fullName: activeTarget.fullName, block: receipt.blockNumber });
   }
 
   async function executeSingleChange(
@@ -367,13 +411,7 @@ function NameEditorBody({
         controller.signal,
       );
       if (controller.signal.aborted) return false;
-      setTxStates((prev) => ({
-        ...prev,
-        [change.id]: { status: "saved", hash: receipt.transactionHash },
-      }));
-      if (change.kind === "text") rememberCustomTextKey(activeTarget.fullName, change.key);
-      clearDraftForChange(change);
-      onSaved({ fullName: activeTarget.fullName, block: receipt.blockNumber });
+      markSaved(activeTarget, change, receipt);
       return true;
     } catch (error) {
       if (controller.signal.aborted) return false;
@@ -417,15 +455,13 @@ function NameEditorBody({
     runningRef.current = null;
     setBusyFlag(false);
     setTxStates((prev) => ({ ...prev, [change.id]: { status: "unresolved", hash } }));
+    const reviewRun = reviewRunRef.current;
     void settleTransaction(hash).then(
       ({ receipt, replaced }) => {
+        const inCurrentReview = reviewRunRef.current === reviewRun;
         if (!replaced && receipt.status === "success") {
-          setTxStates((prev) => ({
-            ...prev,
-            [change.id]: { status: "saved", hash: receipt.transactionHash },
-          }));
-          onSaved({ fullName: activeTarget.fullName, block: receipt.blockNumber });
-        } else {
+          markSaved(activeTarget, change, receipt, inCurrentReview);
+        } else if (inCurrentReview) {
           setTxStates((prev) => ({
             ...prev,
             [change.id]: {
@@ -436,6 +472,7 @@ function NameEditorBody({
         }
       },
       (error: unknown) => {
+        if (reviewRunRef.current !== reviewRun) return;
         setTxStates((prev) => ({
           ...prev,
           [change.id]: { status: "failed", problem: describeError(error) },
@@ -560,11 +597,13 @@ function NameEditorBody({
         plan={plan}
         onBack={() => {
           if (busy) return;
+          reviewRunRef.current += 1;
           setReviewChanges(null);
           setTxStates({});
         }}
         onReview={() => {
           if (plan.hasErrors || plan.changes.length === 0) return;
+          reviewRunRef.current += 1;
           setReviewChanges(plan.changes);
           setTxStates({});
         }}

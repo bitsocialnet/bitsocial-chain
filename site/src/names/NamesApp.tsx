@@ -1,5 +1,5 @@
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getAddress } from "viem";
 import BackToTop from "@/components/back-to-top";
@@ -33,9 +33,8 @@ import WalletBar from "./WalletBar";
 const initial = readQuery();
 const fetchOpening = () => (REGISTRY ? readOpening() : Promise.resolve(null));
 
-type EditorSession =
-  | { kind: "topLevel"; tab: EditorTab }
-  | { kind: "subname"; fullName: string; tab: EditorTab };
+// A session edits the name it was opened for, even if Back or Forward then changes the page's name.
+type EditorSession = { kind: "topLevel" | "subname"; fullName: string; tab: EditorTab };
 
 /** Loads an active subname's details on demand when opened from the wallet's owned-names bar. */
 function useSubnameDetails(fullName: string | null) {
@@ -137,8 +136,13 @@ export default function NamesApp() {
   const subnameFullName = editor?.kind === "subname" ? editor.fullName : null;
   const subnameLookup = useSubnameDetails(subnameFullName);
 
-  const activeFullName = subnameFullName ?? (topLevelTaken && label ? `${label}.bso` : null);
-  const { customRecords, refreshCustomRecords } = useCustomRecords(activeFullName);
+  const pageFullName = topLevelTaken && label ? `${label}.bso` : null;
+  const { customRecords, refreshCustomRecords } = useCustomRecords(pageFullName);
+  // The editor shares the page's records when it edits the page's name. A subname, or a name the
+  // page left with Back or Forward, gets its own read, so the page's card keeps showing its own.
+  const editorOwnName = editor && editor.fullName !== pageFullName ? editor.fullName : null;
+  const { customRecords: editorOwnRecords, refreshCustomRecords: refreshEditorOwnRecords } =
+    useCustomRecords(editorOwnName);
 
   const changeQuery = (value: string) => {
     setQuery(value);
@@ -181,23 +185,21 @@ export default function NamesApp() {
     }
   };
 
-  const editorTarget: ManagedNameDetails | null =
-    editor?.kind === "subname"
-      ? subnameLookup.details
-      : editor?.kind === "topLevel" && label && topLevelTaken
-        ? {
-            fullName: `${label}.bso`,
-            tokenId: tokenIdFor(label),
-            owner: topLevelTaken.owner,
-            expiresAt: topLevelTaken.expiresAt,
-            isSubname: false,
-            record: topLevelTaken.record,
-            resolvedAddress: topLevelTaken.resolvedAddress,
-          }
-        : null;
-
-  const editorDisplayName =
-    editor?.kind === "subname" ? editor.fullName : label ? `${label}.bso` : "";
+  // Memoized so the dialog gets a new target only when the name's state changes: it keeps showing
+  // the last one while a refresh is out.
+  const editorTarget = useMemo<ManagedNameDetails | null>(() => {
+    if (editor?.kind === "subname") return subnameLookup.details;
+    if (!editor || !label || `${label}.bso` !== editor.fullName || !topLevelTaken) return null;
+    return {
+      fullName: editor.fullName,
+      tokenId: tokenIdFor(label),
+      owner: topLevelTaken.owner,
+      expiresAt: topLevelTaken.expiresAt,
+      isSubname: false,
+      record: topLevelTaken.record,
+      resolvedAddress: topLevelTaken.resolvedAddress,
+    };
+  }, [editor, label, topLevelTaken, subnameLookup.details]);
 
   const editorTargetStatus: "ready" | "loading" | "error" =
     editor?.kind === "subname"
@@ -208,13 +210,15 @@ export default function NamesApp() {
           ? "error"
           : "loading";
 
+  const editTopLevel = (tab: EditorTab) => {
+    if (label) setEditor({ kind: "topLevel", fullName: `${label}.bso`, tab });
+  };
+
   const handleEditorSaved = ({ fullName, block }: { fullName: string; block: bigint }) => {
     refreshCustomRecords({ fullName, block });
-    if (editor?.kind === "subname") {
-      subnameLookup.refresh({ fullName, block });
-    } else if (label) {
-      refresh({ label, block });
-    }
+    refreshEditorOwnRecords({ fullName, block });
+    if (editor?.kind === "subname") subnameLookup.refresh({ fullName, block });
+    else refresh({ label: fullName.replace(/\.bso$/, ""), block });
   };
 
   return (
@@ -273,7 +277,7 @@ export default function NamesApp() {
               opening={opening}
               onRetryOpening={retryOpening}
               nowMs={nowMs}
-              onEdit={() => setEditor({ kind: "topLevel", tab: "bitsocial" })}
+              onEdit={() => editTopLevel("bitsocial")}
             />
           </section>
 
@@ -290,7 +294,7 @@ export default function NamesApp() {
               onChanged={onChanged}
               customRecords={customRecords}
               onRetryCustomRecords={() => refreshCustomRecords()}
-              onEdit={(tab) => setEditor({ kind: "topLevel", tab })}
+              onEdit={editTopLevel}
             />
           </section>
 
@@ -317,7 +321,7 @@ export default function NamesApp() {
         onOpenChange={(open) => {
           if (!open) setEditor(null);
         }}
-        displayName={editorDisplayName}
+        displayName={editor?.fullName ?? ""}
         target={editorTarget}
         targetStatus={editorTargetStatus}
         onRetryTarget={editor?.kind === "subname" ? () => subnameLookup.refresh() : () => refresh()}
@@ -326,8 +330,10 @@ export default function NamesApp() {
         onKindChange={changeKind}
         wallet={wallet}
         onWallet={setWallet}
-        customRecords={customRecords}
-        onRetryCustomRecords={() => refreshCustomRecords()}
+        customRecords={editorOwnName ? editorOwnRecords : customRecords}
+        onRetryCustomRecords={() =>
+          editorOwnName ? refreshEditorOwnRecords() : refreshCustomRecords()
+        }
         onSaved={handleEditorSaved}
       />
 
