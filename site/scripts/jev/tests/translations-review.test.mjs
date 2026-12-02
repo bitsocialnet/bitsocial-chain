@@ -19,6 +19,7 @@ import {
   selectEvaluationPairs,
   evaluationMetrics,
 } from "../translation-evaluation.mjs";
+import { readTranslationJson } from "../translations.mjs";
 const source = {
   kind: "repository",
   repository: "test-repo",
@@ -194,20 +195,22 @@ test("the same English source in another locale cannot cross frozen splits", () 
   assert.equal(prepareTranslationReview([italian, french("calibration")]).items.length, 2);
 });
 
+// Items within every character limit whose three-byte characters approach 4 MiB of JSON.
+const longItems = (count, length) =>
+  Array.from({ length: count }, (_, index) => ({
+    source: { ...source, key: `long-${index}` },
+    content: {
+      source: `${index} ${"€".repeat(length)}`,
+      translation: "€".repeat(length),
+      locale: "it",
+    },
+    group: `long-${index}`,
+    split: "calibration",
+  }));
+
 test("a queue over the 4 MiB import limit is rejected before handoff", async (t) => {
-  // 100 items within every character limit, but three-byte characters push the JSON past 4 MiB.
-  const items = (count) =>
-    Array.from({ length: count }, (_, index) => ({
-      source: { ...source, key: `long-${index}` },
-      content: {
-        source: `${index} ${"€".repeat(9000)}`,
-        translation: "€".repeat(9000),
-        locale: "it",
-      },
-      group: `long-${index}`,
-      split: "calibration",
-    }));
-  assert.throws(() => prepareTranslationReview(items(100)), /4 MiB import limit; split it/);
+  const items = (count) => longItems(count, 9000);
+  assert.throws(() => prepareTranslationReview(items(100)), /queue exceeds the 4 MiB import limit/);
 
   const directory = await mkdtemp(join(tmpdir(), "translation-review-limit-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
@@ -217,4 +220,31 @@ test("a queue over the 4 MiB import limit is rejected before handoff", async (t)
     validateReviewQueue(await readReviewJson(join(directory, "queue.json"))).queueSha256,
     half.queueSha256,
   );
+});
+
+test("a queue whose reviewed corpus would exceed 4 MiB is rejected before handoff", async (t) => {
+  // This queue fits, but the provenance import adds to each pair pushes its corpus over the limit.
+  assert.throws(
+    () => prepareTranslationReview(longItems(75, 9180)),
+    /evaluator corpus over the 4 MiB import limit/,
+  );
+
+  // An accepted queue just under that size yields a corpus translations-eval can read, even when
+  // every item is decided by a reviewer with the longest allowed ID.
+  const q = prepareTranslationReview(longItems(75, 9140));
+  const review = {
+    ...blankReview(q),
+    reviewerId: "r".repeat(80),
+    reviewedAt: "2026-12-02",
+    independentOfModelOutput: true,
+  };
+  review.labels.forEach((row) => {
+    row.label = "flagged";
+  });
+  const { corpus } = importTranslationReview(q, { schemaVersion: 1, reviews: [review] });
+  const directory = await mkdtemp(join(tmpdir(), "translation-review-corpus-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await writeReviewJson(join(directory, "corpus.json"), corpus);
+  const read = await readTranslationJson(join(directory, "corpus.json"));
+  assert.equal(validateEvaluationCorpus(read).pairs.length, 75);
 });

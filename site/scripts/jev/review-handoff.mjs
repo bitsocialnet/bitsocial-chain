@@ -18,6 +18,9 @@ const normalize = (value) => value.normalize("NFKC").trim().replace(/\s+/g, " ")
 const sha = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 const reviewJsonLimit = 4 * 1024 * 1024;
 const reviewJson = (value) => JSON.stringify(value, null, 2) + "\n";
+// Whether writeReviewJson output stays within the 4 MiB that readReviewJson and
+// readTranslationJson accept.
+export const reviewJsonFits = (value) => Buffer.byteLength(reviewJson(value)) <= reviewJsonLimit;
 
 export async function readReviewJson(file) {
   const handle = await open(file, constants.O_RDONLY | constants.O_NONBLOCK | constants.O_NOFOLLOW);
@@ -168,7 +171,7 @@ export function createReviewQueue({ kind, corpusId, rubric, model = null, items 
   const handoff = { ...queue, queueSha256: reviewHash(queue) };
   // Character limits still allow more bytes than readReviewJson accepts, so a completed review
   // could never be imported. Reject before anyone labels it.
-  if (Buffer.byteLength(reviewJson(handoff)) > reviewJsonLimit)
+  if (!reviewJsonFits(handoff))
     fail("Review queue exceeds the 4 MiB import limit; split it into smaller queues");
   return handoff;
 }

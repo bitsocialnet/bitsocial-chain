@@ -10,15 +10,17 @@ import {
 } from "./translations.mjs";
 import { validateEvaluationCorpus } from "./translation-evaluation.mjs";
 import {
+  blankReview,
   createReviewQueue,
   selectReview,
   readReviewJson,
   writeReviewJson,
   reviewHash,
+  reviewJsonFits,
 } from "./review-handoff.mjs";
 
 export function prepareTranslationReview(items, { corpusId = "translation-blind-v1" } = {}) {
-  return createReviewQueue({
+  const queue = createReviewQueue({
     kind: "translation",
     corpusId,
     rubric: {
@@ -30,6 +32,25 @@ export function prepareTranslationReview(items, { corpusId = "translation-blind-
     },
     items,
   });
+  // Import adds provenance to every pair, so a queue under the limit can still produce a corpus
+  // that translations-eval refuses. Size the largest corpus a review can produce: every item
+  // decided with the longer label, by the longest allowed reviewer ID.
+  const largest = {
+    ...blankReview(queue),
+    reviewerId: "x".repeat(80),
+    reviewedAt: "2000-01-01",
+    independentOfModelOutput: true,
+  };
+  largest.labels.forEach((row) => {
+    row.label = "flagged";
+  });
+  if (
+    !reviewJsonFits(importTranslationReview(queue, { schemaVersion: 1, reviews: [largest] }).corpus)
+  )
+    throw new Error(
+      "Review queue would produce an evaluator corpus over the 4 MiB import limit; split it into smaller queues",
+    );
+  return queue;
 }
 
 export function importTranslationReview(queue, bundle) {
