@@ -654,21 +654,27 @@ export async function readOwnedNames(
     return inspectOwnedTokens(registry, owner, withRecent(ids), minBlock);
   }
 
+  // The balance and the logs come from one block no older than `minBlock`, and an empty balance
+  // only skips the log scan: the recent tokens are still checked below.
+  const { blockNumber } = await resolveReadBlock(minBlock);
   const balance = await publicClient.readContract({
     address: registry.address,
     abi: REGISTRY_ABI,
     functionName: "balanceOf",
     args: [owner],
+    blockNumber,
   });
-  if (balance === 0n) return [];
-
-  const logs = await publicClient.getContractEvents({
-    address: registry.address,
-    abi: REGISTRY_ABI,
-    eventName: "Transfer",
-    args: { to: owner },
-    fromBlock: registry.fromBlock,
-  });
+  const logs =
+    balance === 0n
+      ? []
+      : await publicClient.getContractEvents({
+          address: registry.address,
+          abi: REGISTRY_ABI,
+          eventName: "Transfer",
+          args: { to: owner },
+          fromBlock: registry.fromBlock,
+          toBlock: blockNumber,
+        });
   const ids = logs.flatMap((log) => (log.args.id === undefined ? [] : [log.args.id]));
   signal?.throwIfAborted();
   return inspectOwnedTokens(registry, owner, withRecent(ids), minBlock);
