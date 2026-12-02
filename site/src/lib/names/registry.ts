@@ -224,6 +224,29 @@ async function resolveReadBlock(
   return { blockNumber: minBlock !== undefined && minBlock > head ? minBlock : head, tries };
 }
 
+/**
+ * Runs `read` at one block no older than `minBlock`. After a transaction, the node that serves the
+ * read can lag the one that reported the head, so a failed read gets what is left of the same wait
+ * before it is reported, as in `lookupNameAt`.
+ */
+async function readAtCaughtUpBlock<T>(
+  minBlock: bigint | undefined,
+  read: (blockNumber: bigint) => Promise<T>,
+  signal?: AbortSignal,
+): Promise<T> {
+  const resolved = await resolveReadBlock(minBlock);
+  let { tries } = resolved;
+  for (;;) {
+    try {
+      return await read(resolved.blockNumber);
+    } catch (error) {
+      if (minBlock === undefined || tries >= CATCH_UP_TRIES || signal?.aborted) throw error;
+      tries++;
+      await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
+    }
+  }
+}
+
 /** `lookupName`, with the block it read at, so a later read of the name can stay at or above it. */
 export async function lookupNameAt(
   label: string,
@@ -304,34 +327,35 @@ export async function lookupFullName(
   const registry = requireRegistry();
   const normalized = fullName.endsWith(".bso") ? fullName : `${fullName}.bso`;
   const tokenId = tokenIdForFullName(normalized);
-  const { blockNumber } = await resolveReadBlock(minBlock);
-  const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
-  const [[storedLabel, parent, expiresAtRaw], block] = await Promise.all([
-    publicClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
-    publicClient.getBlock({ blockNumber }),
-  ]);
-  if (!storedLabel) return null;
+  return readAtCaughtUpBlock(minBlock, async (blockNumber) => {
+    const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
+    const [[storedLabel, parent, expiresAtRaw], block] = await Promise.all([
+      publicClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
+      publicClient.getBlock({ blockNumber }),
+    ]);
+    if (!storedLabel) return null;
 
-  const isSubname = parent !== 0n;
-  const expiresAt = isSubname ? null : Number(expiresAtRaw);
-  if (expiresAt !== null && Number(block.timestamp) > expiresAt) return null;
+    const isSubname = parent !== 0n;
+    const expiresAt = isSubname ? null : Number(expiresAtRaw);
+    if (expiresAt !== null && Number(block.timestamp) > expiresAt) return null;
 
-  const [owner, record, resolvedAddress] = await Promise.all([
-    publicClient.readContract({ ...read, functionName: "ownerOf", args: [tokenId] }),
-    publicClient.readContract({ ...read, functionName: "text", args: [tokenId, RECORD_KEY] }),
-    publicClient.readContract({ ...read, functionName: "resolve", args: [tokenId] }),
-  ]);
-  if (resolvedAddress === zeroAddress) return null;
+    const [owner, record, resolvedAddress] = await Promise.all([
+      publicClient.readContract({ ...read, functionName: "ownerOf", args: [tokenId] }),
+      publicClient.readContract({ ...read, functionName: "text", args: [tokenId, RECORD_KEY] }),
+      publicClient.readContract({ ...read, functionName: "resolve", args: [tokenId] }),
+    ]);
+    if (resolvedAddress === zeroAddress) return null;
 
-  return {
-    fullName: normalized,
-    tokenId,
-    owner,
-    expiresAt,
-    isSubname,
-    record,
-    resolvedAddress,
-  };
+    return {
+      fullName: normalized,
+      tokenId,
+      owner,
+      expiresAt,
+      isSubname,
+      record,
+      resolvedAddress,
+    };
+  });
 }
 
 /**
@@ -445,49 +469,59 @@ export async function readCustomTextRecords(
   const normalized = fullName.endsWith(".bso") ? fullName : `${fullName}.bso`;
   const node = nodeForFullName(normalized);
   const tokenId = BigInt(node);
-  const { blockNumber } = await resolveReadBlock(options?.minBlock);
+  // Blockscout is not pinned to a block, so only the node's reads below retry while it catches up.
+  const indexedKeys =
+    NAMES_CHAIN.id === mainnet.id
+      ? await discoverTextKeysViaBlockscout(registry, node, options?.signal)
+      : null;
 
-  let keys: Set<string>;
-  if (NAMES_CHAIN.id === mainnet.id) {
-    keys = await discoverTextKeysViaBlockscout(registry, node, options?.signal);
-  } else {
-    const logs = await publicClient.getContractEvents({
-      address: registry.address,
-      abi: REGISTRY_ABI,
-      eventName: "TextChanged",
-      args: { node },
-      fromBlock: registry.fromBlock,
-      toBlock: blockNumber,
-    });
-    keys = new Set<string>();
-    for (const log of logs) {
-      const key = log.args.key;
-      if (key && key !== RECORD_KEY) keys.add(key);
-    }
-  }
+  return readAtCaughtUpBlock(
+    options?.minBlock,
+    async (blockNumber) => {
+      let keys: Set<string>;
+      if (indexedKeys) {
+        keys = new Set(indexedKeys);
+      } else {
+        const logs = await publicClient.getContractEvents({
+          address: registry.address,
+          abi: REGISTRY_ABI,
+          eventName: "TextChanged",
+          args: { node },
+          fromBlock: registry.fromBlock,
+          toBlock: blockNumber,
+        });
+        keys = new Set<string>();
+        for (const log of logs) {
+          const key = log.args.key;
+          if (key && key !== RECORD_KEY) keys.add(key);
+        }
+      }
 
-  const recent = recentlyWrittenKeys.get(normalized);
-  if (recent) {
-    for (const key of recent) keys.add(key);
-  }
+      const recent = recentlyWrittenKeys.get(normalized);
+      if (recent) {
+        for (const key of recent) keys.add(key);
+      }
 
-  if (keys.size === 0) return [];
-  options?.signal?.throwIfAborted();
+      if (keys.size === 0) return [];
+      options?.signal?.throwIfAborted();
 
-  const sortedKeys = [...keys].sort((a, b) => a.localeCompare(b));
-  const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
-  const values = await Promise.all(
-    sortedKeys.map((key) =>
-      publicClient.readContract({ ...read, functionName: "text", args: [tokenId, key] }),
-    ),
+      const sortedKeys = [...keys].sort((a, b) => a.localeCompare(b));
+      const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
+      const values = await Promise.all(
+        sortedKeys.map((key) =>
+          publicClient.readContract({ ...read, functionName: "text", args: [tokenId, key] }),
+        ),
+      );
+
+      const entries: TextRecordEntry[] = [];
+      for (let i = 0; i < sortedKeys.length; i++) {
+        const value = values[i];
+        if (value) entries.push({ key: sortedKeys[i], value });
+      }
+      return entries;
+    },
+    options?.signal,
   );
-
-  const entries: TextRecordEntry[] = [];
-  for (let i = 0; i < sortedKeys.length; i++) {
-    const value = values[i];
-    if (value) entries.push({ key: sortedKeys[i], value });
-  }
-  return entries;
 }
 
 /**
@@ -573,26 +607,14 @@ async function inspectOwnedTokens(
   minBlock?: bigint,
 ): Promise<OwnedName[]> {
   if (tokenIds.length === 0) return [];
-  const resolved = await resolveReadBlock(minBlock);
-  let { tries } = resolved;
-  const inspectAll = async () => {
-    const block = await publicClient.getBlock({ blockNumber: resolved.blockNumber });
+  const checked = await readAtCaughtUpBlock(minBlock, async (blockNumber) => {
+    const block = await publicClient.getBlock({ blockNumber });
     return Promise.all(
       tokenIds.map((tokenId) =>
         inspectOwnedToken(registry, owner, tokenId, block.number, Number(block.timestamp)),
       ),
     );
-  };
-  let checked: Awaited<ReturnType<typeof inspectAll>> | undefined;
-  while (!checked) {
-    try {
-      checked = await inspectAll();
-    } catch (error) {
-      if (minBlock === undefined || tries >= CATCH_UP_TRIES) throw error;
-      tries++;
-      await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
-    }
-  }
+  });
   return checked
     .filter((item): item is OwnedName => item !== null)
     .sort((a, b) => {
