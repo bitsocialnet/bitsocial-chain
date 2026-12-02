@@ -1,11 +1,17 @@
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getAddress } from "viem";
 import BackToTop from "@/components/back-to-top";
 import Footer from "@/components/footer";
 import Topbar, { TopbarSpacer } from "@/components/topbar";
-import { readOpening, REGISTRY } from "@/lib/names/registry";
+import {
+  lookupFullName,
+  type ManagedNameDetails,
+  readOpening,
+  REGISTRY,
+  tokenIdFor,
+} from "@/lib/names/registry";
 import { checkSpelling } from "@/lib/names/spelling";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useLiveData } from "@/lib/use-live-data";
@@ -15,13 +21,89 @@ import ClaimSection, { type ConnectedWallet } from "./ClaimSection";
 import EthCheck from "./EthCheck";
 import { cancelQueryWrite, type Kind, readQuery, writeQuery } from "./kind";
 import Lifecycle from "./Lifecycle";
+import NameEditorDialog, { type EditorTab } from "./NameEditorDialog";
 import NamePlate from "./NamePlate";
 import NamesFaq from "./NamesFaq";
 import type { Opening } from "./opening";
+import { useCustomRecords } from "./use-custom-records";
 import { useNameLookup } from "./use-name-lookup";
+import { useOwnedNames } from "./use-owned-names";
+import WalletBar from "./WalletBar";
 
 const initial = readQuery();
 const fetchOpening = () => (REGISTRY ? readOpening() : Promise.resolve(null));
+
+// A session edits the name it was opened for, even if Back or Forward then changes the page's name.
+type EditorSession = { kind: "topLevel" | "subname"; fullName: string; tab: EditorTab };
+
+/**
+ * Loads an active name's details for the record editor when it edits a name other than the page's:
+ * a subname opened from the wallet's owned-names bar, or a name the page left with Back or Forward.
+ */
+function useNameDetails(fullName: string | null) {
+  const [request, setRequest] = useState<{
+    fullName: string | null;
+    id: number;
+    minBlock?: bigint;
+  }>({ fullName, id: 0 });
+  const [result, setResult] = useState<{ id: number; details?: ManagedNameDetails | null } | null>(
+    null,
+  );
+  const floors = useRef(new Map<string, bigint>());
+
+  if (request.fullName !== fullName) {
+    setRequest({
+      fullName,
+      id: request.id + 1,
+      minBlock: fullName ? floors.current.get(fullName) : undefined,
+    });
+  }
+
+  useEffect(() => {
+    const { fullName: current, id, minBlock } = request;
+    if (!current || !REGISTRY) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const details = await lookupFullName(current, minBlock);
+        if (!cancelled) setResult({ id, details });
+      } catch (error) {
+        console.warn(`Could not look up ${current}.`, error);
+        if (!cancelled) setResult({ id });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [request]);
+
+  const refresh = useCallback((after?: { fullName: string; block?: bigint }) => {
+    if (after?.block !== undefined) {
+      const prev = floors.current.get(after.fullName);
+      if (prev === undefined || after.block > prev) floors.current.set(after.fullName, after.block);
+    }
+    setRequest((current) => {
+      if (after && after.fullName !== current.fullName) return current;
+      const target = current.fullName;
+      return {
+        fullName: target,
+        id: current.id + 1,
+        minBlock: target ? floors.current.get(target) : undefined,
+      };
+    });
+  }, []);
+
+  if (!fullName || !REGISTRY) {
+    return { status: "loading" as const, details: null, refresh };
+  }
+  if (request.fullName !== fullName || result?.id !== request.id) {
+    return { status: "loading" as const, details: null, refresh };
+  }
+  if (result.details === undefined || result.details === null) {
+    return { status: "error" as const, details: null, refresh };
+  }
+  return { status: "ready" as const, details: result.details, refresh };
+}
 
 export default function NamesApp() {
   useHashScroll();
@@ -29,6 +111,7 @@ export default function NamesApp() {
   const [query, setQuery] = useState(initial.name);
   const [kind, setKind] = useState<Kind>(initial.kind);
   const [wallet, setWallet] = useState<ConnectedWallet | null>(null);
+  const [editor, setEditor] = useState<EditorSession | null>(null);
   // Coarse on purpose: countdowns tick on their own (Ticking), so the page re-renders rarely.
   const nowMs = useNow(15_000);
   const {
@@ -46,7 +129,23 @@ export default function NamesApp() {
   const spelling = checkSpelling(query);
   const label = spelling?.ok ? spelling.label : null;
   const { lookup, refresh } = useNameLookup(label);
+  const { ownedNames, refreshOwnedNames } = useOwnedNames(wallet?.account ?? null);
   const isProfile = kind === "profile";
+
+  const topLevelTaken =
+    label !== null && lookup.status === "ready" && lookup.state.status === "taken"
+      ? lookup.state
+      : null;
+  const pageFullName = topLevelTaken && label ? `${label}.bso` : null;
+  const { customRecords, refreshCustomRecords } = useCustomRecords(pageFullName);
+  // The editor shares the page's reads when it edits the page's name. A subname, or a name the page
+  // left with Back or Forward, gets its own, so a save re-reads the name that was edited and the
+  // page keeps showing its own.
+  const editorOwnName =
+    editor && editor.fullName !== (label ? `${label}.bso` : null) ? editor.fullName : null;
+  const editorLookup = useNameDetails(editorOwnName);
+  const { customRecords: editorOwnRecords, refreshCustomRecords: refreshEditorOwnRecords } =
+    useCustomRecords(editorOwnName);
 
   const changeQuery = (value: string) => {
     setQuery(value);
@@ -81,7 +180,51 @@ export default function NamesApp() {
     return () => provider.removeListener("accountsChanged", onAccounts);
   }, [wallet?.option.provider]);
 
-  const onChanged = (after?: { label: string; block: bigint }) => refresh(after);
+  const onChanged = (after?: { label: string; block: bigint }) => {
+    refresh(after);
+    if (after) {
+      refreshCustomRecords({ fullName: `${after.label}.bso`, block: after.block });
+      refreshOwnedNames({ tokenId: tokenIdFor(after.label), block: after.block });
+    }
+  };
+
+  // Memoized so the dialog gets a new target only when the name's state changes: it keeps showing
+  // the last one while a refresh is out.
+  const editorTarget = useMemo<ManagedNameDetails | null>(() => {
+    if (!editor) return null;
+    if (editorOwnName) return editorLookup.details;
+    if (!label || !topLevelTaken) return null;
+    return {
+      fullName: editor.fullName,
+      tokenId: tokenIdFor(label),
+      owner: topLevelTaken.owner,
+      expiresAt: topLevelTaken.expiresAt,
+      isSubname: false,
+      record: topLevelTaken.record,
+      resolvedAddress: topLevelTaken.resolvedAddress,
+    };
+  }, [editor, editorOwnName, editorLookup.details, label, topLevelTaken]);
+
+  const editorTargetStatus: "ready" | "loading" | "error" = editorOwnName
+    ? editorLookup.status
+    : editorTarget
+      ? "ready"
+      : lookup.status === "error"
+        ? "error"
+        : "loading";
+
+  const editTopLevel = (tab: EditorTab) => {
+    if (label) setEditor({ kind: "topLevel", fullName: `${label}.bso`, tab });
+  };
+
+  // Each refresh re-reads only if it is reading `fullName`; the others keep the block as a floor.
+  const handleEditorSaved = ({ fullName, block }: { fullName: string; block: bigint }) => {
+    refreshCustomRecords({ fullName, block });
+    refreshEditorOwnRecords({ fullName, block });
+    editorLookup.refresh({ fullName, block });
+    const savedLabel = fullName.replace(/\.bso$/, "");
+    if (!savedLabel.includes(".")) refresh({ label: savedLabel, block });
+  };
 
   return (
     <div className="shell rl-page nm-page">
@@ -116,6 +259,18 @@ export default function NamesApp() {
               ))}
             </div>
             {!REGISTRY && <p className="nm-opening">{t("names.hero.notDeployed")}</p>}
+            <WalletBar
+              wallet={wallet}
+              onWallet={setWallet}
+              onDisconnect={() => setWallet(null)}
+              ownedNames={ownedNames}
+              onRetryOwnedNames={() => refreshOwnedNames()}
+              activeLabel={label}
+              onPickTopLevel={(picked) => changeQuery(picked)}
+              onPickSubname={(fullName) =>
+                setEditor({ kind: "subname", fullName, tab: "bitsocial" })
+              }
+            />
             <NamePlate
               kind={kind}
               query={query}
@@ -127,6 +282,7 @@ export default function NamesApp() {
               opening={opening}
               onRetryOpening={retryOpening}
               nowMs={nowMs}
+              onEdit={() => editTopLevel("bitsocial")}
             />
           </section>
 
@@ -141,6 +297,9 @@ export default function NamesApp() {
               wallet={wallet}
               onWallet={setWallet}
               onChanged={onChanged}
+              customRecords={customRecords}
+              onRetryCustomRecords={() => refreshCustomRecords()}
+              onEdit={editTopLevel}
             />
           </section>
 
@@ -161,6 +320,28 @@ export default function NamesApp() {
           <Footer />
         </div>
       </main>
+
+      <NameEditorDialog
+        open={editor !== null}
+        onOpenChange={(open) => {
+          if (!open) setEditor(null);
+        }}
+        displayName={editor?.fullName ?? ""}
+        target={editorTarget}
+        targetStatus={editorTargetStatus}
+        onRetryTarget={editorOwnName ? () => editorLookup.refresh() : () => refresh()}
+        initialTab={editor?.tab ?? "bitsocial"}
+        kind={kind}
+        onKindChange={changeKind}
+        wallet={wallet}
+        onWallet={setWallet}
+        customRecords={editorOwnName ? editorOwnRecords : customRecords}
+        onRetryCustomRecords={() =>
+          editorOwnName ? refreshEditorOwnRecords() : refreshCustomRecords()
+        }
+        onSaved={handleEditorSaved}
+      />
+
       <BackToTop />
       <SpeedInsights />
     </div>

@@ -2609,12 +2609,14 @@ __metadata:
     react-doctor: "npm:0.9.14"
     react-dom: "npm:19.2.4"
     react-i18next: "npm:16.5.8"
+    smol-toml: "npm:1.9.1"
     tailwind-merge: "npm:3.5.0"
     tailwindcss: "npm:3.4.19"
     tailwindcss-animate: "npm:1.0.7"
     typescript: "npm:6.0.2"
     viem: "npm:2.55.8"
     vite: "npm:8.1.6"
+    yaml: "npm:2.9.0"
   languageName: unknown
   linkType: soft
 
@@ -4955,7 +4957,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"smol-toml@npm:^1.6.1":
+"smol-toml@npm:1.9.1, smol-toml@npm:^1.6.1":
   version: 1.9.1
   resolution: "smol-toml@npm:1.9.1"
   checksum: 10c0/8acccf7bbc063f29405f58f5014ab39bf4eb9d7f0e000e5e3f140f7d4d6ead5696681a7c15260d1f2910213012c0af43b31a05bf94f704b0bdf39989fba08c02
@@ -5414,7 +5416,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml@npm:^2.8.3, yaml@npm:^2.9.0":
+"yaml@npm:2.9.0, yaml@npm:^2.8.3, yaml@npm:^2.9.0":
   version: 2.9.0
   resolution: "yaml@npm:2.9.0"
   bin:

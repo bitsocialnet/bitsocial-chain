@@ -1,14 +1,14 @@
 name: Site checks
 
 # The landing site in site/ is a standalone Yarn project, so only changes under it run these checks,
-# plus the root README.md, which site/public/llms-full.txt inlines.
+# plus the root README.md and project agent tooling.
 on:
   pull_request:
     branches: [master]
-    paths: ["site/**", "README.md", ".github/workflows/site-checks.yml"]
+    paths: ["site/**", "README.md", ".agents/**", ".codex/**", ".claude/**", ".github/workflows/site-checks.yml"]
   push:
     branches: [master]
-    paths: ["site/**", "README.md", ".github/workflows/site-checks.yml"]
+    paths: ["site/**", "README.md", ".agents/**", ".codex/**", ".claude/**", ".github/workflows/site-checks.yml"]
 
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
       - run: corepack yarn lint
       - run: corepack yarn format:check
       - run: corepack yarn knip
+      - run: corepack yarn ai-workflow:check
       - run: corepack yarn test
+      - run: corepack yarn jev:test
       # The same build command the Vercel project runs.
       - run: corepack yarn exec vite build --config vite.config.ts --outDir dist

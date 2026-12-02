@@ -36,7 +36,11 @@
     "perf:record": "node scripts/react-perf/runner.mjs record",
     "perf:test": "node scripts/react-perf/runner.mjs selftest",
     "perf:install": "node scripts/react-perf/install-browser.mjs",
-    "agent:verify": "yarn build && yarn doctor:check && yarn perf:check"
+    "agent:verify": "yarn build && yarn doctor:check && yarn perf:check",
+    "ai-workflow:sync": "node scripts/sync-ai-workflow.mjs",
+    "ai-workflow:check": "node scripts/validate-ai-workflow.mjs",
+    "ai-workflow:test": "node --test scripts/__tests__/ai-workflow.node-test.mjs scripts/__tests__/agent-hooks.node-test.mjs",
+    "jev:test": "node --test scripts/jev/tests/*.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
@@ -75,10 +79,12 @@
     "portless": "0.11.1",
     "postcss": "8.5.23",
     "react-doctor": "0.9.14",
+    "smol-toml": "1.9.1",
     "tailwindcss": "3.4.19",
     "tailwindcss-animate": "1.0.7",
     "typescript": "6.0.2",
-    "vite": "8.1.6"
+    "vite": "8.1.6",
+    "yaml": "2.9.0"
   },
   "resolutions": {
     "@types/react@npm:*": "npm:19.2.14",

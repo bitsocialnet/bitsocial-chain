@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { isAddressEqual } from "viem";
 import { feeForLength, REGISTRY } from "@/lib/names/registry";
@@ -32,6 +33,7 @@ export default function NamePlate({
   opening,
   onRetryOpening,
   nowMs,
+  onEdit,
 }: {
   kind: Kind;
   query: string;
@@ -43,6 +45,7 @@ export default function NamePlate({
   opening: Opening;
   onRetryOpening: () => void;
   nowMs: number;
+  onEdit: () => void;
 }) {
   const { t } = useTranslation();
   const format = useNamesFormat();
@@ -227,28 +230,35 @@ export default function NamePlate({
       );
       note = t("names.cta.noteGrace");
     } else if (owned) {
-      // A renewal adds a year to the current expiry, so renewing early loses nothing.
+      // A holder can open the record editor directly from the plate or jump to renewal below.
       action = (
-        <>
-          <a className="nm-button nm-button-primary" href="#claim">
-            {t(isProfile ? "names.cta.pointProfile" : "names.cta.pointCommunity", { name })}
-            <ArrowIcon />
-          </a>
+        <div className="nm-plate-buttons">
+          <button type="button" className="nm-button nm-button-primary" onClick={onEdit}>
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+            {t("names.manage.editRecords")}
+          </button>
           <a className="nm-button nm-button-quiet" href="#claim">
             {t("names.cta.renew", { name })}
           </a>
-        </>
+        </div>
       );
     } else {
-      // Renewing keeps a name with its holder, so anyone may renew it, as the FAQ explains.
+      // Anyone can inspect records and renew a registered name; holders connect below to edit.
       action = (
-        <a className="nm-button nm-button-quiet" href="#claim">
-          {t("names.cta.renew", { name })}
-        </a>
+        <div className="nm-plate-buttons">
+          <a className="nm-button nm-button-quiet" href="#claim">
+            {t(reserved || account !== null ? "names.cta.viewRecords" : "names.cta.manage", {
+              name,
+            })}
+            <ArrowIcon />
+          </a>
+        </div>
       );
       note = reserved
         ? t("names.cta.noteReserved")
-        : t("names.cta.noteTaken", { owner: shortAddress(state.owner) });
+        : account === null
+          ? t("names.cta.noteTakenConnect", { owner: shortAddress(state.owner) })
+          : t("names.cta.noteTaken", { owner: shortAddress(state.owner) });
     }
   }
 

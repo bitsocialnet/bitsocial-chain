@@ -118,7 +118,8 @@ type RegistryCall =
   | { functionName: "commit"; args: readonly [`0x${string}`] }
   | { functionName: "reveal"; args: readonly [string, `0x${string}`]; value: bigint }
   | { functionName: "renew"; args: readonly [bigint]; value: bigint }
-  | { functionName: "setText"; args: readonly [bigint, string, string] };
+  | { functionName: "setText"; args: readonly [bigint, string, string] }
+  | { functionName: "setAddr"; args: readonly [bigint, Address] };
 
 // `revert` errors are the registry's error names, plus the page's own `Replaced` and `Reverted`,
 // each with copy under names.claim.errors. `other` carries a wallet's or library's own message.

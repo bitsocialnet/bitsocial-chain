@@ -1,7 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type Address, type Hash, isAddressEqual } from "viem";
-import { isKeyAddress } from "@/lib/names/key-address";
 import {
   findPendingClaim,
   type PendingClaim,
@@ -20,7 +19,6 @@ import {
   publicClient,
   readCommitmentTime,
   randomSecret,
-  RECORD_KEY,
   REGISTRY,
   REGISTRY_ABI,
   tokenIdFor,
@@ -38,12 +36,15 @@ import {
 import { cn } from "@/lib/utils";
 import { countdown, shortAddress, Ticking, useNamesFormat } from "./format";
 import type { Kind } from "./kind";
+import ManageNameCard from "./ManageNameCard";
+import type { EditorTab } from "./NameEditorDialog";
 import { type Opening, RESERVE_WINDOW } from "./opening";
 import OutboundLink from "./OutboundLink";
+import type { CustomRecordsState } from "./use-custom-records";
 
 export type ConnectedWallet = { option: WalletOption; account: Address };
 
-type Step = "commit" | "reveal" | "renew" | "record";
+type Step = "commit" | "reveal" | "renew";
 // The name and account a transaction is for: `scope` (see below) and the two parts, for display.
 type For = { scope: string; label: string; account: Address | null };
 type Activity = ({ step: Step; hash: Hash | null; sentAt: number | null } & For) | null;
@@ -75,6 +76,9 @@ export default function ClaimSection({
   wallet,
   onWallet,
   onChanged,
+  customRecords,
+  onRetryCustomRecords,
+  onEdit,
 }: {
   kind: Kind;
   label: string | null;
@@ -86,6 +90,9 @@ export default function ClaimSection({
   onWallet: (wallet: ConnectedWallet) => void;
   // Re-reads the name on screen; after a mined transaction, `label` no older than its block.
   onChanged: (after?: { label: string; block: bigint }) => void;
+  customRecords: CustomRecordsState;
+  onRetryCustomRecords: () => void;
+  onEdit: (tab: EditorTab) => void;
 }) {
   const { t, i18n } = useTranslation();
   const format = useNamesFormat();
@@ -100,16 +107,14 @@ export default function ClaimSection({
   // another name is on screen, and must not replace what that name's card reports.
   const [problems, setProblems] = useState<Record<string, TransactionProblem>>({});
   const [done, setDone] = useState<{ step: Step; hash: Hash; label: string } | null>(null);
-  // Kept with the name and account it was typed for (see `scope`), so it never goes to another.
-  const [recordDraft, setRecordDraft] = useState({ for: "", value: "" });
   const [, setPendingVersion] = useState(0);
 
   const isProfile = kind === "profile";
   const name = label ? `${label}.bso` : null;
   const now = nowMs / 1000;
   const account = wallet?.account ?? null;
-  // Errors and the record draft belong to one name and wallet account: switching either hides
-  // them, so a message about one name never shows under another.
+  // Errors belong to one name and wallet account: switching either hides them, so a message about
+  // one name never shows under another.
   const scope = `${label ?? ""}|${account ?? ""}`;
   const problem = problems[scope] ?? null;
   const setProblem = (next: TransactionProblem | null, forScope = scope) =>
@@ -122,16 +127,14 @@ export default function ClaimSection({
     );
   const owned =
     nameState?.status === "taken" && account !== null && isAddressEqual(nameState.owner, account);
-  // Anyone can renew a registered name (BSIP-13), so a friend can keep it alive; only its holder
-  // can point it, and the holder's cards include renewal too.
   const mode =
     !label || !nameState || !REGISTRY
       ? "idle"
       : nameState.status === "available" || nameState.status === "premium"
         ? "register"
-        : owned
-          ? "record"
-          : "renew";
+        : nameState.status === "taken"
+          ? "manage"
+          : "grace";
   // Read on every render: savePendingClaim/removePendingClaim bump the version to re-render.
   const pending = mode === "register" && label && account ? findPendingClaim(label, account) : null;
   const fee = feeForLength(length);
@@ -403,38 +406,16 @@ export default function ClaimSection({
     });
   }
 
-  const recordInput = recordDraft.for === scope ? recordDraft.value : "";
-  const recordValue = recordInput.trim();
-  const recordValid = isKeyAddress(recordValue);
-
-  function saveRecord() {
-    if (!wallet || !label || !recordValid) return;
-    void run("record", async (onSent, signal) => {
-      const receipt = await sendRegistryCall(
-        wallet.option,
-        wallet.account,
-        { functionName: "setText", args: [tokenIdFor(label), RECORD_KEY, recordValue] },
-        onSent,
-        signal,
-      );
-      onChanged({ label, block: receipt.blockNumber });
-      return receipt.transactionHash;
-    });
-  }
-
   // A step's card shows its own transaction. When that card isn't on screen (the visitor moved to
   // another name or account, or the name's state changed which cards show), the transaction shows
   // under the header instead, named, so the busy page explains itself and can still be stopped.
   const cardShows = (item: { step: Step } & For) =>
-    item.scope === scope && (mode !== "renew" || item.step === "renew");
+    item.scope === scope &&
+    ((mode === "register" && (item.step === "commit" || item.step === "reveal")) ||
+      ((mode === "manage" || mode === "grace") && item.step === "renew"));
   const forText = (item: { step: Step } & For) => {
     const forName = `${item.label}.bso`;
-    const key =
-      item.step === "renew"
-        ? "names.claim.renewing"
-        : item.step === "record"
-          ? "names.claim.pointing"
-          : "names.claim.claiming";
+    const key = item.step === "renew" ? "names.claim.renewing" : "names.claim.claiming";
     const who = item.account && item.account !== account ? ` (${shortAddress(item.account)})` : "";
     return `${t(key, { name: forName })}${who} · `;
   };
@@ -491,10 +472,10 @@ export default function ClaimSection({
     if (stopped) return unresolvedLine(stopped, null);
     if (done?.step === step && done.label === label) {
       const text =
-        step === "record"
-          ? t(isProfile ? "names.claim.doneProfile" : "names.claim.doneCommunity", { name })
-          : step === "renew" && nameState && "expiresAt" in nameState
-            ? t("names.claim.renewed", { date: format.date(nameState.expiresAt) })
+        step === "renew" && nameState && "expiresAt" in nameState
+          ? t("names.claim.renewed", { date: format.date(nameState.expiresAt) })
+          : step === "reveal"
+            ? t("names.manage.claimedBanner", { name })
             : null;
       return (
         <p className="nm-step-status" data-tone="ok" role="status">
@@ -544,7 +525,8 @@ export default function ClaimSection({
     mode === "register" && !!wallet && !pending && opening.status === "known" && !tooEarly;
   const claimShown = !!pending && !!wallet && readyAt !== null;
 
-  const connectBlock = !wallet && mode !== "idle" && (
+  // In manage mode, ManageNameCard renders the primary wallet connect action right beside Records.
+  const connectBlock = !wallet && (mode === "register" || mode === "grace") && (
     <div className="nm-connect">
       {wallets.length === 0 ? (
         <p className="nm-connect-note">{t("names.claim.noWallet")}</p>
@@ -571,16 +553,56 @@ export default function ClaimSection({
     </div>
   );
 
+  const ownerUrl =
+    nameState && (nameState.status === "taken" || nameState.status === "grace")
+      ? etherscanUrl("address", nameState.owner)
+      : null;
+
+  const eyebrow =
+    mode === "manage"
+      ? t(owned ? "names.claim.manageEyebrow" : "names.manage.registeredEyebrow")
+      : mode === "grace"
+        ? t("names.manage.graceEyebrow")
+        : t("names.claim.eyebrow");
+
+  const heading =
+    mode === "manage" && name
+      ? owned
+        ? t("names.claim.manageTitle", { name })
+        : name
+      : mode === "grace" && name
+        ? t("names.cta.renew", { name })
+        : t("names.claim.title");
+
   const header = (
     <div className="nm-claim-head">
       <p className="nm-claim-current">
-        {mode === "idle" || !name
-          ? t("names.claim.pickName")
-          : mode === "renew"
-            ? t("names.claim.renewing", { name })
-            : mode === "record" && nameState?.status === "taken"
-              ? t("names.claim.manageUntil", { date: format.date(nameState.expiresAt) })
-              : t("names.claim.claiming", { name })}
+        {mode === "idle" || !name ? (
+          t("names.claim.pickName")
+        ) : mode === "grace" && nameState?.status === "grace" ? (
+          t("names.manage.graceLead", {
+            date: format.date(nameState.expiresAt),
+            until: format.date(nameState.expiresAt + 90 * 86_400),
+          })
+        ) : mode === "manage" && nameState?.status === "taken" ? (
+          owned ? (
+            t("names.claim.manageUntil", { date: format.date(nameState.expiresAt) })
+          ) : (
+            <>
+              {t("names.manage.heldByUntilPrefix")}{" "}
+              {ownerUrl ? (
+                <OutboundLink href={ownerUrl} className="nm-mono-link">
+                  {shortAddress(nameState.owner)}
+                </OutboundLink>
+              ) : (
+                <span className="nm-mono-text">{shortAddress(nameState.owner)}</span>
+              )}{" "}
+              {t("names.manage.heldByUntilSuffix", { date: format.date(nameState.expiresAt) })}
+            </>
+          )
+        ) : (
+          t("names.claim.claiming", { name })
+        )}
       </p>
       {wallet && (
         <p className="nm-claim-account">
@@ -589,20 +611,26 @@ export default function ClaimSection({
       )}
     </div>
   );
-  // A renewal moves an expired name back to "registered", which closes the renew card. Unless the
-  // visitor owns the name, whose cards include early renewal, the confirmation shows up here.
-  const renewedNote = mode !== "renew" && mode !== "record" && status("renew");
-
+  // A renewal on a name not shown in manage/grace mode still confirms here.
+  const renewedNote = mode !== "grace" && mode !== "manage" && status("renew");
   const priceText = format.eth(fee + premium);
 
   return (
     <div id="claim" className="nm-claim">
-      <p className="nm-eyebrow">
-        {t(mode === "record" ? "names.claim.manageEyebrow" : "names.claim.eyebrow")}
-      </p>
-      <h2 className="rl-section-title">
-        {mode === "record" ? t("names.claim.manageTitle", { name }) : t("names.claim.title")}
-      </h2>
+      <p className="nm-eyebrow">{eyebrow}</p>
+      <div className="nm-manage-title-row">
+        <h2 className="rl-section-title">{heading}</h2>
+        {mode === "manage" && (
+          <span className="nm-status-pill" data-tone={owned ? "ok" : "neutral"}>
+            {t(owned ? "names.manage.badgeYours" : "names.manage.badgeActive")}
+          </span>
+        )}
+        {mode === "grace" && (
+          <span className="nm-status-pill" data-tone="warn">
+            {t("names.manage.badgeGrace")}
+          </span>
+        )}
+      </div>
       {header}
       {elsewhere}
       {renewedNote}
@@ -613,17 +641,27 @@ export default function ClaimSection({
         </p>
       )}
 
-      {mode === "record" ? (
-        // The holder's tools, not steps: either can be used at any time, in any order.
-        <>
+      {mode === "manage" && nameState?.status === "taken" && name ? (
+        <div className="nm-manage-stack">
           {status("reveal")}
-          <ul className="nm-steps">
-            {recordCard(null)}
-            {renewStep("upcoming", null)}
-          </ul>
-        </>
-      ) : mode === "renew" ? (
-        <ol className="nm-steps">{renewStep("current")}</ol>
+          <ManageNameCard
+            fullName={name}
+            owner={nameState.owner}
+            record={nameState.record}
+            resolvedAddress={nameState.resolvedAddress}
+            owned={owned}
+            connected={wallet !== null}
+            wallets={wallets}
+            connecting={connecting}
+            onConnect={(option) => void connect(option)}
+            customRecords={customRecords}
+            onRetryCustomRecords={onRetryCustomRecords}
+            onEdit={onEdit}
+          />
+          <ul className="nm-steps nm-steps-compact">{renewStep("upcoming", null)}</ul>
+        </div>
+      ) : mode === "grace" ? (
+        <ul className="nm-steps">{renewStep("current", null)}</ul>
       ) : (
         <ol className="nm-steps">
           <li
@@ -741,64 +779,26 @@ export default function ClaimSection({
             </div>
           </li>
 
-          {recordCard("03")}
+          <li className="nm-step glass-card" data-state="upcoming">
+            <span className="nm-step-number">03</span>
+            <div className="nm-step-body">
+              <h3 className="nm-step-title">
+                {t(
+                  isProfile ? "names.claim.recordTitleProfile" : "names.claim.recordTitleCommunity",
+                )}
+              </h3>
+              <p className="nm-step-text">
+                {t(
+                  isProfile ? "names.claim.recordLabelProfile" : "names.claim.recordLabelCommunity",
+                )}
+              </p>
+              <p className="nm-step-meta">{t("names.claim.recordMeta")}</p>
+            </div>
+          </li>
         </ol>
       )}
     </div>
   );
-
-  function recordCard(number: string | null) {
-    return (
-      <li
-        className="nm-step nm-step-record glass-card"
-        data-state={mode === "record" ? "current" : "upcoming"}
-      >
-        {number && <span className="nm-step-number">{number}</span>}
-        <div className="nm-step-body">
-          <h3 className="nm-step-title">
-            {t(isProfile ? "names.claim.recordTitleProfile" : "names.claim.recordTitleCommunity")}
-          </h3>
-          <label htmlFor="nm-record" className="nm-step-text">
-            {t(isProfile ? "names.claim.recordLabelProfile" : "names.claim.recordLabelCommunity")}
-          </label>
-          <div className="nm-record-row">
-            <input
-              id="nm-record"
-              className="nm-field nm-field-mono"
-              type="text"
-              value={recordInput}
-              onChange={(event) => setRecordDraft({ for: scope, value: event.target.value })}
-              placeholder="12D3KooW…"
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              disabled={mode !== "record" || busy}
-              aria-invalid={recordValue !== "" && !recordValid}
-              aria-describedby="nm-record-hint"
-            />
-            {mode === "record" && (
-              <button
-                type="button"
-                className="nm-button nm-button-primary"
-                disabled={busy || !recordValid || blocked("record")}
-                onClick={saveRecord}
-              >
-                {t("names.claim.recordAction")}
-              </button>
-            )}
-          </div>
-          <p id="nm-record-hint" className="nm-step-meta">
-            {recordValue !== "" && !recordValid
-              ? t("names.claim.recordInvalid")
-              : mode === "record" && nameState?.status === "taken" && nameState.record
-                ? t("names.claim.recordCurrent", { record: nameState.record })
-                : t("names.claim.recordMeta")}
-          </p>
-          {status("record")}
-        </div>
-      </li>
-    );
-  }
 
   function renewStep(state: "current" | "upcoming", number: string | null = "01") {
     return (
