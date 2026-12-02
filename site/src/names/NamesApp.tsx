@@ -36,8 +36,11 @@ const fetchOpening = () => (REGISTRY ? readOpening() : Promise.resolve(null));
 // A session edits the name it was opened for, even if Back or Forward then changes the page's name.
 type EditorSession = { kind: "topLevel" | "subname"; fullName: string; tab: EditorTab };
 
-/** Loads an active subname's details on demand when opened from the wallet's owned-names bar. */
-function useSubnameDetails(fullName: string | null) {
+/**
+ * Loads an active name's details for the record editor when it edits a name other than the page's:
+ * a subname opened from the wallet's owned-names bar, or a name the page left with Back or Forward.
+ */
+function useNameDetails(fullName: string | null) {
   const [request, setRequest] = useState<{
     fullName: string | null;
     id: number;
@@ -133,14 +136,14 @@ export default function NamesApp() {
     label !== null && lookup.status === "ready" && lookup.state.status === "taken"
       ? lookup.state
       : null;
-  const subnameFullName = editor?.kind === "subname" ? editor.fullName : null;
-  const subnameLookup = useSubnameDetails(subnameFullName);
-
   const pageFullName = topLevelTaken && label ? `${label}.bso` : null;
   const { customRecords, refreshCustomRecords } = useCustomRecords(pageFullName);
-  // The editor shares the page's records when it edits the page's name. A subname, or a name the
-  // page left with Back or Forward, gets its own read, so the page's card keeps showing its own.
-  const editorOwnName = editor && editor.fullName !== pageFullName ? editor.fullName : null;
+  // The editor shares the page's reads when it edits the page's name. A subname, or a name the page
+  // left with Back or Forward, gets its own, so a save re-reads the name that was edited and the
+  // page keeps showing its own.
+  const editorOwnName =
+    editor && editor.fullName !== (label ? `${label}.bso` : null) ? editor.fullName : null;
+  const editorLookup = useNameDetails(editorOwnName);
   const { customRecords: editorOwnRecords, refreshCustomRecords: refreshEditorOwnRecords } =
     useCustomRecords(editorOwnName);
 
@@ -188,8 +191,9 @@ export default function NamesApp() {
   // Memoized so the dialog gets a new target only when the name's state changes: it keeps showing
   // the last one while a refresh is out.
   const editorTarget = useMemo<ManagedNameDetails | null>(() => {
-    if (editor?.kind === "subname") return subnameLookup.details;
-    if (!editor || !label || `${label}.bso` !== editor.fullName || !topLevelTaken) return null;
+    if (!editor) return null;
+    if (editorOwnName) return editorLookup.details;
+    if (!label || !topLevelTaken) return null;
     return {
       fullName: editor.fullName,
       tokenId: tokenIdFor(label),
@@ -199,26 +203,27 @@ export default function NamesApp() {
       record: topLevelTaken.record,
       resolvedAddress: topLevelTaken.resolvedAddress,
     };
-  }, [editor, label, topLevelTaken, subnameLookup.details]);
+  }, [editor, editorOwnName, editorLookup.details, label, topLevelTaken]);
 
-  const editorTargetStatus: "ready" | "loading" | "error" =
-    editor?.kind === "subname"
-      ? subnameLookup.status
-      : editorTarget
-        ? "ready"
-        : lookup.status === "error"
-          ? "error"
-          : "loading";
+  const editorTargetStatus: "ready" | "loading" | "error" = editorOwnName
+    ? editorLookup.status
+    : editorTarget
+      ? "ready"
+      : lookup.status === "error"
+        ? "error"
+        : "loading";
 
   const editTopLevel = (tab: EditorTab) => {
     if (label) setEditor({ kind: "topLevel", fullName: `${label}.bso`, tab });
   };
 
+  // Each refresh re-reads only if it is reading `fullName`; the others keep the block as a floor.
   const handleEditorSaved = ({ fullName, block }: { fullName: string; block: bigint }) => {
     refreshCustomRecords({ fullName, block });
     refreshEditorOwnRecords({ fullName, block });
-    if (editor?.kind === "subname") subnameLookup.refresh({ fullName, block });
-    else refresh({ label: fullName.replace(/\.bso$/, ""), block });
+    editorLookup.refresh({ fullName, block });
+    const savedLabel = fullName.replace(/\.bso$/, "");
+    if (!savedLabel.includes(".")) refresh({ label: savedLabel, block });
   };
 
   return (
@@ -324,7 +329,7 @@ export default function NamesApp() {
         displayName={editor?.fullName ?? ""}
         target={editorTarget}
         targetStatus={editorTargetStatus}
-        onRetryTarget={editor?.kind === "subname" ? () => subnameLookup.refresh() : () => refresh()}
+        onRetryTarget={editorOwnName ? () => editorLookup.refresh() : () => refresh()}
         initialTab={editor?.tab ?? "bitsocial"}
         kind={kind}
         onKindChange={changeKind}
