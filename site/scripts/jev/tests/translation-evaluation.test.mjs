@@ -88,6 +88,16 @@ test("versioned corpora require provenance, per-human label reviews and consiste
   assert.equal(legacy.metadata.legacy, true);
 });
 
+test("an identical English source cannot cross splits through another locale", () => {
+  const italian = { ...label("it-remove"), source: "Only moderators can remove this post." };
+  const french = { ...label("fr-remove", "pass", "holdout"), locale: "fr", source: italian.source };
+  assert.throws(() => validateEvaluationCorpus(corpus([italian, french])), /leaks/);
+  assert.equal(
+    validateEvaluationCorpus(corpus([italian, { ...french, split: "calibration" }])).pairs.length,
+    2,
+  );
+});
+
 test("selection excludes holdout by default and strips expected/review/split metadata from model pairs", () => {
   const value = validateEvaluationCorpus(corpus([label("a"), label("b", "flagged", "holdout")]));
   const selected = selectEvaluationPairs(value);

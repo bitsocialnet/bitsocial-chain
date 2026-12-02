@@ -8,7 +8,12 @@ import {
   importTranslationReview,
   main,
 } from "../translations-review.mjs";
-import { blankReview } from "../review-handoff.mjs";
+import {
+  blankReview,
+  readReviewJson,
+  validateReviewQueue,
+  writeReviewJson,
+} from "../review-handoff.mjs";
 import {
   validateEvaluationCorpus,
   selectEvaluationPairs,
@@ -166,4 +171,50 @@ test("a reused output prefix fails before writing a corpus beside the earlier ma
   await assert.rejects(run(files.decided));
   await assert.rejects(access(`${out}.corpus.json`), { code: "ENOENT" });
   assert.equal(await readFile(`${out}.manifest.json`, "utf8"), manifest);
+});
+
+test("the same English source in another locale cannot cross frozen splits", () => {
+  const remove = (locale, translation, split) => ({
+    source: {
+      ...source,
+      key: `remove-${locale}`,
+      translationPath: `public/translations/${locale}/default.json`,
+    },
+    content: { source: "Only moderators can remove this post.", translation, locale },
+    group: `remove-${locale}`,
+    split,
+  });
+  const italian = remove("it", "Solo i moderatori possono rimuovere questo post.", "calibration");
+  const french = (split) =>
+    remove("fr", "Seuls les modérateurs peuvent supprimer cette publication.", split);
+  assert.throws(
+    () => prepareTranslationReview([italian, french("holdout")]),
+    /cross frozen splits/,
+  );
+  assert.equal(prepareTranslationReview([italian, french("calibration")]).items.length, 2);
+});
+
+test("a queue over the 4 MiB import limit is rejected before handoff", async (t) => {
+  // 100 items within every character limit, but three-byte characters push the JSON past 4 MiB.
+  const items = (count) =>
+    Array.from({ length: count }, (_, index) => ({
+      source: { ...source, key: `long-${index}` },
+      content: {
+        source: `${index} ${"€".repeat(9000)}`,
+        translation: "€".repeat(9000),
+        locale: "it",
+      },
+      group: `long-${index}`,
+      split: "calibration",
+    }));
+  assert.throws(() => prepareTranslationReview(items(100)), /4 MiB import limit; split it/);
+
+  const directory = await mkdtemp(join(tmpdir(), "translation-review-limit-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const half = prepareTranslationReview(items(50));
+  await writeReviewJson(join(directory, "queue.json"), half);
+  assert.equal(
+    validateReviewQueue(await readReviewJson(join(directory, "queue.json"))).queueSha256,
+    half.queueSha256,
+  );
 });
