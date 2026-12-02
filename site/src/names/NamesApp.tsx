@@ -1,11 +1,17 @@
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getAddress } from "viem";
 import BackToTop from "@/components/back-to-top";
 import Footer from "@/components/footer";
 import Topbar, { TopbarSpacer } from "@/components/topbar";
-import { readOpening, REGISTRY } from "@/lib/names/registry";
+import {
+  lookupFullName,
+  type ManagedNameDetails,
+  readOpening,
+  REGISTRY,
+  tokenIdFor,
+} from "@/lib/names/registry";
 import { checkSpelling } from "@/lib/names/spelling";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useLiveData } from "@/lib/use-live-data";
@@ -15,13 +21,87 @@ import ClaimSection, { type ConnectedWallet } from "./ClaimSection";
 import EthCheck from "./EthCheck";
 import { cancelQueryWrite, type Kind, readQuery, writeQuery } from "./kind";
 import Lifecycle from "./Lifecycle";
+import NameEditorDialog, { type EditorTab } from "./NameEditorDialog";
 import NamePlate from "./NamePlate";
 import NamesFaq from "./NamesFaq";
 import type { Opening } from "./opening";
+import { useCustomRecords } from "./use-custom-records";
 import { useNameLookup } from "./use-name-lookup";
+import { useOwnedNames } from "./use-owned-names";
+import WalletBar from "./WalletBar";
 
 const initial = readQuery();
 const fetchOpening = () => (REGISTRY ? readOpening() : Promise.resolve(null));
+
+type EditorSession =
+  | { kind: "topLevel"; tab: EditorTab }
+  | { kind: "subname"; fullName: string; tab: EditorTab };
+
+/** Loads an active subname's details on demand when opened from the wallet's owned-names bar. */
+function useSubnameDetails(fullName: string | null) {
+  const [request, setRequest] = useState<{
+    fullName: string | null;
+    id: number;
+    minBlock?: bigint;
+  }>({ fullName, id: 0 });
+  const [result, setResult] = useState<{ id: number; details?: ManagedNameDetails | null } | null>(
+    null,
+  );
+  const floors = useRef(new Map<string, bigint>());
+
+  if (request.fullName !== fullName) {
+    setRequest({
+      fullName,
+      id: request.id + 1,
+      minBlock: fullName ? floors.current.get(fullName) : undefined,
+    });
+  }
+
+  useEffect(() => {
+    const { fullName: current, id, minBlock } = request;
+    if (!current || !REGISTRY) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const details = await lookupFullName(current, minBlock);
+        if (!cancelled) setResult({ id, details });
+      } catch (error) {
+        console.warn(`Could not look up ${current}.`, error);
+        if (!cancelled) setResult({ id });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [request]);
+
+  const refresh = useCallback((after?: { fullName: string; block?: bigint }) => {
+    if (after?.block !== undefined) {
+      const prev = floors.current.get(after.fullName);
+      if (prev === undefined || after.block > prev) floors.current.set(after.fullName, after.block);
+    }
+    setRequest((current) => {
+      if (after && after.fullName !== current.fullName) return current;
+      const target = current.fullName;
+      return {
+        fullName: target,
+        id: current.id + 1,
+        minBlock: target ? floors.current.get(target) : undefined,
+      };
+    });
+  }, []);
+
+  if (!fullName || !REGISTRY) {
+    return { status: "loading" as const, details: null, refresh };
+  }
+  if (request.fullName !== fullName || result?.id !== request.id) {
+    return { status: "loading" as const, details: null, refresh };
+  }
+  if (result.details === undefined || result.details === null) {
+    return { status: "error" as const, details: null, refresh };
+  }
+  return { status: "ready" as const, details: result.details, refresh };
+}
 
 export default function NamesApp() {
   useHashScroll();
@@ -29,6 +109,7 @@ export default function NamesApp() {
   const [query, setQuery] = useState(initial.name);
   const [kind, setKind] = useState<Kind>(initial.kind);
   const [wallet, setWallet] = useState<ConnectedWallet | null>(null);
+  const [editor, setEditor] = useState<EditorSession | null>(null);
   // Coarse on purpose: countdowns tick on their own (Ticking), so the page re-renders rarely.
   const nowMs = useNow(15_000);
   const {
@@ -46,7 +127,18 @@ export default function NamesApp() {
   const spelling = checkSpelling(query);
   const label = spelling?.ok ? spelling.label : null;
   const { lookup, refresh } = useNameLookup(label);
+  const { ownedNames, refreshOwnedNames } = useOwnedNames(wallet?.account ?? null);
   const isProfile = kind === "profile";
+
+  const topLevelTaken =
+    label !== null && lookup.status === "ready" && lookup.state.status === "taken"
+      ? lookup.state
+      : null;
+  const subnameFullName = editor?.kind === "subname" ? editor.fullName : null;
+  const subnameLookup = useSubnameDetails(subnameFullName);
+
+  const activeFullName = subnameFullName ?? (topLevelTaken && label ? `${label}.bso` : null);
+  const { customRecords, refreshCustomRecords } = useCustomRecords(activeFullName);
 
   const changeQuery = (value: string) => {
     setQuery(value);
@@ -81,7 +173,49 @@ export default function NamesApp() {
     return () => provider.removeListener("accountsChanged", onAccounts);
   }, [wallet?.option.provider]);
 
-  const onChanged = (after?: { label: string; block: bigint }) => refresh(after);
+  const onChanged = (after?: { label: string; block: bigint }) => {
+    refresh(after);
+    if (after) {
+      refreshCustomRecords({ fullName: `${after.label}.bso`, block: after.block });
+      refreshOwnedNames();
+    }
+  };
+
+  const editorTarget: ManagedNameDetails | null =
+    editor?.kind === "subname"
+      ? subnameLookup.details
+      : editor?.kind === "topLevel" && label && topLevelTaken
+        ? {
+            fullName: `${label}.bso`,
+            tokenId: tokenIdFor(label),
+            owner: topLevelTaken.owner,
+            expiresAt: topLevelTaken.expiresAt,
+            isSubname: false,
+            record: topLevelTaken.record,
+            resolvedAddress: topLevelTaken.resolvedAddress,
+          }
+        : null;
+
+  const editorDisplayName =
+    editor?.kind === "subname" ? editor.fullName : label ? `${label}.bso` : "";
+
+  const editorTargetStatus: "ready" | "loading" | "error" =
+    editor?.kind === "subname"
+      ? subnameLookup.status
+      : editorTarget
+        ? "ready"
+        : lookup.status === "error"
+          ? "error"
+          : "loading";
+
+  const handleEditorSaved = ({ fullName, block }: { fullName: string; block: bigint }) => {
+    refreshCustomRecords({ fullName, block });
+    if (editor?.kind === "subname") {
+      subnameLookup.refresh({ fullName, block });
+    } else if (label) {
+      refresh({ label, block });
+    }
+  };
 
   return (
     <div className="shell rl-page nm-page">
@@ -116,6 +250,18 @@ export default function NamesApp() {
               ))}
             </div>
             {!REGISTRY && <p className="nm-opening">{t("names.hero.notDeployed")}</p>}
+            <WalletBar
+              wallet={wallet}
+              onWallet={setWallet}
+              onDisconnect={() => setWallet(null)}
+              ownedNames={ownedNames}
+              onRetryOwnedNames={refreshOwnedNames}
+              activeLabel={label}
+              onPickTopLevel={(picked) => changeQuery(picked)}
+              onPickSubname={(fullName) =>
+                setEditor({ kind: "subname", fullName, tab: "bitsocial" })
+              }
+            />
             <NamePlate
               kind={kind}
               query={query}
@@ -127,6 +273,7 @@ export default function NamesApp() {
               opening={opening}
               onRetryOpening={retryOpening}
               nowMs={nowMs}
+              onEdit={() => setEditor({ kind: "topLevel", tab: "bitsocial" })}
             />
           </section>
 
@@ -141,6 +288,9 @@ export default function NamesApp() {
               wallet={wallet}
               onWallet={setWallet}
               onChanged={onChanged}
+              customRecords={customRecords}
+              onRetryCustomRecords={() => refreshCustomRecords()}
+              onEdit={(tab) => setEditor({ kind: "topLevel", tab })}
             />
           </section>
 
@@ -161,6 +311,26 @@ export default function NamesApp() {
           <Footer />
         </div>
       </main>
+
+      <NameEditorDialog
+        open={editor !== null}
+        onOpenChange={(open) => {
+          if (!open) setEditor(null);
+        }}
+        displayName={editorDisplayName}
+        target={editorTarget}
+        targetStatus={editorTargetStatus}
+        onRetryTarget={editor?.kind === "subname" ? () => subnameLookup.refresh() : () => refresh()}
+        initialTab={editor?.tab ?? "bitsocial"}
+        kind={kind}
+        onKindChange={changeKind}
+        wallet={wallet}
+        onWallet={setWallet}
+        customRecords={customRecords}
+        onRetryCustomRecords={() => refreshCustomRecords()}
+        onSaved={handleEditorSaved}
+      />
+
       <BackToTop />
       <SpeedInsights />
     </div>

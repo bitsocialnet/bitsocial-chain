@@ -1,0 +1,54 @@
+import { useCallback, useEffect, useState } from "react";
+import type { Address } from "viem";
+import { type OwnedName, readOwnedNames, REGISTRY } from "@/lib/names/registry";
+
+export type OwnedNamesState =
+  | { status: "idle"; names: OwnedName[] }
+  | { status: "loading"; names: OwnedName[] }
+  | { status: "error"; names: OwnedName[] }
+  | { status: "ready"; names: OwnedName[] };
+
+const EMPTY: OwnedName[] = [];
+
+/** Lists the `.bso` names currently held by the connected wallet account. */
+export function useOwnedNames(account: Address | null) {
+  const [request, setRequest] = useState<{ account: Address | null; id: number }>({
+    account,
+    id: 0,
+  });
+  const [result, setResult] = useState<{ id: number; names?: OwnedName[] } | null>(null);
+
+  if (request.account !== account) {
+    setRequest({ account, id: request.id + 1 });
+  }
+
+  useEffect(() => {
+    const { account: current, id } = request;
+    if (!current || !REGISTRY) return;
+    const controller = new AbortController();
+    readOwnedNames(current, controller.signal).then(
+      (names) => {
+        if (!controller.signal.aborted) setResult({ id, names });
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.warn("Could not read names held by this wallet.", error);
+        setResult({ id });
+      },
+    );
+    return () => controller.abort();
+  }, [request]);
+
+  const refresh = useCallback(() => {
+    setRequest((current) => ({ ...current, id: current.id + 1 }));
+  }, []);
+
+  let state: OwnedNamesState;
+  if (!account || !REGISTRY) state = { status: "idle", names: EMPTY };
+  else if (request.account !== account || result?.id !== request.id)
+    state = { status: "loading", names: EMPTY };
+  else if (!result.names) state = { status: "error", names: EMPTY };
+  else state = { status: "ready", names: result.names };
+
+  return { ownedNames: state, refreshOwnedNames: refresh };
+}
