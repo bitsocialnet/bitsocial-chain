@@ -6,7 +6,7 @@ allowed-tools: Bash(playwright-cli:*), Bash(./site/scripts/pw-session.sh:*)
 
 # Browser verification
 
-Check the affected flow and report observed results. Use the task's existing server URL; the canonical URL is `https://chain.bitsocial.localhost`, but another worktree can have a different route. Verify the route in the current source; Run `corepack yarn start` from `site/`.
+Check the affected flow and report observed results. Use the task's existing server URL; the canonical URL is `https://chain.bitsocial.localhost`, but another worktree can have a different route, so verify the route in the current source. Only an agent that may manage servers starts one, with `corepack yarn start` from `site/`; a delegated browser check never does. Run the commands below from the repository root.
 
 Use Chrome for a small browser change. Add Firefox and WebKit for shared CSS/layout/responsiveness, browser-sensitive behavior or APIs, broad interaction changes, releases, or an explicit user requirement. Include a mobile viewport when affected; resizing checks layout, not touch emulation. Run selected engines sequentially and record which were exercised.
 

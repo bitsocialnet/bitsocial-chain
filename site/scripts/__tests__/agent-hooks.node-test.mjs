@@ -66,18 +66,29 @@ test("read-only, failed, malformed, and irrelevant invocations do no work", (t) 
     undefined,
     null,
     {},
-    { tool_name: "Read", tool_input: { file_path: "file.ts" } },
+    { tool_name: "Read", tool_input: { file_path: "site/file.ts" } },
     {
       tool_name: "exec_command",
-      tool_input: { command: "*** Begin Patch\n*** Add File: file.ts\n*** End Patch" },
+      tool_input: { command: "*** Begin Patch\n*** Add File: site/file.ts\n*** End Patch" },
     },
-    { hook_event_name: "Stop", file_path: "file.ts" },
-    { hook_event_name: "PreToolUse", tool_name: "Edit", tool_input: { file_path: "file.ts" } },
-    { tool_name: "Edit", tool_input: { file_path: "file.ts" }, tool_response: { isError: true } },
-    { tool_name: "Write", tool_input: { file_path: "file.ts" }, tool_response: { success: false } },
-    { tool_name: "apply_patch", tool_input: { command: "echo file.ts" } },
-    { tool_name: "apply_patch", tool_input: { command: "*** Begin Patch\n*** Add File: file.ts" } },
-    { file_path: ["file.ts"] },
+    { hook_event_name: "Stop", file_path: "site/file.ts" },
+    { hook_event_name: "PreToolUse", tool_name: "Edit", tool_input: { file_path: "site/file.ts" } },
+    {
+      tool_name: "Edit",
+      tool_input: { file_path: "site/file.ts" },
+      tool_response: { isError: true },
+    },
+    {
+      tool_name: "Write",
+      tool_input: { file_path: "site/file.ts" },
+      tool_response: { success: false },
+    },
+    { tool_name: "apply_patch", tool_input: { command: "echo site/file.ts" } },
+    {
+      tool_name: "apply_patch",
+      tool_input: { command: "*** Begin Patch\n*** Add File: site/file.ts" },
+    },
+    { file_path: ["site/file.ts"] },
     { file_path: "README.md" },
   ];
   for (const payload of payloads) {
