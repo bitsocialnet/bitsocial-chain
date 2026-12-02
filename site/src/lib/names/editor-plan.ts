@@ -92,13 +92,16 @@ export function buildEditorPlan(
   const customRowErrors: Record<string, CustomRowProblem> = {};
 
   // 1. Primary `bitsocial` text record. Empty string is allowed to clear an existing record.
+  // Another tool may have stored a padded or invalid record. Until the holder edits it, it is
+  // neither rewritten nor allowed to block their other changes; its error still shows.
+  const bitsocialEdited = draft.bitsocial !== snapshot.bitsocial;
   const nextBitsocial = draft.bitsocial.trim();
   let bitsocialError: EditorPlan["bitsocialError"] = null;
   if (nextBitsocial !== "") {
     const parsed = parseBitsocialRecord(nextBitsocial);
     if (!parsed.ok) bitsocialError = parsed.reason;
   }
-  if (!bitsocialError && nextBitsocial !== snapshot.bitsocial) {
+  if (bitsocialEdited && !bitsocialError && nextBitsocial !== snapshot.bitsocial) {
     changes.push({
       id: `text:${RECORD_KEY}`,
       kind: "bitsocial",
@@ -114,8 +117,13 @@ export function buildEditorPlan(
   const draftCustomMap = new Map<string, string>();
 
   for (const row of draft.customRows) {
-    const key = row.key.trim();
-    const value = row.value.trim();
+    // A loaded record keeps its stored key, and its stored value until edited, so padding written
+    // by another tool does not turn into a rewrite during an unrelated save.
+    const key = row.originalKey ?? row.key.trim();
+    const value =
+      row.originalKey !== null && row.value === initialCustomMap.get(row.originalKey)
+        ? row.value
+        : row.value.trim();
 
     // A brand-new blank row is ignored rather than treated as an error, until the user types into it.
     if (row.originalKey === null && key === "" && value === "") continue;
@@ -172,7 +180,8 @@ export function buildEditorPlan(
   const beforeEth = explicitEthAddress(snapshot.owner, snapshot.resolvedAddress);
   const rawEth = draft.ethAddress.trim();
   let ethAddressError = false;
-  if (rawEth === "") {
+  // `setAddr` with the zero address clears the override, so typing it means the same as blank.
+  if (rawEth === "" || (isAddress(rawEth) && isAddressEqual(rawEth, zeroAddress))) {
     if (beforeEth !== null) {
       changes.push({
         id: "addr:eth",
@@ -210,7 +219,9 @@ export function buildEditorPlan(
   }
 
   const hasErrors =
-    bitsocialError !== null || ethAddressError || Object.keys(customRowErrors).length > 0;
+    (bitsocialEdited && bitsocialError !== null) ||
+    ethAddressError ||
+    Object.keys(customRowErrors).length > 0;
 
   return {
     bitsocialError,

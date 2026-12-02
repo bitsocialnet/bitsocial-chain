@@ -224,3 +224,52 @@ test("extractBlockscoutNextUniqueToken preserves 256-bit token IDs without float
   assert.equal(extractBlockscoutNextUniqueToken(raw), tokenId);
   assert.equal(extractBlockscoutNextUniqueToken(`{"items":[],"next_page_params":null}`), null);
 });
+
+test("buildEditorPlan leaves untouched records written by other tools alone", () => {
+  const snapshot = {
+    owner: OWNER,
+    bitsocial: "legacy-value",
+    resolvedAddress: OWNER,
+    customRecords: [{ key: " url ", value: "https://example.com " }],
+  };
+  const draft = createEditorDraft(snapshot);
+  draft.ethAddress = OTHER;
+  const plan = buildEditorPlan(snapshot, draft);
+  // The invalid record still shows its error, but only the edited address is planned or blocked.
+  assert.equal(plan.bitsocialError, "invalidKey");
+  assert.equal(plan.hasErrors, false);
+  assert.deepEqual(plan.changes, [
+    { id: "addr:eth", kind: "addr", before: null, after: OTHER, callAddress: OTHER },
+  ]);
+
+  // Editing the invalid record into another invalid value blocks the save.
+  draft.bitsocial = "still-legacy";
+  assert.equal(buildEditorPlan(snapshot, draft).hasErrors, true);
+
+  // Editing a padded value writes the trimmed one under the stored key.
+  const edited = createEditorDraft(snapshot);
+  edited.customRows[0].value = " https://example.org ";
+  assert.deepEqual(buildEditorPlan(snapshot, edited).changes, [
+    {
+      id: "text: url ",
+      kind: "text",
+      key: " url ",
+      before: "https://example.com ",
+      after: "https://example.org",
+    },
+  ]);
+});
+
+test("buildEditorPlan treats the zero address like a blank ETH address", () => {
+  const customSnapshot = { owner: OWNER, bitsocial: "", resolvedAddress: OTHER, customRecords: [] };
+  const draft = createEditorDraft(customSnapshot);
+  draft.ethAddress = ZERO;
+  assert.deepEqual(buildEditorPlan(customSnapshot, draft).changes, [
+    { id: "addr:eth", kind: "addr", before: OTHER, after: null, callAddress: ZERO },
+  ]);
+
+  const defaultSnapshot = { ...customSnapshot, resolvedAddress: OWNER };
+  const noop = createEditorDraft(defaultSnapshot);
+  noop.ethAddress = ZERO;
+  assert.deepEqual(buildEditorPlan(defaultSnapshot, noop).changes, []);
+});
