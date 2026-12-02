@@ -10,7 +10,7 @@ Research snapshot, 2026-11-30. Trigger: Vitalik Buterin's post [*How I would do 
 - **The model.** Small, opinionated creator collectives that have no token, in the mold of Protocol Guild, vote members in and out. Anyone can launch a creator coin. When a collective admits a creator, part of the collective's revenue burns that creator's coin. Speculators make money by predicting which creators the collectives will admit, and the final call stays with good creators rather than with the market.
 - **Why it fits.** Value comes from outside revenue and is burned when it is paid, as rounds 2 and 4 already require. It does not come from speculation feeding on itself, which round 7 rejected in The Standard Reserve. It also answers "who decides" without making the protocol a judge. The collective is a named participant spending its own revenue, not an oracle in the token's trust path.
 - **What it is missing.** A revenue source: the model assumes Substack-style paid reading, and Bitsocial content is public by design. It also needs a way to keep collective revenue from pooling into a treasury (round 4), an answer to front-running by members who know votes early, a rule on whether coin creation is open or gated (round 3), and legal review (question 6).
-- **Recommendation.** No build. Treat this as the candidate starting point for a creator-token template, after community-token template v1. The curation half can be tested now without a chain or a token: a creator collective as a Bitsocial community with member-gated posting and tips. If no collective earns revenue, the token half has nothing to burn.
+- **Recommendation.** No build. Treat this as the candidate starting point for a creator-token template, after community-token template v1. The curation half can be tested now without Bitsocial Chain or a creator token, using contracts on an existing EVM chain: a creator collective as a Bitsocial community with member-gated posting and a fee on tips. If no collective earns revenue, the token half has nothing to burn.
 
 ---
 
@@ -52,7 +52,7 @@ The rule exists so that no protocol trust path depends on discretion. This model
 
 **A revenue source.** Substack's revenue comes from paid reading. Bitsocial posts are public by design, and any client or AI can read all of them, so there is no paywall to sell. Without revenue the burn is zero, and creator coins fall back into the speculation Buterin criticizes. Candidate sources, none of them tested for this:
 
-- tips to a collective's posts, through [tipping-challenge](https://github.com/bitsocialnet/tipping-challenge), which already verifies ERC-20, ERC-721 and native-coin tips. This interacts with tip coupling (question 15).
+- the community fee on tips to members' posts, through [tipping-challenge](https://github.com/bitsocialnet/tipping-challenge), which already verifies ERC-20, ERC-721 and native-coin tips. The tip itself goes from wallet to wallet to the post's author, so only the fee is the collective's. This interacts with tip coupling (question 15).
 - community ad revenue, the source the chain narrative already burns at settlement.
 - paid rights to reply or post in the collective, on the [mintpass](https://github.com/bitsocialnet/mintpass) pass pattern. This sells participation, not reading.
 - sponsorships and patronage, which happen off-chain and would only show up as settled payments.
@@ -69,13 +69,13 @@ This is the blocking question. A creator-token template should not be designed b
 
 **Legal shape.** A coin burned from a group's revenue because of that group's decisions looks like an expectation of profit from the efforts of others. It needs the same review as the community-token design (question 6), and probably a stricter one, because the token is tied to a person.
 
-## 4. What can be tested without the chain
+## 4. What can be tested without Bitsocial Chain
 
-The curation half needs no token and no chain, and it is the half Buterin says matters:
+The curation half needs no creator token and no Bitsocial Chain, and it is the half Buterin says matters. It does need an existing EVM chain, which holds the membership contract, the votes and the tips:
 
 - **The collective as a community.** A Bitsocial community whose posting is limited to members, using [evm-contract-challenge](https://github.com/bitsocialnet/evm-contract-challenge) to read an `isMember` call on a membership contract, or a soulbound pass as 5chan Pass does. Anyone can read and reply in a linked open community.
 - **Membership votes.** A small contract where members vote members in and out. Secret ballots can wait.
-- **Revenue.** Tips through tipping-challenge, so the collective's real revenue is measured on-chain from the first day. Under question 11, that history is also the costly signal a later token template could gate on.
+- **Revenue.** tipping-challenge pays each tip straight to the author of the tipped post, so tips measure what members earn, not what the collective earns. The collective's revenue is the community fee that tipping-challenge charges on top of each tip and sends to `tipping/v1/feeRecipient`. The test sets that fee and measures it on-chain from the first day. For the test the recipient can be a plain address. In a token design it has to be a contract that pays the fee out by the formula fixed at creation, or it becomes the pool section 2 warns about. Under question 11, that fee history is also the costly signal a later token template could gate on.
 
 If a collective like this curates well and earns revenue, the token half has something to burn and real data to design against. If it does not, the token half would not have saved it.
 
