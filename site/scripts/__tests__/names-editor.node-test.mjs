@@ -11,7 +11,7 @@ const { outputFiles } = await build({
     contents: `
       export * from "./key-address.ts";
       export * from "./editor-plan.ts";
-      export { extractBlockscoutNextUniqueToken } from "./registry.ts";
+      export { extractBlockscoutNextUniqueToken, GRACE_PERIOD, ownedNameFrom } from "./registry.ts";
     `,
     resolveDir: path.join(repoRoot, "src/lib/names"),
     loader: "ts",
@@ -28,7 +28,9 @@ const {
   buildEditorPlan,
   createEditorDraft,
   extractBlockscoutNextUniqueToken,
+  GRACE_PERIOD,
   isKeyAddress,
+  ownedNameFrom,
   parseBitsocialRecord,
 } = await import(
   `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`
@@ -223,6 +225,53 @@ test("extractBlockscoutNextUniqueToken preserves 256-bit token IDs without float
   const raw = `{"items":[],"next_page_params":{"holder_address_hash":"0x1308","unique_token":${tokenId}}}`;
   assert.equal(extractBlockscoutNextUniqueToken(raw), tokenId);
   assert.equal(extractBlockscoutNextUniqueToken(`{"items":[],"next_page_params":null}`), null);
+});
+
+test("ownedNameFrom lists only names the wallet holds and can still manage or renew", () => {
+  const now = 1_800_000_000;
+  const topLevel = {
+    tokenId: 1n,
+    owner: OWNER,
+    holder: OWNER,
+    label: "pkcjs",
+    parent: 0n,
+    expiresAt: now + 100,
+    fullName: "pkcjs.bso",
+    resolved: OWNER,
+    now,
+  };
+  assert.deepEqual(ownedNameFrom(topLevel), {
+    tokenId: 1n,
+    fullName: "pkcjs.bso",
+    topLevelLabel: "pkcjs",
+    status: "active",
+    expiresAt: now + 100,
+  });
+  // Blockscout can still list a token after it moves: the live holder decides.
+  assert.equal(ownedNameFrom({ ...topLevel, holder: OTHER }), null);
+  // Expired names stay listed (as grace) until the grace period ends, so they can be renewed.
+  const expired = { ...topLevel, expiresAt: now - 100, resolved: ZERO };
+  assert.equal(ownedNameFrom(expired)?.status, "grace");
+  assert.equal(ownedNameFrom({ ...expired, expiresAt: now - GRACE_PERIOD - 1 }), null);
+
+  const subname = {
+    ...topLevel,
+    tokenId: 2n,
+    label: "registry",
+    parent: 3n,
+    expiresAt: 0,
+    fullName: "registry.bitsocialbot.bso",
+  };
+  assert.deepEqual(ownedNameFrom(subname), {
+    tokenId: 2n,
+    fullName: "registry.bitsocialbot.bso",
+    topLevelLabel: null,
+    status: "active",
+    expiresAt: null,
+  });
+  // A subname whose parent expired or was registered again no longer resolves.
+  assert.equal(ownedNameFrom({ ...subname, resolved: ZERO }), null);
+  assert.equal(ownedNameFrom({ ...subname, fullName: "" }), null);
 });
 
 test("buildEditorPlan leaves untouched records written by other tools alone", () => {

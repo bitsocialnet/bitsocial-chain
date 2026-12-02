@@ -177,7 +177,7 @@ export default function NamesApp() {
     refresh(after);
     if (after) {
       refreshCustomRecords({ fullName: `${after.label}.bso`, block: after.block });
-      refreshOwnedNames();
+      refreshOwnedNames(tokenIdFor(after.label));
     }
   };
 
@@ -255,7 +255,7 @@ export default function NamesApp() {
               onWallet={setWallet}
               onDisconnect={() => setWallet(null)}
               ownedNames={ownedNames}
-              onRetryOwnedNames={refreshOwnedNames}
+              onRetryOwnedNames={() => refreshOwnedNames()}
               activeLabel={label}
               onPickTopLevel={(picked) => changeQuery(picked)}
               onPickSubname={(fullName) =>

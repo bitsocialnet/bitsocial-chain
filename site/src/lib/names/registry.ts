@@ -1,6 +1,8 @@
 import {
   type Address,
+  BaseError,
   type Chain,
+  ContractFunctionRevertedError,
   createPublicClient,
   decodeEventLog,
   defineChain,
@@ -53,16 +55,26 @@ export const REGISTRY = devRegistry
   ? { address: devRegistry as Address, fromBlock: BigInt(env.VITE_NAMES_FROM_BLOCK ?? 0) }
   : DEPLOYED_REGISTRY;
 
-export const publicClient = createPublicClient({
-  chain: NAMES_CHAIN,
-  transport: devRpcUrl
-    ? http(devRpcUrl)
-    : fallback([
-        http("https://ethereum-rpc.publicnode.com"),
-        http("https://eth.drpc.org"),
-        http("https://eth.llamarpc.com"),
-      ]),
-});
+const transport = devRpcUrl
+  ? http(devRpcUrl)
+  : fallback([
+      http("https://ethereum-rpc.publicnode.com"),
+      http("https://eth.drpc.org"),
+      http("https://eth.llamarpc.com"),
+    ]);
+
+export const publicClient = createPublicClient({ chain: NAMES_CHAIN, transport });
+
+// Listing a wallet's names reads four values per name. Where the chain has Multicall3 (mainnet),
+// those reads go out in a few batched calls instead of one request each; a local test chain may
+// not have it deployed.
+const ownedNamesClient = NAMES_CHAIN.contracts?.multicall3
+  ? createPublicClient({
+      chain: NAMES_CHAIN,
+      transport,
+      batch: { multicall: { batchSize: 16_384 } },
+    })
+  : publicClient;
 
 /** The upstream NameNFT functions and events the page uses, plus the fork's opening gate (BSIP-13). */
 export const REGISTRY_ABI = parseAbi([
@@ -349,7 +361,7 @@ export async function lookupSubname(
 
 type BlockscoutLog = {
   data: Hex;
-  topics: (Hex | null)[];
+  topics?: (Hex | null)[] | null;
 };
 
 type BlockscoutLogsResponse = {
@@ -358,21 +370,8 @@ type BlockscoutLogsResponse = {
   result?: BlockscoutLog[] | string;
 };
 
-type BlockscoutNftAttribute = {
-  trait_type?: string;
-  value?: string | number;
-};
-
-type BlockscoutNftInstance = {
-  id: string;
-  metadata?: {
-    name?: string;
-    attributes?: BlockscoutNftAttribute[];
-  } | null;
-};
-
 type BlockscoutNftPage = {
-  items?: BlockscoutNftInstance[];
+  items?: { id?: string }[];
   next_page_params?: Record<string, unknown> | null;
 };
 
@@ -413,7 +412,7 @@ async function discoverTextKeysViaBlockscout(
 
   const keys = new Set<string>();
   for (const entry of payload.result) {
-    const topics = entry.topics.filter((topic): topic is Hex => typeof topic === "string");
+    const topics = (entry.topics ?? []).filter((topic): topic is Hex => typeof topic === "string");
     if (topics.length === 0) continue;
     try {
       const decoded = decodeEventLog({
@@ -491,74 +490,106 @@ export async function readCustomTextRecords(
   return entries;
 }
 
-async function inspectOwnedTokenOnChain(
+/**
+ * The listing for a token `owner` holds, from its on-chain reads, or null when it is not a name
+ * `owner` can manage or renew: held by someone else, gone, a top-level name past its grace period,
+ * or a subname that no longer resolves because its parent expired or was registered again.
+ */
+export function ownedNameFrom(token: {
+  tokenId: bigint;
+  owner: Address;
+  holder: Address;
+  label: string;
+  parent: bigint;
+  expiresAt: number;
+  fullName: string;
+  resolved: Address;
+  now: number;
+}): OwnedName | null {
+  const { tokenId, label, fullName, expiresAt, now } = token;
+  if (!isAddressEqual(token.holder, token.owner) || !label || !fullName) return null;
+  if (token.parent !== 0n) {
+    if (token.resolved === zeroAddress) return null;
+    return { tokenId, fullName, topLevelLabel: null, status: "active", expiresAt: null };
+  }
+  if (now > expiresAt + GRACE_PERIOD) return null;
+  return {
+    tokenId,
+    fullName,
+    topLevelLabel: label,
+    status: now > expiresAt ? "grace" : "active",
+    expiresAt,
+  };
+}
+
+async function inspectOwnedToken(
   registry: { address: Address },
   owner: Address,
   tokenId: bigint,
   blockNumber: bigint,
   now: number,
-): Promise<{ owned: boolean; item: OwnedName | null }> {
+): Promise<OwnedName | null> {
   const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber } as const;
   try {
-    const [currentOwner, record, fullName] = await Promise.all([
-      publicClient.readContract({ ...read, functionName: "ownerOf", args: [tokenId] }),
-      publicClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
-      publicClient.readContract({ ...read, functionName: "getFullName", args: [tokenId] }),
+    const [holder, [label, parent, expiresAt], fullName, resolved] = await Promise.all([
+      ownedNamesClient.readContract({ ...read, functionName: "ownerOf", args: [tokenId] }),
+      ownedNamesClient.readContract({ ...read, functionName: "records", args: [tokenId] }),
+      ownedNamesClient.readContract({ ...read, functionName: "getFullName", args: [tokenId] }),
+      ownedNamesClient.readContract({ ...read, functionName: "resolve", args: [tokenId] }),
     ]);
-    if (!isAddressEqual(currentOwner, owner)) return { owned: false, item: null };
-    const [storedLabel, parent, expiresAtRaw] = record;
-    if (!storedLabel || !fullName) return { owned: true, item: null };
-
-    if (parent === 0n) {
-      const expiresAt = Number(expiresAtRaw);
-      if (now > expiresAt + GRACE_PERIOD) return { owned: true, item: null };
-      return {
-        owned: true,
-        item: {
-          tokenId,
-          fullName,
-          topLevelLabel: storedLabel,
-          status: now > expiresAt ? "grace" : "active",
-          expiresAt,
-        },
-      };
-    }
-
-    const resolved = await publicClient.readContract({
-      ...read,
-      functionName: "resolve",
-      args: [tokenId],
+    return ownedNameFrom({
+      tokenId,
+      owner,
+      holder,
+      label,
+      parent,
+      expiresAt: Number(expiresAt),
+      fullName,
+      resolved,
+      now,
     });
-    if (resolved === zeroAddress) return { owned: true, item: null };
-    return {
-      owned: true,
-      item: {
-        tokenId,
-        fullName,
-        topLevelLabel: null,
-        status: "active",
-        expiresAt: null,
-      },
-    };
-  } catch {
-    return { owned: false, item: null };
+  } catch (error) {
+    // `ownerOf` reverts for a burned or never-minted token. Any other failure is a read that did
+    // not happen, which must not pass for "not held": it fails the list so the visitor can retry.
+    if (
+      error instanceof BaseError &&
+      error.walk((e) => e instanceof ContractFunctionRevertedError)
+    ) {
+      return null;
+    }
+    throw error;
   }
 }
 
-function sortOwnedNames(items: OwnedName[]): OwnedName[] {
-  return items.sort((a, b) => {
-    if (a.topLevelLabel !== null && b.topLevelLabel === null) return -1;
-    if (a.topLevelLabel === null && b.topLevelLabel !== null) return 1;
-    return a.fullName.localeCompare(b.fullName);
-  });
+/** Checks each candidate token on chain at one block and lists the ones `owner` holds. */
+async function inspectOwnedTokens(
+  registry: { address: Address },
+  owner: Address,
+  tokenIds: bigint[],
+): Promise<OwnedName[]> {
+  if (tokenIds.length === 0) return [];
+  const block = await publicClient.getBlock();
+  const checked = await Promise.all(
+    tokenIds.map((tokenId) =>
+      inspectOwnedToken(registry, owner, tokenId, block.number, Number(block.timestamp)),
+    ),
+  );
+  return checked
+    .filter((item): item is OwnedName => item !== null)
+    .sort((a, b) => {
+      if (a.topLevelLabel !== null && b.topLevelLabel === null) return -1;
+      if (a.topLevelLabel === null && b.topLevelLabel !== null) return 1;
+      return a.fullName.localeCompare(b.fullName);
+    });
 }
 
-async function readOwnedNamesViaBlockscout(
+async function ownedTokenIdsViaBlockscout(
   registry: { address: Address },
   owner: Address,
   signal?: AbortSignal,
-): Promise<OwnedName[]> {
-  const instances: BlockscoutNftInstance[] = [];
+): Promise<bigint[]> {
+  const ids: bigint[] = [];
+  const seen = new Set<string>();
   let nextUniqueToken: string | null = null;
 
   for (let page = 0; page < MAX_BLOCKSCOUT_PAGES; page++) {
@@ -570,101 +601,45 @@ async function readOwnedNamesViaBlockscout(
     if (!response.ok) throw new Error(`Blockscout NFT instances returned ${response.status}.`);
     const raw = await response.text();
     const data = JSON.parse(raw) as BlockscoutNftPage;
-    if (Array.isArray(data.items)) instances.push(...data.items);
+    for (const item of data.items ?? []) {
+      if (!item.id || seen.has(item.id)) continue;
+      seen.add(item.id);
+      ids.push(BigInt(item.id));
+    }
     if (!data.next_page_params) break;
     nextUniqueToken = extractBlockscoutNextUniqueToken(raw);
     if (!nextUniqueToken) break;
   }
-
-  if (instances.length === 0) return [];
-
-  const now = Math.floor(Date.now() / 1000);
-  const found: OwnedName[] = [];
-  const unresolvedIds: bigint[] = [];
-  const seen = new Set<string>();
-
-  for (const instance of instances) {
-    if (!instance.id || seen.has(instance.id)) continue;
-    seen.add(instance.id);
-    const tokenId = BigInt(instance.id);
-    const metaName = instance.metadata?.name;
-
-    // Freshly minted tokens (metadata not indexed yet) or "[Expired]"/"[Invalid]" tokens are
-    // checked live on chain so grace-period names keep their real label.
-    if (!metaName || metaName.startsWith("[") || !metaName.endsWith(".bso")) {
-      unresolvedIds.push(tokenId);
-      continue;
-    }
-
-    const attrs = instance.metadata?.attributes ?? [];
-    const isSubdomain =
-      attrs.some((a) => a.trait_type === "Type" && a.value === "Subdomain") ||
-      metaName.slice(0, -4).includes(".");
-
-    if (isSubdomain) {
-      found.push({
-        tokenId,
-        fullName: metaName,
-        topLevelLabel: null,
-        status: "active",
-        expiresAt: null,
-      });
-      continue;
-    }
-
-    const expiresAttr = attrs.find((a) => a.trait_type === "Expires");
-    const expiresAt = expiresAttr !== undefined ? Number(expiresAttr.value) : NaN;
-    if (!Number.isFinite(expiresAt) || expiresAt <= 0) {
-      unresolvedIds.push(tokenId);
-      continue;
-    }
-    if (now > expiresAt + GRACE_PERIOD) continue;
-
-    found.push({
-      tokenId,
-      fullName: metaName,
-      topLevelLabel: metaName.slice(0, -4),
-      status: now > expiresAt ? "grace" : "active",
-      expiresAt,
-    });
-  }
-
-  if (unresolvedIds.length > 0) {
-    signal?.throwIfAborted();
-    const head = await publicClient.getBlockNumber();
-    const block = await publicClient.getBlock({ blockNumber: head });
-    const checked = await Promise.all(
-      unresolvedIds.map((tokenId) =>
-        inspectOwnedTokenOnChain(registry, owner, tokenId, head, Number(block.timestamp)),
-      ),
-    );
-    for (const entry of checked) {
-      if (entry.owned && entry.item) found.push(entry.item);
-    }
-  }
-
-  return sortOwnedNames(found);
+  return ids;
 }
 
 /**
- * Names held by `owner`. On Ethereum mainnet, queries Blockscout's public NFT instances API (public
- * RPCs restrict archive/wide-range `eth_getLogs`) with exact 256-bit token pagination and falls
- * back to live on-chain reads for any unindexed or expired/grace metadata. On local dev chains,
- * reads `Transfer` events directly from the node.
+ * Names held by `owner`. On Ethereum mainnet, Blockscout's public NFT instances API (public RPCs
+ * restrict archive/wide-range `eth_getLogs`) lists the candidate tokens, with exact 256-bit token
+ * pagination; on local dev chains, the node's `Transfer` events do. `alsoCheck` adds tokens this
+ * tab just registered, which Blockscout may not have indexed yet. Every candidate is then checked
+ * on chain, since Blockscout's metadata goes stale after a renewal or a parent's expiry.
  */
-export async function readOwnedNames(owner: Address, signal?: AbortSignal): Promise<OwnedName[]> {
+export async function readOwnedNames(
+  owner: Address,
+  signal?: AbortSignal,
+  alsoCheck: readonly bigint[] = [],
+): Promise<OwnedName[]> {
   const registry = requireRegistry();
+  const withRecent = (ids: bigint[]) => [...new Set([...ids, ...alsoCheck])];
 
   if (NAMES_CHAIN.id === mainnet.id) {
-    return readOwnedNamesViaBlockscout(registry, owner, signal);
+    const ids = await ownedTokenIdsViaBlockscout(registry, owner, signal);
+    signal?.throwIfAborted();
+    return inspectOwnedTokens(registry, owner, withRecent(ids));
   }
 
-  const head = await publicClient.getBlockNumber();
-  const read = { address: registry.address, abi: REGISTRY_ABI, blockNumber: head } as const;
-  const [balance, block] = await Promise.all([
-    publicClient.readContract({ ...read, functionName: "balanceOf", args: [owner] }),
-    publicClient.getBlock({ blockNumber: head }),
-  ]);
+  const balance = await publicClient.readContract({
+    address: registry.address,
+    abi: REGISTRY_ABI,
+    functionName: "balanceOf",
+    args: [owner],
+  });
   if (balance === 0n) return [];
 
   const logs = await publicClient.getContractEvents({
@@ -673,27 +648,10 @@ export async function readOwnedNames(owner: Address, signal?: AbortSignal): Prom
     eventName: "Transfer",
     args: { to: owner },
     fromBlock: registry.fromBlock,
-    toBlock: head,
   });
-
-  const ids: bigint[] = [];
-  const seen = new Set<bigint>();
-  for (let i = logs.length - 1; i >= 0; i--) {
-    const id = logs[i].args.id;
-    if (id === undefined || seen.has(id)) continue;
-    seen.add(id);
-    ids.push(id);
-  }
-
-  const now = Number(block.timestamp);
-  const checked = await Promise.all(
-    ids.map((tokenId) => inspectOwnedTokenOnChain(registry, owner, tokenId, head, now)),
-  );
-  const found: OwnedName[] = [];
-  for (const entry of checked) {
-    if (entry.owned && entry.item) found.push(entry.item);
-  }
-  return sortOwnedNames(found);
+  const ids = logs.flatMap((log) => (log.args.id === undefined ? [] : [log.args.id]));
+  signal?.throwIfAborted();
+  return inspectOwnedTokens(registry, owner, withRecent(ids));
 }
 
 /**

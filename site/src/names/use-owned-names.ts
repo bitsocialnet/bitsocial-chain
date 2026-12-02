@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Address } from "viem";
 import { type OwnedName, readOwnedNames, REGISTRY } from "@/lib/names/registry";
 
@@ -17,6 +17,9 @@ export function useOwnedNames(account: Address | null) {
     id: 0,
   });
   const [result, setResult] = useState<{ id: number; names?: OwnedName[] } | null>(null);
+  // Tokens this tab registered or changed: Blockscout can list a fresh registration only once it
+  // indexes it, so these are checked on chain alongside its list.
+  const recentTokens = useRef(new Set<bigint>());
 
   if (request.account !== account) {
     setRequest({ account, id: request.id + 1 });
@@ -26,7 +29,7 @@ export function useOwnedNames(account: Address | null) {
     const { account: current, id } = request;
     if (!current || !REGISTRY) return;
     const controller = new AbortController();
-    readOwnedNames(current, controller.signal).then(
+    readOwnedNames(current, controller.signal, [...recentTokens.current]).then(
       (names) => {
         if (!controller.signal.aborted) setResult({ id, names });
       },
@@ -39,7 +42,8 @@ export function useOwnedNames(account: Address | null) {
     return () => controller.abort();
   }, [request]);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback((changedToken?: bigint) => {
+    if (changedToken !== undefined) recentTokens.current.add(changedToken);
     setRequest((current) => ({ ...current, id: current.id + 1 }));
   }, []);
 
