@@ -561,19 +561,38 @@ async function inspectOwnedToken(
   }
 }
 
-/** Checks each candidate token on chain at one block and lists the ones `owner` holds. */
+/**
+ * Checks each candidate token on chain at one block, no older than `minBlock`, and lists the ones
+ * `owner` holds. Like `lookupNameAt`, it waits for a lagging node instead of reading the state from
+ * before the transaction that changed the list.
+ */
 async function inspectOwnedTokens(
   registry: { address: Address },
   owner: Address,
   tokenIds: bigint[],
+  minBlock?: bigint,
 ): Promise<OwnedName[]> {
   if (tokenIds.length === 0) return [];
-  const block = await publicClient.getBlock();
-  const checked = await Promise.all(
-    tokenIds.map((tokenId) =>
-      inspectOwnedToken(registry, owner, tokenId, block.number, Number(block.timestamp)),
-    ),
-  );
+  const resolved = await resolveReadBlock(minBlock);
+  let { tries } = resolved;
+  const inspectAll = async () => {
+    const block = await publicClient.getBlock({ blockNumber: resolved.blockNumber });
+    return Promise.all(
+      tokenIds.map((tokenId) =>
+        inspectOwnedToken(registry, owner, tokenId, block.number, Number(block.timestamp)),
+      ),
+    );
+  };
+  let checked: Awaited<ReturnType<typeof inspectAll>> | undefined;
+  while (!checked) {
+    try {
+      checked = await inspectAll();
+    } catch (error) {
+      if (minBlock === undefined || tries >= CATCH_UP_TRIES) throw error;
+      tries++;
+      await new Promise((resolve) => setTimeout(resolve, CATCH_UP_MS));
+    }
+  }
   return checked
     .filter((item): item is OwnedName => item !== null)
     .sort((a, b) => {
@@ -617,21 +636,22 @@ async function ownedTokenIdsViaBlockscout(
  * Names held by `owner`. On Ethereum mainnet, Blockscout's public NFT instances API (public RPCs
  * restrict archive/wide-range `eth_getLogs`) lists the candidate tokens, with exact 256-bit token
  * pagination; on local dev chains, the node's `Transfer` events do. `alsoCheck` adds tokens this
- * tab just registered, which Blockscout may not have indexed yet. Every candidate is then checked
- * on chain, since Blockscout's metadata goes stale after a renewal or a parent's expiry.
+ * tab just registered, which Blockscout may not have indexed yet, and `minBlock` is the block their
+ * transaction was mined in. Every candidate is then checked on chain, since Blockscout's metadata
+ * goes stale after a renewal or a parent's expiry.
  */
 export async function readOwnedNames(
   owner: Address,
-  signal?: AbortSignal,
-  alsoCheck: readonly bigint[] = [],
+  options: { signal?: AbortSignal; alsoCheck?: readonly bigint[]; minBlock?: bigint } = {},
 ): Promise<OwnedName[]> {
+  const { signal, alsoCheck = [], minBlock } = options;
   const registry = requireRegistry();
   const withRecent = (ids: bigint[]) => [...new Set([...ids, ...alsoCheck])];
 
   if (NAMES_CHAIN.id === mainnet.id) {
     const ids = await ownedTokenIdsViaBlockscout(registry, owner, signal);
     signal?.throwIfAborted();
-    return inspectOwnedTokens(registry, owner, withRecent(ids));
+    return inspectOwnedTokens(registry, owner, withRecent(ids), minBlock);
   }
 
   const balance = await publicClient.readContract({
@@ -651,7 +671,7 @@ export async function readOwnedNames(
   });
   const ids = logs.flatMap((log) => (log.args.id === undefined ? [] : [log.args.id]));
   signal?.throwIfAborted();
-  return inspectOwnedTokens(registry, owner, withRecent(ids));
+  return inspectOwnedTokens(registry, owner, withRecent(ids), minBlock);
 }
 
 /**

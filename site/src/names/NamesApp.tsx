@@ -181,7 +181,7 @@ export default function NamesApp() {
     refresh(after);
     if (after) {
       refreshCustomRecords({ fullName: `${after.label}.bso`, block: after.block });
-      refreshOwnedNames(tokenIdFor(after.label));
+      refreshOwnedNames({ tokenId: tokenIdFor(after.label), block: after.block });
     }
   };
 

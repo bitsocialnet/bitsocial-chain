@@ -18,8 +18,10 @@ export function useOwnedNames(account: Address | null) {
   });
   const [result, setResult] = useState<{ id: number; names?: OwnedName[] } | null>(null);
   // Tokens this tab registered or changed: Blockscout can list a fresh registration only once it
-  // indexes it, so these are checked on chain alongside its list.
+  // indexes it, so these are checked on chain alongside its list, at or after the newest block one
+  // of their transactions was mined in.
   const recentTokens = useRef(new Set<bigint>());
+  const floor = useRef<bigint | undefined>(undefined);
 
   if (request.account !== account) {
     setRequest({ account, id: request.id + 1 });
@@ -29,7 +31,11 @@ export function useOwnedNames(account: Address | null) {
     const { account: current, id } = request;
     if (!current || !REGISTRY) return;
     const controller = new AbortController();
-    readOwnedNames(current, controller.signal, [...recentTokens.current]).then(
+    readOwnedNames(current, {
+      signal: controller.signal,
+      alsoCheck: [...recentTokens.current],
+      minBlock: floor.current,
+    }).then(
       (names) => {
         if (!controller.signal.aborted) setResult({ id, names });
       },
@@ -42,8 +48,13 @@ export function useOwnedNames(account: Address | null) {
     return () => controller.abort();
   }, [request]);
 
-  const refresh = useCallback((changedToken?: bigint) => {
-    if (changedToken !== undefined) recentTokens.current.add(changedToken);
+  const refresh = useCallback((changed?: { tokenId: bigint; block: bigint }) => {
+    if (changed) {
+      recentTokens.current.add(changed.tokenId);
+      if (floor.current === undefined || changed.block > floor.current) {
+        floor.current = changed.block;
+      }
+    }
     setRequest((current) => ({ ...current, id: current.id + 1 }));
   }, []);
 
