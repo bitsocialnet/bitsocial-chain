@@ -16,11 +16,13 @@ const exact = (value, keys) =>
   object(value) && Object.keys(value).every((key) => keys.includes(key));
 const normalize = (value) => value.normalize("NFKC").trim().replace(/\s+/g, " ");
 const sha = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+const reviewJsonLimit = 4 * 1024 * 1024;
+const reviewJson = (value) => JSON.stringify(value, null, 2) + "\n";
 
 export async function readReviewJson(file) {
   const handle = await open(file, constants.O_RDONLY | constants.O_NONBLOCK | constants.O_NOFOLLOW);
   try {
-    const limit = 4 * 1024 * 1024;
+    const limit = reviewJsonLimit;
     const info = await handle.stat();
     if (!info.isFile() || info.size > limit)
       fail("Review input must be a regular JSON file of at most 4 MiB");
@@ -43,7 +45,7 @@ export async function readReviewJson(file) {
 }
 export async function writeReviewJson(file, value) {
   // Do not silently replace an original queue or a completed human review.
-  await writeFile(file, JSON.stringify(value, null, 2) + "\n", { flag: "wx", mode: 0o600 });
+  await writeFile(file, reviewJson(value), { flag: "wx", mode: 0o600 });
 }
 
 export function createReviewQueue({ kind, corpusId, rubric, model = null, items }) {
@@ -142,7 +144,8 @@ export function createReviewQueue({ kind, corpusId, rubric, model = null, items 
     const contentSha256 = reviewHash(content);
     for (const key of [
       `group:${item.group}`,
-      `input:${kind === "translation" ? reviewHash([content.locale, normalize(content.source)]) : contentSha256}`,
+      // The same English source in another locale is the same prompt, so it shares one split.
+      `input:${kind === "translation" ? reviewHash(normalize(content.source)) : contentSha256}`,
     ]) {
       if (splits.has(key) && splits.get(key) !== item.split)
         fail("Identical or related inputs cross frozen splits");
@@ -162,7 +165,12 @@ export function createReviewQueue({ kind, corpusId, rubric, model = null, items 
     rubric: { ...rubric, sha256: reviewHash(rubric) },
     items: rows,
   };
-  return { ...queue, queueSha256: reviewHash(queue) };
+  const handoff = { ...queue, queueSha256: reviewHash(queue) };
+  // Character limits still allow more bytes than readReviewJson accepts, so a completed review
+  // could never be imported. Reject before anyone labels it.
+  if (Buffer.byteLength(reviewJson(handoff)) > reviewJsonLimit)
+    fail("Review queue exceeds the 4 MiB import limit; split it into smaller queues");
+  return handoff;
 }
 
 export function validateReviewQueue(queue) {

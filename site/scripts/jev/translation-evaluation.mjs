@@ -50,10 +50,10 @@ export function validateEvaluationCorpus(input) {
       (unlabeledAudit || !text(pair.review?.reviewer) || pair.review?.labelSource !== "human")
     )
       failure("Independently reviewed labels require per-pair human reviewer metadata");
-    // Contrast variants and identical source prompts cannot straddle calibration/holdout.
+    // Contrast variants and identical English source prompts, in any locale, cannot straddle splits.
     for (const family of [
       `group:${group}`,
-      `source:${digest([pair.locale, typeof pair.source === "string" ? pair.source.normalize("NFKC").trim().replace(/\s+/g, " ") : pair.source])}`,
+      `source:${digest([typeof pair.source === "string" ? pair.source.normalize("NFKC").trim().replace(/\s+/g, " ") : pair.source])}`,
     ]) {
       if (assignments.has(family) && assignments.get(family) !== split)
         failure("Evaluation group or source leaks across splits");
