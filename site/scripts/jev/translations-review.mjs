@@ -32,9 +32,9 @@ export function prepareTranslationReview(items, { corpusId = "translation-blind-
     },
     items,
   });
-  // Import adds provenance to every pair, so a queue under the limit can still produce a corpus
-  // that translations-eval refuses. Size the largest corpus a review can produce: every item
-  // decided with the longer label, by the longest allowed reviewer ID.
+  // Import rejects a corpus over the limit, so reject the queue before anyone reviews it if the
+  // largest corpus a review can produce would not fit: every item decided with the longer label,
+  // by the longest allowed reviewer ID.
   const largest = {
     ...blankReview(queue),
     reviewerId: "x".repeat(80),
@@ -44,12 +44,7 @@ export function prepareTranslationReview(items, { corpusId = "translation-blind-
   largest.labels.forEach((row) => {
     row.label = "flagged";
   });
-  if (
-    !reviewJsonFits(importTranslationReview(queue, { schemaVersion: 1, reviews: [largest] }).corpus)
-  )
-    throw new Error(
-      "Review queue would produce an evaluator corpus over the 4 MiB import limit; split it into smaller queues",
-    );
+  importTranslationReview(queue, { schemaVersion: 1, reviews: [largest] });
   return queue;
 }
 
@@ -90,6 +85,13 @@ export function importTranslationReview(queue, bundle) {
       }
     : null;
   if (corpus) validateEvaluationCorpus(corpus);
+  // Import adds provenance to every pair, so a queue under the limit can still produce a corpus
+  // that translations-eval refuses. Queues saved before the handoff check, or built directly with
+  // createReviewQueue, reach this point unchecked.
+  if (corpus && !reviewJsonFits(corpus))
+    throw new Error(
+      "Review queue would produce an evaluator corpus over the 4 MiB import limit; split it into smaller queues",
+    );
   return { corpus, manifest };
 }
 
@@ -150,7 +152,7 @@ export async function main(argv = process.argv.slice(2)) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
   main().catch(() => {
     console.error(
-      "Review import failed: check queue identity, reviewer fields, labels, and unused output paths. No accuracy result was produced.",
+      "Review import failed: check queue identity, reviewer fields, labels, the 4 MiB corpus limit, and unused output paths. No accuracy result was produced.",
     );
     process.exitCode = 1;
   });
