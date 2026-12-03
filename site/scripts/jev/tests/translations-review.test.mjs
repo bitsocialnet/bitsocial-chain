@@ -10,6 +10,7 @@ import {
 } from "../translations-review.mjs";
 import {
   blankReview,
+  createReviewQueue,
   readReviewJson,
   validateReviewQueue,
   writeReviewJson,
@@ -247,4 +248,42 @@ test("a queue whose reviewed corpus would exceed 4 MiB is rejected before handof
   await writeReviewJson(join(directory, "corpus.json"), corpus);
   const read = await readTranslationJson(join(directory, "corpus.json"));
   assert.equal(validateEvaluationCorpus(read).pairs.length, 75);
+});
+
+test("import refuses an oversized corpus from a queue the handoff check never saw", async (t) => {
+  // createReviewQueue alone, like a queue saved before the handoff check, only limits queue size.
+  const q = createReviewQueue({
+    kind: "translation",
+    corpusId: "translation-blind-v1",
+    rubric: { version: "test-v1", text: "Test rubric", sourceSha256: "a".repeat(64) },
+    items: longItems(75, 9200),
+  });
+  const review = {
+    ...blankReview(q),
+    reviewerId: "test-human",
+    reviewedAt: "2026-12-02",
+    independentOfModelOutput: true,
+  };
+  review.labels.forEach((row) => {
+    row.label = "flagged";
+  });
+  const bundle = { schemaVersion: 1, reviews: [review] };
+  assert.throws(
+    () => importTranslationReview(q, bundle),
+    /evaluator corpus over the 4 MiB import limit/,
+  );
+
+  // The CLI fails before writing either output.
+  const directory = await mkdtemp(join(tmpdir(), "translation-review-import-limit-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const files = { queue: join(directory, "queue.json"), review: join(directory, "review.json") };
+  await writeReviewJson(files.queue, q);
+  await writeReviewJson(files.review, bundle);
+  const out = join(directory, "review");
+  await assert.rejects(
+    main(["--queue", files.queue, "--review", files.review, "--out", out]),
+    /evaluator corpus over the 4 MiB import limit/,
+  );
+  await assert.rejects(access(`${out}.manifest.json`), { code: "ENOENT" });
+  await assert.rejects(access(`${out}.corpus.json`), { code: "ENOENT" });
 });
