@@ -242,7 +242,8 @@
     "confirmationSent": "Kontrollo email-in për të konfirmuar abonimin.",
     "chainError": "Diçka shkoi keq. Provo përsëri, të lutem.",
     "unavailable": "Regjistrimi në buletinin e lajmeve nuk është i disponueshëm përkohësisht.",
-    "privacy": "Pa spam, asnjëherë. Çregjistrohu kur të duash."
+    "privacy": "Pa spam, asnjëherë. Çregjistrohu kur të duash.",
+    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Të lutem, provo përsëri ose përdor një shfletues tjetër."
   },
   "faq": {
     "eyebrow": "Pyetje të shpeshta",

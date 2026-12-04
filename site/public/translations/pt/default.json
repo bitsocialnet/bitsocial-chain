@@ -242,7 +242,8 @@
     "confirmationSent": "Verifique o seu e-mail para confirmar a subscrição.",
     "chainError": "Algo deu errado. Tente novamente.",
     "unavailable": "A inscrição na newsletter está temporariamente indisponível.",
-    "privacy": "Sem spam, nunca. Cancele a inscrição quando quiser."
+    "privacy": "Sem spam, nunca. Cancele a inscrição quando quiser.",
+    "verificationFailed": "Não conseguimos confirmar que esta inscrição veio de uma pessoa. Tente novamente ou use outro navegador."
   },
   "faq": {
     "eyebrow": "FAQ",

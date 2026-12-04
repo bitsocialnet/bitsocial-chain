@@ -242,7 +242,8 @@
     "confirmationSent": "Tingnan ang email mo para kumpirmahin ang subscription mo.",
     "chainError": "May nangyaring mali. Pakisubukang muli.",
     "unavailable": "Pansamantalang hindi available ang pag-sign up sa newsletter.",
-    "privacy": "Walang spam, kailanman. Maaari kang mag-unsubscribe anumang oras."
+    "privacy": "Walang spam, kailanman. Maaari kang mag-unsubscribe anumang oras.",
+    "verificationFailed": "Hindi namin nakumpirma na galing sa isang tao ang signup na ito. Pakisubukang muli, o gumamit ng ibang browser."
   },
   "faq": {
     "eyebrow": "FAQ",

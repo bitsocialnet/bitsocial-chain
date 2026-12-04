@@ -242,7 +242,8 @@
     "confirmationSent": "Periksa email Anda untuk mengonfirmasi langganan Anda.",
     "chainError": "Terjadi kesalahan. Silakan coba lagi.",
     "unavailable": "Pendaftaran newsletter sementara tidak tersedia.",
-    "privacy": "Tak ada spam, selamanya. Berhenti berlangganan kapan saja."
+    "privacy": "Tak ada spam, selamanya. Berhenti berlangganan kapan saja.",
+    "verificationFailed": "Kami tidak dapat memastikan pendaftaran ini berasal dari manusia. Silakan coba lagi, atau coba browser lain."
   },
   "faq": {
     "eyebrow": "FAQ",

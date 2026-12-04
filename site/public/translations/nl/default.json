@@ -242,7 +242,8 @@
     "confirmationSent": "Controleer je e-mail om je aanmelding te bevestigen.",
     "chainError": "Er ging iets mis. Probeer het opnieuw.",
     "unavailable": "Aanmelden voor de nieuwsbrief is tijdelijk niet beschikbaar.",
-    "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven."
+    "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven.",
+    "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser."
   },
   "faq": {
     "eyebrow": "FAQ",

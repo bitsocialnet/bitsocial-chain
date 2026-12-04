@@ -242,7 +242,8 @@
     "confirmationSent": "Consultez votre e-mail pour confirmer votre inscription.",
     "chainError": "Une erreur s’est produite. Veuillez réessayer.",
     "unavailable": "L'inscription à la newsletter est temporairement indisponible.",
-    "privacy": "Jamais de spam. Désabonnez-vous à tout moment."
+    "privacy": "Jamais de spam. Désabonnez-vous à tout moment.",
+    "verificationFailed": "Nous n'avons pas pu confirmer que cette inscription provenait d'une personne. Veuillez réessayer ou utiliser un autre navigateur."
   },
   "faq": {
     "eyebrow": "FAQ",

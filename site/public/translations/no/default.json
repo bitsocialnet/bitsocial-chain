@@ -242,7 +242,8 @@
     "confirmationSent": "Sjekk e-posten din for å bekrefte abonnementet.",
     "chainError": "Noe gikk galt. Prøv igjen.",
     "unavailable": "Påmelding til nyhetsbrevet er midlertidig utilgjengelig.",
-    "privacy": "Ingen spam, aldri. Du kan melde deg av når som helst."
+    "privacy": "Ingen spam, aldri. Du kan melde deg av når som helst.",
+    "verificationFailed": "Vi kunne ikke bekrefte at denne påmeldingen kom fra et menneske. Prøv igjen, eller prøv en annen nettleser."
   },
   "faq": {
     "eyebrow": "FAQ",

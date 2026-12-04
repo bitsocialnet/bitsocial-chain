@@ -242,7 +242,8 @@
     "confirmationSent": "Controlla la tua email per confermare l'iscrizione.",
     "chainError": "Qualcosa è andato storto. Riprova.",
     "unavailable": "L'iscrizione alla newsletter è temporaneamente non disponibile.",
-    "privacy": "Niente spam, mai. Annulla l'iscrizione in qualsiasi momento."
+    "privacy": "Niente spam, mai. Annulla l'iscrizione in qualsiasi momento.",
+    "verificationFailed": "Non siamo riusciti a confermare che questa iscrizione provenga da una persona. Riprova o prova con un altro browser."
   },
   "faq": {
     "eyebrow": "FAQ",

@@ -242,7 +242,8 @@
     "confirmationSent": "Check your email to confirm your subscription.",
     "chainError": "Something went wrong. Please try again.",
     "unavailable": "Newsletter signup is temporarily unavailable.",
-    "privacy": "No spam, ever. Unsubscribe anytime."
+    "privacy": "No spam, ever. Unsubscribe anytime.",
+    "verificationFailed": "We couldn't confirm this signup came from a person. Please try again, or try another browser."
   },
   "faq": {
     "eyebrow": "FAQ",

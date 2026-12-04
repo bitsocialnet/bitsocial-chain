@@ -242,7 +242,8 @@
     "confirmationSent": "Revisa tu correo para confirmar tu suscripción.",
     "chainError": "Algo salió mal. Inténtalo de nuevo.",
     "unavailable": "El registro al boletín no está disponible temporalmente.",
-    "privacy": "Nunca enviamos spam. Puedes darte de baja en cualquier momento."
+    "privacy": "Nunca enviamos spam. Puedes darte de baja en cualquier momento.",
+    "verificationFailed": "No pudimos confirmar que este registro viniera de una persona. Inténtalo de nuevo o prueba con otro navegador."
   },
   "faq": {
     "eyebrow": "FAQ",

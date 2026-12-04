@@ -242,7 +242,8 @@
     "confirmationSent": "Kolla din e-post för att bekräfta prenumerationen.",
     "chainError": "Något gick fel. Försök igen.",
     "unavailable": "Nyhetsbrevsprenumeration är tillfälligt otillgänglig.",
-    "privacy": "Ingen skräppost, någonsin. Avsluta prenumerationen när som helst."
+    "privacy": "Ingen skräppost, någonsin. Avsluta prenumerationen när som helst.",
+    "verificationFailed": "Vi kunde inte bekräfta att den här anmälan kom från en person. Försök igen, eller prova en annan webbläsare."
   },
   "faq": {
     "eyebrow": "FAQ",

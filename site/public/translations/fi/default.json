@@ -242,7 +242,8 @@
     "confirmationSent": "Tarkista sähköpostisi vahvistaaksesi tilauksesi.",
     "chainError": "Jokin meni pieleen. Yritä uudelleen.",
     "unavailable": "Uutiskirjeen tilaus ei ole tilapäisesti käytettävissä.",
-    "privacy": "Ei koskaan roskapostia. Voit perua tilauksen milloin tahansa."
+    "privacy": "Ei koskaan roskapostia. Voit perua tilauksen milloin tahansa.",
+    "verificationFailed": "Emme pystyneet varmistamaan, että tämä tilaus tuli ihmiseltä. Yritä uudelleen tai kokeile toista selainta."
   },
   "faq": {
     "eyebrow": "UKK",

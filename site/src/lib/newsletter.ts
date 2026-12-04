@@ -20,7 +20,15 @@ export class NewsletterConfigurationError extends Error {
   }
 }
 
+export class NewsletterVerificationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NewsletterVerificationError";
+  }
+}
+
 type ListmonkSubscribeResponse = {
+  code?: string;
   data?: boolean;
   message?: string;
 };
@@ -35,7 +43,14 @@ async function parseSubscribeResponse(
   }
 }
 
-export async function subscribeToNewsletter(email: string) {
+type NewsletterSubscribeOptions = {
+  turnstileToken?: string;
+};
+
+export async function subscribeToNewsletter(
+  email: string,
+  options: NewsletterSubscribeOptions = {},
+) {
   if (!isNewsletterConfigured) {
     throw new NewsletterConfigurationError();
   }
@@ -48,11 +63,17 @@ export async function subscribeToNewsletter(email: string) {
     body: JSON.stringify({
       email,
       list_uuids: newsletterListUuids,
+      ...(options.turnstileToken ? { turnstile_token: options.turnstileToken } : {}),
     }),
   });
 
   const payload = await parseSubscribeResponse(response);
 
+  if (payload?.code === "turnstile_failed") {
+    throw new NewsletterVerificationError(
+      payload.message ?? "Newsletter signup verification failed.",
+    );
+  }
   if (!response.ok || payload?.data === false) {
     throw new Error(payload?.message ?? "Newsletter signup failed.");
   }

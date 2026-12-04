@@ -242,7 +242,8 @@
     "confirmationSent": "Kiểm tra email để xác nhận đăng ký của bạn.",
     "chainError": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "unavailable": "Đăng ký nhận bản tin tạm thời không khả dụng.",
-    "privacy": "Không bao giờ có spam. Bạn có thể hủy đăng ký bất cứ lúc nào."
+    "privacy": "Không bao giờ có spam. Bạn có thể hủy đăng ký bất cứ lúc nào.",
+    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác."
   },
   "faq": {
     "eyebrow": "Câu hỏi thường gặp",

@@ -242,7 +242,8 @@
     "confirmationSent": "Sprawdź swoją skrzynkę e-mail, aby potwierdzić subskrypcję.",
     "chainError": "Coś poszło nie tak. Spróbuj ponownie.",
     "unavailable": "Zapisanie się do newslettera jest tymczasowo niedostępne.",
-    "privacy": "Nigdy spamu. Możesz zrezygnować w dowolnym momencie."
+    "privacy": "Nigdy spamu. Możesz zrezygnować w dowolnym momencie.",
+    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki."
   },
   "faq": {
     "eyebrow": "Najczęstsze pytania",
