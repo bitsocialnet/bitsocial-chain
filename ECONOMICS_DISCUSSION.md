@@ -1,6 +1,6 @@
 # Economics Discussion — Burn, Liquidity, and the Stage 2 Constraint
 
-**Status: open design discussion, not a spec.** Nothing here is normative or committed. Companion to [DESIGN.md](DESIGN.md) (architecture reasoning) and [POC_LIMITATIONS.md](POC_LIMITATIONS.md), which both defer economics to future work. This document captures a recurring design debate so it survives outside chat logs. Last updated 2026-11-17.
+**Status: open design discussion, not a spec.** Nothing here is normative or committed. Companion to [DESIGN.md](DESIGN.md) (architecture reasoning) and [POC_LIMITATIONS.md](POC_LIMITATIONS.md), which both defer economics to future work. This document captures a recurring design debate so it survives outside chat logs. Last updated 2026-11-30.
 
 ## Where this stands
 
@@ -260,6 +260,7 @@ Added after round 7:
 Added November 2026:
 
 21. **Name fees and the fee switch**: the interim `.bso` registry on Ethereum mainnet ([BSIP-13](https://bsips.bitsocial.net/bsip-13)) charges in ETH and sends fees to a multisig that funds the maintainers. The stated intent is that this ends when `.bso` moves to Bitsocial Chain: name fees there are burned, or buy back and burn BSO by contract. Under "burn is the default sink", fees charged in BSO are simply burned and need no buyback. A buyback only arises if the chain registry charges in another asset, and it then needs a swap with no operator, external oracle, or pooled balance in the path. Open: the fee asset, whether any share goes to chain security like gas fees (question 2), and the prices themselves.
+22. **Creator tokens**: the tokenization order puts creators after communities, and nothing here designs them yet. [RESEARCH_CREATOR_TOKENS.md](RESEARCH_CREATOR_TOKENS.md) records Vitalik Buterin's model as a candidate starting point: collectives that have no token vote creators in and out, and admission routes collective revenue into burning the creator's coin. The protocol stays judge-free because the judgment is a named participant's spending decision. Open: a revenue source for public content, open versus gated coin creation (question 11), front-running by members, and legal shape (question 6).
 
 ## References
 
