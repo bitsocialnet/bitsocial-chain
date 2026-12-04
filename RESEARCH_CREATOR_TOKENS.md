@@ -32,7 +32,7 @@ Taken against the "Settled" list in ECONOMICS_DISCUSSION.md:
 | Constraint | Fit |
 | --- | --- |
 | Burn is the default sink | Yes. Admission routes revenue into burning the creator coin. |
-| No treasury in the value path | Partial. The collective's revenue is a pool until it is spent. See section 3. |
+| No treasury in the value path | Partial. The collective's revenue is a pool until it is spent. See "Keep the discretion binary" below. |
 | Monetary rules freeze per token | Yes. A creator coin's supply and burn rules can be fixed at deployment. Only admission is discretionary, and admission is not a token parameter. |
 | No mechanism that needs a judge | The judge sits outside the protocol. See below. |
 | BSO is the common routing asset | Yes. Burn purchases buy the creator coin through its BSO pair, so every admission becomes BSO flow. |
