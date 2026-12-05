@@ -184,7 +184,7 @@ export default function Footer() {
             </a>
             <span className="text-border/50">&bull;</span>
             <a
-              href="https://bitsocialforge.com"
+              href="https://bitsocial.net/about"
               target="_blank"
               rel="noopener noreferrer"
               dir="ltr"
