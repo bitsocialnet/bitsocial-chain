@@ -190,7 +190,7 @@ export default function Footer() {
               dir="ltr"
               className="touch-target inline-flex items-center transition-colors hover:text-foreground"
             >
-              &copy; {new Date().getFullYear()} Bitsocial Forge, Inc.
+              &copy; {new Date().getFullYear()} Bitsocial contributors
             </a>
           </div>
         </div>
