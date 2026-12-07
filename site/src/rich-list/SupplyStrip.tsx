@@ -22,7 +22,7 @@ const HOLDER_FILLS: Record<string, string> = {
 };
 const SMALLER_HOLDER_FILL = "rl-fill-holder-rest";
 
-/** The whole 210M supply as one bar: linked holders, the team, the pool, then everyone else. */
+/** The whole 210M supply as one bar: the team, linked holders, the pool, then everyone else. */
 export default function SupplyStrip() {
   const { t } = useTranslation();
   const format = useFormatters();
@@ -40,6 +40,13 @@ export default function SupplyStrip() {
     entityRows.filter((row) => row.entity.kind === kind).reduce((sum, row) => sum + row.balance, 0);
 
   const labelled: Segment[] = [
+    {
+      key: "team",
+      label: t("richList.strip.team"),
+      share: shareOfSupply(balanceOf("team")),
+      fill: "rl-fill-team",
+      href: "#team",
+    },
     ...ownHue.map((row) => ({
       key: row.entity.id,
       label: entityName(row.entity.id),
@@ -58,13 +65,6 @@ export default function SupplyStrip() {
           },
         ]
       : []),
-    {
-      key: "team",
-      label: t("richList.strip.team"),
-      share: shareOfSupply(balanceOf("team")),
-      fill: "rl-fill-team",
-      href: "#team",
-    },
     {
       key: "pool",
       label: t("richList.strip.pool"),
