@@ -88,7 +88,7 @@ function renderPage(
           (_attribute, prefix: string) =>
             `${prefix}${escapeHtml(i18n.t(`${metaKey}.description`))}"`,
         )
-        .replace(/(\b(?:href|src)=")(?:\.\.\/|\.\/)+(?=assets\/)/g, "$1/")
+        .replace(/(\b(?:href|src)=")(?:\.\.\/|\.\/)+/g, "$1/")
         .replace(marker, () => `<div id="root">${markup}</div>`);
     },
   };

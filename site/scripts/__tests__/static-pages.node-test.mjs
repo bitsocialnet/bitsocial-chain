@@ -13,7 +13,7 @@ test("the production prerender emits the four Chain pages and localized navigati
   const outDir = await mkdtemp(path.join(tmpdir(), "chain-pages-test-"));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const template =
-    '<!doctype html><html lang="en"><title>Chain</title><meta name="description" content="English description"><link rel="stylesheet" href="../assets/site.css"><div id="root"></div><script type="module" src="../assets/site.js"></script>';
+    '<!doctype html><html lang="en"><title>Chain</title><meta name="description" content="English description"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="preload" href="../fonts/exo/latin.woff2"><div id="root"></div><script type="module" src="../assets/site.js"></script>';
   const html = async (route) => readFile(path.join(outDir, route, "index.html"), "utf8");
   for (const route of ["/", "/chart/", "/rich-list/", "/names/"]) {
     await mkdir(path.join(outDir, route), { recursive: true });
@@ -57,6 +57,11 @@ test("the production prerender emits the four Chain pages and localized navigati
   assert.match(arabic, /href="\/names\/\?lang=en"/);
   assert.match(arabic, /href="\/assets\/site\.css"/);
   assert.match(arabic, /src="\/assets\/site\.js"/);
+  for (const variant of [darkNames, arabic]) {
+    assert.match(variant, /href="\/favicon\.ico"/);
+    assert.match(variant, /href="\/apple-touch-icon\.png"/);
+    assert.match(variant, /href="\/fonts\/exo\/latin\.woff2"/);
+  }
   assert.doesNotMatch(arabic, /English description/);
 });
 
