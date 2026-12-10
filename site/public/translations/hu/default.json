@@ -784,7 +784,8 @@
       "kindProfile": "Profil",
       "opensIn": "A regisztráció {{time}} múlva nyílik meg. Nevet már most lefoglalhatsz.",
       "opensOn": "A regisztráció megnyílik: {{date}}.",
-      "notDeployed": "A nyilvántartás hamarosan elindul. A neveket és az árakat már most ellenőrizheted."
+      "notDeployed": "A nyilvántartás hamarosan elindul. A neveket és az árakat már most ellenőrizheted.",
+      "staticLead": "A valós idejű névkereséshez és a tárcaműveletekhez JavaScript szükséges."
     },
     "plate": {
       "inputLabelCommunity": "A közösséged neve",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Hátralévők újrapróbálása ({{count}})",
       "done": "Kész"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Kapcsold be a JavaScriptet az élő adatok és az interaktív vezérlők használatához."
   }
 }

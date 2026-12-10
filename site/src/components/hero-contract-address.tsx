@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useStaticPage } from "@/lib/static-page";
 import { BSO_TOKEN_ADDRESS } from "@/lib/site";
 
 /**
@@ -9,6 +10,7 @@ import { BSO_TOKEN_ADDRESS } from "@/lib/site";
  */
 export default function HeroContractAddress() {
   const { t } = useTranslation();
+  const staticPage = useStaticPage();
   const [copied, setCopied] = useState(false);
   const resetCopiedTimeoutRef = useRef<number | undefined>(undefined);
 
@@ -28,20 +30,26 @@ export default function HeroContractAddress() {
   return (
     <div className="hero-ca">
       <span className="hero-ca-label">{t("contract.label")}</span>
-      <button
-        type="button"
-        className={`hero-ca-value${copied ? " is-copied" : ""}`}
-        onClick={() => void handleCopyAddress()}
-        aria-label={t("contract.copyAriaLabel", { address: BSO_TOKEN_ADDRESS })}
-        dir="ltr"
-      >
-        <span className="hero-ca-text">{BSO_TOKEN_ADDRESS}</span>
-        {copied ? (
-          <Check aria-hidden size={14} strokeWidth={2} />
-        ) : (
-          <Copy aria-hidden size={14} strokeWidth={1.9} />
-        )}
-      </button>
+      {staticPage ? (
+        <code className="hero-ca-value" dir="ltr">
+          {BSO_TOKEN_ADDRESS}
+        </code>
+      ) : (
+        <button
+          type="button"
+          className={`hero-ca-value${copied ? " is-copied" : ""}`}
+          onClick={() => void handleCopyAddress()}
+          aria-label={t("contract.copyAriaLabel", { address: BSO_TOKEN_ADDRESS })}
+          dir="ltr"
+        >
+          <span className="hero-ca-text">{BSO_TOKEN_ADDRESS}</span>
+          {copied ? (
+            <Check aria-hidden size={14} strokeWidth={2} />
+          ) : (
+            <Copy aria-hidden size={14} strokeWidth={1.9} />
+          )}
+        </button>
+      )}
       {/* The icon swap is the visible confirmation; this only exists because that swap
           is not announced to a screen reader. */}
       <span className="sr-only" aria-live="polite">

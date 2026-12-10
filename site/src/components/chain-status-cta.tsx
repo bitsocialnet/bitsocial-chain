@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { scrollToMailingListSection } from "@/lib/mailing-list-nav";
@@ -15,7 +16,10 @@ const chainStatusCtaClassName = cn(
   "after:absolute after:-inset-y-2 after:inset-x-0 after:content-['']",
 );
 
-function scrollToNewsletter() {
+function scrollToNewsletter(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+    return;
+  event.preventDefault();
   scrollToMailingListSection();
 }
 
@@ -24,9 +28,9 @@ export default function ChainStatusCta() {
 
   return (
     <div className="hero-status">
-      <button type="button" className={chainStatusCtaClassName} onClick={scrollToNewsletter}>
+      <a href="#mailing-list" className={chainStatusCtaClassName} onClick={scrollToNewsletter}>
         {t("hero.statusCta")}
-      </button>
+      </a>
       <a href={NAMES_PATH} className={cn(chainStatusCtaClassName, "gap-1")}>
         {t("hero.namesCta")}
         <ArrowRight aria-hidden className="h-3.5 w-3.5 rtl:-scale-x-100" />

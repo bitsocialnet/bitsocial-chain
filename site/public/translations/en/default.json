@@ -784,7 +784,8 @@
       "kindProfile": "A profile",
       "opensIn": "Registration opens in {{time}}. You can reserve a name now.",
       "opensOn": "Registration opens on {{date}}.",
-      "notDeployed": "The registry launches soon. Names and prices can be checked now."
+      "notDeployed": "The registry launches soon. Names and prices can be checked now.",
+      "staticLead": "Live name lookups and wallet actions require JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Your community's name",
@@ -1205,5 +1206,8 @@
         }
       }
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Enable JavaScript for live data and interactive controls."
   }
 }

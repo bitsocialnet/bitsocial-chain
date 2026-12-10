@@ -2,6 +2,7 @@ import { type ReactNode, createContext, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { COMMITTED_SNAPSHOT, type RichListData, buildRichListData } from "@/lib/rich-list/holders";
 import { fetchLiveSnapshot } from "@/lib/rich-list/live";
+import { useStaticPage } from "@/lib/static-page";
 import { type LiveStatus, useAwaitingLive, useLiveData } from "@/lib/use-live-data";
 
 /**
@@ -26,10 +27,15 @@ export function RichListDataProvider({ children }: { children: ReactNode }) {
     fetchLiveSnapshot,
     "Blockscout",
   );
-  const awaitingLive = useAwaitingLive(status, LIVE_WAIT_MS);
+  const staticPage = useStaticPage();
+  const awaitingLive = useAwaitingLive(status, LIVE_WAIT_MS) && !staticPage;
+  const viewStatus = staticPage ? "unavailable" : status;
 
   const data = useMemo(() => buildRichListData(snapshot), [snapshot]);
-  const value = useMemo(() => ({ ...data, status, awaitingLive }), [data, status, awaitingLive]);
+  const value = useMemo(
+    () => ({ ...data, status: viewStatus, awaitingLive }),
+    [data, viewStatus, awaitingLive],
+  );
 
   return <RichListContext.Provider value={value}>{children}</RichListContext.Provider>;
 }

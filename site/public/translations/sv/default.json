@@ -784,7 +784,8 @@
       "kindProfile": "En profil",
       "opensIn": "Registreringen öppnar om {{time}}. Du kan reservera ett namn redan nu.",
       "opensOn": "Registreringen öppnar {{date}}.",
-      "notDeployed": "Registret lanseras snart. Namn och priser kan kontrolleras redan nu."
+      "notDeployed": "Registret lanseras snart. Namn och priser kan kontrolleras redan nu.",
+      "staticLead": "Namnuppslag i realtid och åtgärder i plånboken kräver JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Din gemenskaps namn",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Försök med återstående igen ({{count}})",
       "done": "Klart"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktivera JavaScript för att se realtidsdata och använda interaktiva kontroller."
   }
 }

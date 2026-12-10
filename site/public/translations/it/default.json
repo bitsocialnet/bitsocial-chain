@@ -789,7 +789,8 @@
       "kindProfile": "Un profilo",
       "opensIn": "Le registrazioni aprono tra {{time}}. Puoi già prenotare un nome.",
       "opensOn": "Le registrazioni aprono il {{date}}.",
-      "notDeployed": "Il registro arriva presto. Nomi e prezzi si possono già controllare."
+      "notDeployed": "Il registro arriva presto. Nomi e prezzi si possono già controllare.",
+      "staticLead": "La ricerca dei nomi in tempo reale e le operazioni con il wallet richiedono JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Il nome della tua comunità",
@@ -1210,5 +1211,8 @@
       "retryRemaining": "Riprova le rimanenti ({{count}})",
       "done": "Fatto"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Attiva JavaScript per vedere i dati in tempo reale e usare i controlli interattivi."
   }
 }

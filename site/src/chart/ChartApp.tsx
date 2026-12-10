@@ -5,12 +5,14 @@ import Footer from "@/components/footer";
 import Topbar, { TopbarSpacer } from "@/components/topbar";
 import { COMMITTED_PRICE_HISTORY, fetchLivePriceHistory } from "@/lib/chart/live";
 import { RICH_LIST_PATH } from "@/lib/site";
+import { useStaticPage } from "@/lib/static-page";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useAwaitingLive, useLiveData } from "@/lib/use-live-data";
 import PolygonMeshBackground from "@/PolygonMeshBackground";
 import ChartMethod from "./ChartMethod";
 import ChartStatus from "./ChartStatus";
 import PriceChart from "./PriceChart";
+import StaticPriceChart from "./StaticPriceChart";
 
 /** The longest the chart stays a skeleton while live candles load; then it shows the snapshot. */
 const LIVE_WAIT_MS = 5000;
@@ -18,6 +20,7 @@ const LIVE_WAIT_MS = 5000;
 export default function ChartApp() {
   useHashScroll();
   const { t } = useTranslation();
+  const staticPage = useStaticPage();
   const { data: history, status } = useLiveData(
     COMMITTED_PRICE_HISTORY,
     fetchLivePriceHistory,
@@ -38,18 +41,32 @@ export default function ChartApp() {
             <div className="rl-hero-intro">
               <h1 className="section-title">{t("chart.hero.title")}</h1>
               <p className="rl-lead">
-                <Trans
-                  i18nKey="chart.hero.lead"
-                  components={{
-                    historyLink: <a className="rl-link" href={`${RICH_LIST_PATH}#history`} />,
-                  }}
-                />
+                {staticPage ? (
+                  <>
+                    {t("chart.meta.description")}{" "}
+                    <a className="rl-link" href={`${RICH_LIST_PATH}#history`}>
+                      {t("richList.jump.history")}
+                    </a>
+                  </>
+                ) : (
+                  <Trans
+                    i18nKey="chart.hero.lead"
+                    components={{
+                      historyLink: <a className="rl-link" href={`${RICH_LIST_PATH}#history`} />,
+                    }}
+                  />
+                )}
               </p>
-              <ChartStatus history={history} status={status} />
+              <ChartStatus history={history} status={staticPage ? "unavailable" : status} />
+              {staticPage ? <p className="rl-note">{t("snapshot.enableJavaScript")}</p> : null}
             </div>
           </header>
 
-          <PriceChart candles={history.candles} loading={awaitingLive} />
+          {staticPage ? (
+            <StaticPriceChart />
+          ) : (
+            <PriceChart candles={history.candles} loading={awaitingLive} />
+          )}
           <ChartMethod />
           <Footer />
         </div>

@@ -779,7 +779,8 @@
       "kindProfile": "프로필",
       "opensIn": "{{time}} 후에 등록이 시작됩니다. 지금 이름을 예약할 수 있습니다.",
       "opensOn": "{{date}}에 등록이 시작됩니다.",
-      "notDeployed": "레지스트리가 곧 출시됩니다. 이름과 가격은 지금 확인할 수 있습니다."
+      "notDeployed": "레지스트리가 곧 출시됩니다. 이름과 가격은 지금 확인할 수 있습니다.",
+      "staticLead": "실시간 이름 조회와 지갑 작업에는 JavaScript가 필요합니다."
     },
     "plate": {
       "inputLabelCommunity": "커뮤니티 이름",
@@ -1200,5 +1201,8 @@
       "retryRemaining": "남은 항목 다시 시도 ({{count}})",
       "done": "완료"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "실시간 데이터와 대화형 기능을 사용하려면 JavaScript를 활성화하세요."
   }
 }

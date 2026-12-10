@@ -45,6 +45,13 @@ function getBrowserLocaleCandidates(): string[] {
 const languageDetector = new LanguageDetector();
 
 languageDetector.addDetector({
+  name: "staticPageLanguage",
+  lookup() {
+    return /^\/(?:dark\/)?languages\/([^/]+)\//.exec(window.location.pathname)?.[1];
+  },
+});
+
+languageDetector.addDetector({
   name: BROWSER_LANGUAGE_DETECTOR_NAME,
   lookup() {
     return resolveAutomaticLanguage(getBrowserLocaleCandidates());
@@ -106,7 +113,12 @@ export function initializeClientI18n() {
           loadPath: "/translations/{{lng}}/default.json",
         },
         detection: {
-          order: ["querystring", "localStorage", BROWSER_LANGUAGE_DETECTOR_NAME],
+          order: [
+            "querystring",
+            "staticPageLanguage",
+            "localStorage",
+            BROWSER_LANGUAGE_DETECTOR_NAME,
+          ],
           caches: ["localStorage"],
           lookupLocalStorage: LANGUAGE_STORAGE_KEY,
           lookupQuerystring: LANGUAGE_QUERY_PARAM,

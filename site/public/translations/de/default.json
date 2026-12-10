@@ -784,7 +784,8 @@
       "kindProfile": "Ein Profil",
       "opensIn": "Die Registrierung öffnet in {{time}}. Du kannst schon jetzt einen Namen reservieren.",
       "opensOn": "Die Registrierung öffnet am {{date}}.",
-      "notDeployed": "Die Registry startet bald. Namen und Preise kannst du schon jetzt prüfen."
+      "notDeployed": "Die Registry startet bald. Namen und Preise kannst du schon jetzt prüfen.",
+      "staticLead": "Die Live-Namensabfrage und Aktionen mit der Wallet erfordern JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Name deiner Community",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Verbleibende erneut versuchen ({{count}})",
       "done": "Fertig"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktiviere JavaScript für Live-Daten und interaktive Bedienelemente."
   }
 }

@@ -789,7 +789,8 @@
       "kindProfile": "Un profil",
       "opensIn": "Les enregistrements ouvrent dans {{time}}. Vous pouvez réserver un nom dès maintenant.",
       "opensOn": "Les enregistrements ouvrent le {{date}}.",
-      "notDeployed": "Le registre sera bientôt lancé. Vous pouvez déjà vérifier les noms et les prix."
+      "notDeployed": "Le registre sera bientôt lancé. Vous pouvez déjà vérifier les noms et les prix.",
+      "staticLead": "La recherche de noms en direct et les opérations avec le portefeuille nécessitent JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Nom de votre communauté",
@@ -1210,5 +1211,8 @@
       "retryRemaining": "Réessayer les restantes ({{count}})",
       "done": "Terminé"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Activez JavaScript pour accéder aux données en direct et aux commandes interactives."
   }
 }

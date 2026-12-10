@@ -2,34 +2,27 @@ import { Moon, Sun } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { buildNoJsThemeHref, resolveRequestTheme, type SupportedThemeMode } from "@/lib/theme";
-import { usePageLocation } from "@/lib/use-page-location";
+import { normalizeLanguageCode } from "@/lib/locales";
+import { localizedPageHref, useStaticPage } from "@/lib/static-page";
 import { useTheme } from "@/lib/useTheme";
 
-function getNoJsTheme(search: string): SupportedThemeMode {
-  return (
-    resolveRequestTheme({
-      queryTheme: new URLSearchParams(search).get("theme"),
-    }) ?? "dark"
-  );
-}
-
 export function NoJsThemeToggle({ mobile }: { mobile?: boolean }) {
-  const { t } = useTranslation();
-  const location = usePageLocation();
-  const currentTheme = getNoJsTheme(location.search);
+  const { i18n, t } = useTranslation();
+  const page = useStaticPage();
+  if (!page) return null;
+
+  const currentTheme = page.theme;
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
-  const href = buildNoJsThemeHref({
-    hash: location.hash,
-    pathname: location.pathname,
-    search: location.search,
-    theme: nextTheme,
-  });
+  const language = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
+  const href =
+    localizedPageHref(page.pathname, language, nextTheme) +
+    (nextTheme === "light" ? "?theme=light" : "");
 
   if (mobile) {
     return (
       <a
         href={href}
+        data-static-theme-toggle
         className="flex w-full items-center justify-center rounded-full glass-card px-3 py-3 font-display text-sm text-muted-foreground transition-all hover:border-muted-foreground/40 hover:text-foreground"
       >
         <span className="flex items-center gap-2">
@@ -47,6 +40,7 @@ export function NoJsThemeToggle({ mobile }: { mobile?: boolean }) {
   return (
     <a
       href={href}
+      data-static-theme-toggle
       aria-label={t("nav.theme")}
       className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 hover:bg-border/70 hover:text-foreground focus-visible:bg-border/70"
     >

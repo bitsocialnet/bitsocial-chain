@@ -789,7 +789,8 @@
       "kindProfile": "Un profil",
       "opensIn": "Înregistrările se deschid în {{time}}. Poți rezerva un nume chiar acum.",
       "opensOn": "Înregistrările se deschid pe {{date}}.",
-      "notDeployed": "Registrul se lansează în curând. Numele și prețurile pot fi verificate de acum."
+      "notDeployed": "Registrul se lansează în curând. Numele și prețurile pot fi verificate de acum.",
+      "staticLead": "Căutarea numelor în timp real și operațiunile cu portofelul necesită JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Numele comunității tale",
@@ -1210,5 +1211,8 @@
       "retryRemaining": "Reîncearcă modificările rămase ({{count}})",
       "done": "Gata"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Activează JavaScript pentru a vedea date în timp real și a folosi comenzile interactive."
   }
 }

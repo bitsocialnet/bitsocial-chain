@@ -789,7 +789,8 @@
       "kindProfile": "Um perfil",
       "opensIn": "O registro abre em {{time}}. Você já pode reservar um nome.",
       "opensOn": "O registro abre em {{date}}.",
-      "notDeployed": "O registro será lançado em breve. Já dá para consultar nomes e preços."
+      "notDeployed": "O registro será lançado em breve. Já dá para consultar nomes e preços.",
+      "staticLead": "A consulta de nomes em tempo real e as operações com a carteira exigem JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "O nome da sua comunidade",
@@ -1210,5 +1211,8 @@
       "retryRemaining": "Tentar novamente as restantes ({{count}})",
       "done": "Concluir"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Ative o JavaScript para ver dados em tempo real e usar os controles interativos."
   }
 }

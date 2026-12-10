@@ -779,7 +779,8 @@
       "kindProfile": "Một hồ sơ",
       "opensIn": "Mở đăng ký sau {{time}}. Bạn có thể đặt trước một tên ngay bây giờ.",
       "opensOn": "Mở đăng ký vào {{date}}.",
-      "notDeployed": "Sổ đăng ký sắp ra mắt. Bạn đã có thể kiểm tra tên và giá ngay bây giờ."
+      "notDeployed": "Sổ đăng ký sắp ra mắt. Bạn đã có thể kiểm tra tên và giá ngay bây giờ.",
+      "staticLead": "Tra cứu tên theo thời gian thực và thao tác với ví cần JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Tên cộng đồng của bạn",
@@ -1200,5 +1201,8 @@
       "retryRemaining": "Thử lại phần còn lại ({{count}})",
       "done": "Xong"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Bật JavaScript để xem dữ liệu trực tiếp và sử dụng các điều khiển tương tác."
   }
 }

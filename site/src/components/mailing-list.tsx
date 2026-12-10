@@ -11,13 +11,16 @@ import {
   NewsletterVerificationError,
 } from "@/lib/newsletter";
 import { trackNewsletterSignup } from "@/lib/analytics";
-import { TurnstileError, useTurnstile } from "@/lib/turnstile";
+import { TurnstileError, turnstileSiteKey, useTurnstile } from "@/lib/turnstile";
+import { useStaticPage } from "@/lib/static-page";
 import { cn } from "@/lib/utils";
 
 type FormState = "idle" | "submitting" | "success" | "error" | "verificationError";
 
 export default function MailingList() {
   const { t } = useTranslation();
+  const staticPage = useStaticPage();
+  const staticFormAvailable = isNewsletterConfigured && !turnstileSiteKey;
   const [email, setEmail] = useState("");
   const [formState, setFormState] = useState<FormState>("idle");
   const turnstile = useTurnstile();
@@ -89,7 +92,9 @@ export default function MailingList() {
             {t("mailingList.chainDescription")}
           </p>
 
-          {formState === "success" ? (
+          {staticPage && !staticFormAvailable ? (
+            <p className="text-sm text-muted-foreground">{t("mailingList.unavailable")}</p>
+          ) : formState === "success" ? (
             <div className="flex items-center justify-center gap-2 font-display font-medium text-foreground/90">
               <Check className="h-5 w-5" aria-hidden="true" />
               <span>{successMessage}</span>
@@ -133,7 +138,9 @@ export default function MailingList() {
 
               <button
                 type="submit"
-                disabled={formState === "submitting" || !isValid || !isNewsletterConfigured}
+                disabled={
+                  formState === "submitting" || (!staticPage && !isValid) || !isNewsletterConfigured
+                }
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold text-sm",
                   "border border-blue-core/30 bg-blue-core/[0.08] text-foreground/90",
@@ -170,7 +177,7 @@ export default function MailingList() {
             )}
           />
 
-          {statusMessage ? (
+          {!staticPage && statusMessage ? (
             <p
               aria-live="polite"
               className={cn(

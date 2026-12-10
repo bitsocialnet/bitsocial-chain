@@ -784,7 +784,8 @@
       "kindProfile": "Isang profile",
       "opensIn": "Magbubukas ang registration sa loob ng {{time}}. Puwede ka nang mag-reserve ng pangalan ngayon.",
       "opensOn": "Magbubukas ang registration sa {{date}}.",
-      "notDeployed": "Malapit nang ilunsad ang registry. Puwede nang tingnan ang mga pangalan at presyo ngayon."
+      "notDeployed": "Malapit nang ilunsad ang registry. Puwede nang tingnan ang mga pangalan at presyo ngayon.",
+      "staticLead": "Kailangan ang JavaScript para sa live na paghahanap ng pangalan at mga aksyon sa wallet."
     },
     "plate": {
       "inputLabelCommunity": "Pangalan ng komunidad mo",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Subukang muli ang mga natitira ({{count}})",
       "done": "Tapos na"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Paganahin ang JavaScript para sa live na data at mga interaktibong kontrol."
   }
 }

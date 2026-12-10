@@ -794,7 +794,8 @@
       "kindProfile": "Profil",
       "opensIn": "Rejestracja ruszy za {{time}}. Nazwę możesz zarezerwować już teraz.",
       "opensOn": "Rejestracja ruszy {{date}}.",
-      "notDeployed": "Rejestr wkrótce wystartuje. Nazwy i ceny możesz sprawdzić już teraz."
+      "notDeployed": "Rejestr wkrótce wystartuje. Nazwy i ceny możesz sprawdzić już teraz.",
+      "staticLead": "Wyszukiwanie nazw na żywo i operacje w portfelu wymagają JavaScriptu."
     },
     "plate": {
       "inputLabelCommunity": "Nazwa twojej społeczności",
@@ -1215,5 +1216,8 @@
       "retryRemaining": "Ponów pozostałe ({{count}})",
       "done": "Gotowe"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Włącz JavaScript, aby zobaczyć dane na żywo i korzystać z interaktywnych elementów sterujących."
   }
 }

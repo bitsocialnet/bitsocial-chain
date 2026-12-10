@@ -1,3 +1,4 @@
+import { useStaticPage } from "@/lib/static-page";
 import { memo, useEffect, useRef, useState } from "react";
 import { useGraphicsMode } from "./lib/graphics-mode";
 import { useTheme, type Theme } from "./lib/useTheme";
@@ -459,6 +460,7 @@ const PolygonMeshBackground = memo(function PolygonMeshBackground() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const meshSeedRef = useRef<number | null>(null);
   const { theme } = useTheme();
+  const staticPage = useStaticPage();
   const graphicsMode = useGraphicsMode();
   const [didCanvasInitFail, setDidCanvasInitFail] = useState(false);
   const isGraphicsModePending = graphicsMode === "pending";
@@ -490,6 +492,8 @@ const PolygonMeshBackground = memo(function PolygonMeshBackground() {
 
     return initMesh(canvas, root, viewport, ctx, isDark, shouldAnimate, meshSeed);
   }, [isGraphicsModePending, meshSeed, shouldAnimate, shouldUseStaticFallback, theme]);
+
+  if (staticPage) return <StaticPolygonMeshBackground theme={theme} />;
 
   if (isGraphicsModePending) {
     return <NoScriptStaticPolygonMeshBackground />;

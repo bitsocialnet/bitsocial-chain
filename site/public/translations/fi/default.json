@@ -784,7 +784,8 @@
       "kindProfile": "Profiili",
       "opensIn": "Rekisteröinti avautuu {{time}} kuluttua. Voit varata nimen jo nyt.",
       "opensOn": "Rekisteröinti avautuu {{date}}.",
-      "notDeployed": "Rekisteri käynnistyy pian. Nimet ja hinnat voi tarkistaa jo nyt."
+      "notDeployed": "Rekisteri käynnistyy pian. Nimet ja hinnat voi tarkistaa jo nyt.",
+      "staticLead": "Reaaliaikaiset nimihaut ja lompakkotoiminnot edellyttävät JavaScriptiä."
     },
     "plate": {
       "inputLabelCommunity": "Yhteisösi nimi",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Yritä jäljellä olevia uudelleen ({{count}})",
       "done": "Valmis"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Ota JavaScript käyttöön, niin saat reaaliaikaiset tiedot ja voit käyttää vuorovaikutteisia toimintoja."
   }
 }

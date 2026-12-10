@@ -13,6 +13,7 @@ import {
   tokenIdFor,
 } from "@/lib/names/registry";
 import { checkSpelling } from "@/lib/names/spelling";
+import { useStaticPage } from "@/lib/static-page";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useLiveData } from "@/lib/use-live-data";
 import { useNow } from "@/lib/use-now";
@@ -105,7 +106,69 @@ function useNameDetails(fullName: string | null) {
   return { status: "ready" as const, details: result.details, refresh };
 }
 
+function StaticNamesPage() {
+  const { t } = useTranslation();
+  return (
+    <div className="shell rl-page nm-page">
+      <PolygonMeshBackground />
+      <Topbar page="names" />
+      <TopbarSpacer />
+      <main className="shell-main">
+        <div className="content-panel">
+          <section className="nm-hero" aria-labelledby="nm-hero-title">
+            <h1 id="nm-hero-title" className="section-title nm-hero-title">
+              {t("names.meta.title")}
+            </h1>
+            <p className="nm-hero-lead">{t("names.meta.description")}</p>
+            <p className="nm-hero-lead">{t("names.hero.staticLead")}</p>
+            <a className="rl-link" href="#faq">
+              {t("names.faq.title")}
+            </a>
+          </section>
+          <section id="claim" className="rl-section" aria-labelledby="nm-static-claim-title">
+            <p className="nm-eyebrow">{t("names.claim.eyebrow")}</p>
+            <h2 id="nm-static-claim-title" className="rl-section-title">
+              {t("names.claim.title")}
+            </h2>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
+              {[
+                ["reserveTitle", "reserveBody"],
+                ["claimTitle", "claimBody"],
+                ["recordTitleCommunity", "recordLabelCommunity"],
+              ].map(([heading, body]) => (
+                <li key={heading} className="glass-card p-5">
+                  <h3 className="nm-card-title">{t(`names.claim.${heading}`)}</h3>
+                  <p className="nm-card-text">{t(`names.claim.${body}`)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <Lifecycle />
+          <section className="rl-section" aria-labelledby="nm-eth-title">
+            <div className="nm-eth glass-card">
+              <div className="nm-eth-copy">
+                <p className="nm-eth-badge">{t("names.eth.badge")}</p>
+                <h2 id="nm-eth-title" className="nm-card-title nm-card-title-large">
+                  {t("names.eth.title")}
+                </h2>
+                <p className="nm-card-text">{t("names.faq.items.launch.a.0")}</p>
+                <p className="nm-card-text nm-eth-caveat">{t("names.eth.caveat")}</p>
+              </div>
+            </div>
+          </section>
+          <NamesFaq />
+          <Footer />
+        </div>
+      </main>
+    </div>
+  );
+}
+
 export default function NamesApp() {
+  return useStaticPage() ? <StaticNamesPage /> : <InteractiveNamesPage />;
+}
+
+function InteractiveNamesPage() {
   useHashScroll();
   const { t } = useTranslation();
   const [query, setQuery] = useState(initial.name);

@@ -794,7 +794,8 @@
       "kindProfile": "Profil",
       "opensIn": "Registrace se otevře za {{time}}. Jméno si můžete rezervovat už teď.",
       "opensOn": "Registrace se otevře {{date}}.",
-      "notDeployed": "Registr se brzy spustí. Jména a ceny si můžete ověřit už teď."
+      "notDeployed": "Registr se brzy spustí. Jména a ceny si můžete ověřit už teď.",
+      "staticLead": "Vyhledávání aktuálních údajů o jménech a operace s peněženkou vyžadují JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Jméno vaší komunity",
@@ -1215,5 +1216,8 @@
       "retryRemaining": "Zkusit znovu zbývající změny ({{count}})",
       "done": "Hotovo"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Zapněte JavaScript pro živá data a interaktivní ovládání."
   }
 }

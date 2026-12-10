@@ -784,7 +784,8 @@
       "kindProfile": "En profil",
       "opensIn": "Registreringen åpner om {{time}}. Du kan reservere et navn allerede nå.",
       "opensOn": "Registreringen åpner {{date}}.",
-      "notDeployed": "Registeret lanseres snart. Navn og priser kan sjekkes allerede nå."
+      "notDeployed": "Registeret lanseres snart. Navn og priser kan sjekkes allerede nå.",
+      "staticLead": "Direkte navneoppslag og handlinger i lommeboken krever JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Navnet på fellesskapet ditt",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Prøv de gjenstående på nytt ({{count}})",
       "done": "Ferdig"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktiver JavaScript for å se live-data og bruke interaktive kontroller."
   }
 }

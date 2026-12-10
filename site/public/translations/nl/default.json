@@ -784,7 +784,8 @@
       "kindProfile": "Een profiel",
       "opensIn": "De registratie opent over {{time}}. Je kunt nu al een naam reserveren.",
       "opensOn": "De registratie opent op {{date}}.",
-      "notDeployed": "Het register komt binnenkort. Namen en prijzen kun je nu al controleren."
+      "notDeployed": "Het register komt binnenkort. Namen en prijzen kun je nu al controleren.",
+      "staticLead": "Voor het live opzoeken van namen en voor handelingen met je wallet is JavaScript vereist."
     },
     "plate": {
       "inputLabelCommunity": "De naam van je community",
@@ -1205,5 +1206,8 @@
       "retryRemaining": "Resterende wijzigingen opnieuw proberen ({{count}})",
       "done": "Klaar"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Schakel JavaScript in voor livegegevens en interactieve bediening."
   }
 }

@@ -779,7 +779,8 @@
       "kindProfile": "プロフィール",
       "opensIn": "登録受付開始まであと{{time}}。今すぐ名前を予約できます。",
       "opensOn": "登録受付は{{date}}に始まります。",
-      "notDeployed": "レジストリはまもなく公開されます。名前と価格は今すぐ確認できます。"
+      "notDeployed": "レジストリはまもなく公開されます。名前と価格は今すぐ確認できます。",
+      "staticLead": "名前のリアルタイム検索とウォレット操作には JavaScript が必要です。"
     },
     "plate": {
       "inputLabelCommunity": "コミュニティの名前",
@@ -1200,5 +1201,8 @@
       "retryRemaining": "残りを再試行（{{count}}）",
       "done": "完了"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "リアルタイムデータの表示やインタラクティブな操作には JavaScript を有効にしてください。"
   }
 }

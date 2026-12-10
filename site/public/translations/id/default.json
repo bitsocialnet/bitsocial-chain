@@ -779,7 +779,8 @@
       "kindProfile": "Profil",
       "opensIn": "Pendaftaran dibuka dalam {{time}}. Kamu bisa memesan nama sekarang.",
       "opensOn": "Pendaftaran dibuka pada {{date}}.",
-      "notDeployed": "Registri segera diluncurkan. Nama dan harga sudah bisa dicek sekarang."
+      "notDeployed": "Registri segera diluncurkan. Nama dan harga sudah bisa dicek sekarang.",
+      "staticLead": "Pencarian nama secara langsung dan tindakan dengan dompet memerlukan JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Nama komunitasmu",
@@ -1200,5 +1201,8 @@
       "retryRemaining": "Coba lagi yang tersisa ({{count}})",
       "done": "Selesai"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktifkan JavaScript untuk melihat data langsung dan menggunakan kontrol interaktif."
   }
 }

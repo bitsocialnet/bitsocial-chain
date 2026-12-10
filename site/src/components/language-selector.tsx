@@ -7,11 +7,10 @@ import {
   DEFAULT_LANGUAGE_CODE,
   getSupportedLanguage,
   normalizeLanguageCode,
-  LANGUAGE_QUERY_PARAM,
   SUPPORTED_LANGUAGES,
   type SupportedLanguage,
 } from "@/lib/locales";
-import { usePageLocation } from "@/lib/use-page-location";
+import { localizedPageHref, useStaticPage } from "@/lib/static-page";
 import { cn } from "@/lib/utils";
 
 type LanguageEntry = SupportedLanguage;
@@ -22,25 +21,14 @@ function getLanguageEntry(code: string | null | undefined): LanguageEntry {
   return getSupportedLanguage(normalizeLanguageCode(code)) ?? DEFAULT_LANGUAGE;
 }
 
-function buildNoJsLanguageHref(input: {
-  code: LanguageEntry["code"];
-  hash: string;
-  pathname: string;
-  search: string;
-}) {
-  const searchParams = new URLSearchParams(input.search);
-  searchParams.set(LANGUAGE_QUERY_PARAM, input.code);
-  const query = searchParams.toString();
-
-  return `${input.pathname}${query ? `?${query}` : ""}${input.hash}`;
-}
-
 function NoJsLanguageLinks({
   currentLanguageCode,
-  location,
+  pathname,
+  theme,
 }: {
   currentLanguageCode: LanguageEntry["code"];
-  location: ReturnType<typeof usePageLocation>;
+  pathname: string;
+  theme: "light" | "dark";
 }) {
   return (
     <div className="grid grid-cols-2 gap-2">
@@ -50,12 +38,7 @@ function NoJsLanguageLinks({
         return (
           <a
             key={language.code}
-            href={buildNoJsLanguageHref({
-              code: language.code,
-              hash: location.hash,
-              pathname: location.pathname,
-              search: location.search,
-            })}
+            href={`${localizedPageHref(pathname, language.code, theme)}${language.code === DEFAULT_LANGUAGE_CODE ? `?lang=${DEFAULT_LANGUAGE_CODE}` : ""}`}
             dir={language.dir}
             lang={language.code}
             aria-current={isCurrentLanguage ? "true" : undefined}
@@ -67,7 +50,6 @@ function NoJsLanguageLinks({
             )}
           >
             <span className="block truncate">{language.label}</span>
-            <span className="sr-only">{language.label}</span>
           </a>
         );
       })}
@@ -77,7 +59,7 @@ function NoJsLanguageLinks({
 
 export function NoJsLanguageSelector({ mobile }: { mobile?: boolean }) {
   const { i18n, t } = useTranslation();
-  const location = usePageLocation();
+  const { pathname = "/", theme = "light" } = useStaticPage() ?? {};
   const currentLanguageCode = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
 
   if (mobile) {
@@ -87,7 +69,11 @@ export function NoJsLanguageSelector({ mobile }: { mobile?: boolean }) {
           <Globe className="h-4 w-4 shrink-0" />
           <span>{t("languageSelector.title")}</span>
         </div>
-        <NoJsLanguageLinks currentLanguageCode={currentLanguageCode} location={location} />
+        <NoJsLanguageLinks
+          currentLanguageCode={currentLanguageCode}
+          pathname={pathname}
+          theme={theme}
+        />
       </div>
     );
   }
@@ -108,7 +94,11 @@ export function NoJsLanguageSelector({ mobile }: { mobile?: boolean }) {
           <Globe className="h-4 w-4 shrink-0" />
           <span>{t("languageSelector.title")}</span>
         </div>
-        <NoJsLanguageLinks currentLanguageCode={currentLanguageCode} location={location} />
+        <NoJsLanguageLinks
+          currentLanguageCode={currentLanguageCode}
+          pathname={pathname}
+          theme={theme}
+        />
       </div>
     </details>
   );
