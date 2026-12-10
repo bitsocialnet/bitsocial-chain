@@ -41,7 +41,7 @@ test("the production prerender emits the four Chain pages and localized navigati
     assert.match(await html(route), /Enable JavaScript for live data and interactive controls/);
   }
   const names = await html("/names/");
-  assert.match(names, /href="\/dark\/names\/"[^>]*data-static-theme-toggle/);
+  assert.match(names, /href="\/dark\/names\/\?theme=dark"[^>]*data-static-theme-toggle/);
   assert.match(names, /<h2[^>]*id="nm-static-claim-title"[^>]*>/);
   assert.match(names, /<h2[^>]*id="nm-life-title"[^>]*>/);
   assert.match(names, /<h2[^>]*id="nm-eth-title"[^>]*>/);

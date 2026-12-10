@@ -50,7 +50,14 @@ export function ThemeProvider({
     try {
       window.localStorage.setItem("bso-theme", next);
     } catch {
-      // Without storage the choice lasts until the page is closed.
+      // The current page can still apply the selected theme.
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("theme")) {
+      const page = url.pathname.replace(/^\/dark(?=\/|$)/, "") || "/";
+      url.pathname = next === "dark" ? `/dark${page}` : page;
+      url.searchParams.set("theme", next);
+      window.history.replaceState(window.history.state, "", url);
     }
     setTheme(next);
   };

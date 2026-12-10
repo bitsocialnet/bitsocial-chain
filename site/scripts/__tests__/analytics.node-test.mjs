@@ -91,7 +91,7 @@ function browserAt(t, url, { webdriver = false } = {}) {
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 const calls = (mockFn) => mockFn.mock.calls.map((call) => call.arguments);
 
-test("chain maps its three pages and nothing else", async (t) => {
+test("chain maps its four pages and their static variants", async (t) => {
   browserAt(t, "https://chain.bitsocial.net/");
   const { client } = await load();
   const cases = [
@@ -110,6 +110,13 @@ test("chain maps its three pages and nothing else", async (t) => {
     [`/rich-list/?address=${wallet}#holders`, "/rich-list"],
     [`/rich-list/${wallet}`, "/not-found"],
     [`/chart/${wallet}`, "/not-found"],
+    ["/dark/", "/"],
+    ["/languages/ar/chart/", "/chart"],
+    ["/languages/it/", "/"],
+    ["/dark/languages/fil/rich-list/index.html", "/rich-list"],
+    ["/dark/names/", "/names"],
+    ["/languages/unknown/names/", "/not-found"],
+    ["/dark/languages/ar/projects/", "/not-found"],
     ["/projects", "/not-found"],
   ];
   for (const [pathname, sentPath] of cases) {
@@ -148,7 +155,10 @@ test("sent URLs drop the fragment and every query parameter but non-identifying 
 // The SDK clears the query when the sent path differs from location.pathname, so utm_ tags on a
 // trailing-slash URL would be lost without reading them from the live location.
 test("utm_ tags survive the SDK's query reset when the live location is the same page", async (t) => {
-  browserAt(t, `https://chain.bitsocial.net/rich-list/?address=${wallet}&utm_source=x#history`);
+  browserAt(
+    t,
+    `https://chain.bitsocial.net/dark/languages/it/rich-list/?address=${wallet}&utm_source=x#history`,
+  );
   const { client } = await load();
   assert.deepEqual(
     client.sanitizeAnalyticsEvent({
@@ -161,7 +171,7 @@ test("utm_ tags survive the SDK's query reset when the live location is the same
 
 // Campaign tags are free text, and the privacy page says event records never carry identifiers.
 test("custom events keep only the page, without campaign tags", async (t) => {
-  const url = "https://chain.bitsocial.net/rich-list/?utm_source=x";
+  const url = "https://chain.bitsocial.net/dark/languages/ar/rich-list/?utm_source=x";
   browserAt(t, url);
   const { client } = await load();
   const payload = { name: "newsletter_signup", data: { outcome: "success" } };

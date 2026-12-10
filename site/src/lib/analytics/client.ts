@@ -1,4 +1,5 @@
 import { inject, pageview, track, type BeforeSendEvent } from "@vercel/analytics";
+import { SUPPORTED_LANGUAGE_CODES } from "../locales";
 import { isAnalyticsEnabled, type NewsletterSignupOutcome } from "./shared";
 
 export const NOT_FOUND_PATH = "/not-found";
@@ -22,9 +23,13 @@ const UTM_KEYS = new Set(["utm_source", "utm_medium", "utm_campaign", "utm_term"
 // A utm_ value carrying an email address or a wallet address identifies someone, so it stays local.
 const IDENTIFYING_VALUE = /@|0x[0-9a-f]{40}/i;
 
-/** Every page is static, so the sent path doubles as its route. Anything else is not found. */
+/** Report language and theme variants under their canonical page route. */
 export function getAnalyticsPath(pathname: string): string {
-  return PAGE_PATHS.get(pathname.split(/[?#]/, 1)[0] || "/") ?? NOT_FOUND_PATH;
+  const route = pathname.split(/[?#]/, 1)[0].replace(/^\/dark(?=\/|$)/, "");
+  const locale = /^\/languages\/([^/]+)(\/.*)?$/.exec(route);
+  const page =
+    locale && SUPPORTED_LANGUAGE_CODES.some((code) => code === locale[1]) ? locale[2] : route;
+  return PAGE_PATHS.get(page || "/") ?? NOT_FOUND_PATH;
 }
 
 /**

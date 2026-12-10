@@ -14,9 +14,7 @@ export function NoJsThemeToggle({ mobile }: { mobile?: boolean }) {
   const currentTheme = page.theme;
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
   const language = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
-  const href =
-    localizedPageHref(page.pathname, language, nextTheme) +
-    (nextTheme === "light" ? "?theme=light" : "");
+  const href = `${localizedPageHref(page.pathname, language, nextTheme)}?theme=${nextTheme}`;
 
   if (mobile) {
     return (
