@@ -243,7 +243,8 @@
     "chainError": "Něco se pokazilo. Zkuste to prosím znovu.",
     "unavailable": "Přihlášení k odběru novinek je dočasně nedostupné.",
     "privacy": "Žádný spam, nikdy. Odhlásit se můžete kdykoli.",
-    "verificationFailed": "Nepodařilo se nám ověřit, že toto přihlášení k odběru pochází od člověka. Zkuste to prosím znovu, nebo použijte jiný prohlížeč."
+    "verificationFailed": "Nepodařilo se nám ověřit, že toto přihlášení k odběru pochází od člověka. Zkuste to prosím znovu, nebo použijte jiný prohlížeč.",
+    "enableJavaScript": "Chcete-li se přihlásit k odběru novinek, povolte JavaScript."
   },
   "faq": {
     "eyebrow": "Časté dotazy",

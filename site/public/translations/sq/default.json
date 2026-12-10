@@ -243,7 +243,8 @@
     "chainError": "Diçka shkoi keq. Provo përsëri, të lutem.",
     "unavailable": "Regjistrimi në buletinin e lajmeve nuk është i disponueshëm përkohësisht.",
     "privacy": "Pa spam, asnjëherë. Çregjistrohu kur të duash.",
-    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Të lutem, provo përsëri ose përdor një shfletues tjetër."
+    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Të lutem, provo përsëri ose përdor një shfletues tjetër.",
+    "enableJavaScript": "Aktivizo JavaScript për t’u abonuar në buletinin informativ."
   },
   "faq": {
     "eyebrow": "Pyetje të shpeshta",

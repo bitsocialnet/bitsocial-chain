@@ -243,7 +243,8 @@
     "chainError": "出错了。请重试。",
     "unavailable": "暂时无法订阅通讯。",
     "privacy": "绝不发垃圾邮件。可随时取消订阅。",
-    "verificationFailed": "我们无法确认这次订阅来自真人。请重试，或换一个浏览器试试。"
+    "verificationFailed": "我们无法确认这次订阅来自真人。请重试，或换一个浏览器试试。",
+    "enableJavaScript": "启用 JavaScript 以订阅新闻通讯。"
   },
   "faq": {
     "eyebrow": "常见问题",

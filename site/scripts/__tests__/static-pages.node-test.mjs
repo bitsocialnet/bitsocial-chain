@@ -25,13 +25,23 @@ test("the production prerender emits the four Chain pages and localized navigati
     root,
     publicDir: path.join(root, "public"),
     build: { outDir },
-    env: { DEV: false, PROD: true, MODE: "production" },
+    env: {
+      DEV: false,
+      PROD: true,
+      MODE: "production",
+      VITE_NEWSLETTER_SUBSCRIBE_URL: "https://newsletter.example.test/subscribe",
+      VITE_NEWSLETTER_LIST_UUIDS: "test-list",
+      VITE_TURNSTILE_SITE_KEY: "test-key",
+    },
   });
   await plugin.closeBundle();
 
   const home = await html("/");
   assert.match(home, /<html lang="en" dir="ltr"/);
   assert.match(home, /<h1[^>]*>/);
+  assert.match(home, /Enable JavaScript to subscribe to the newsletter\./);
+  assert.doesNotMatch(home, /Newsletter signup is temporarily unavailable|name="email"/);
+  assert.match(await html("/languages/fr/"), /Activez JavaScript pour vous abonner/);
   assert.match(home, /class="chain-static-mesh[^"]*"><\/div>/);
   assert.match(home, /id="why-a-chain" class="section[^"]* is-visible"/);
   assert.match(await html("/dark/"), /id="why-a-chain" class="section[^"]* is-visible"/);

@@ -243,7 +243,8 @@
     "chainError": "Noget gik galt. Prøv venligst igen.",
     "unavailable": "Tilmelding til nyhedsbrevet er midlertidigt utilgængelig.",
     "privacy": "Ingen spam, nogensinde. Du kan afmelde dig når som helst.",
-    "verificationFailed": "Vi kunne ikke bekræfte, at denne tilmelding kom fra et menneske. Prøv venligst igen, eller brug en anden browser."
+    "verificationFailed": "Vi kunne ikke bekræfte, at denne tilmelding kom fra et menneske. Prøv venligst igen, eller brug en anden browser.",
+    "enableJavaScript": "Aktivér JavaScript for at tilmelde dig nyhedsbrevet."
   },
   "faq": {
     "eyebrow": "FAQ",

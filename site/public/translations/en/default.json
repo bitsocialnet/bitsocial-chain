@@ -243,7 +243,8 @@
     "chainError": "Something went wrong. Please try again.",
     "unavailable": "Newsletter signup is temporarily unavailable.",
     "privacy": "No spam, ever. Unsubscribe anytime.",
-    "verificationFailed": "We couldn't confirm this signup came from a person. Please try again, or try another browser."
+    "verificationFailed": "We couldn't confirm this signup came from a person. Please try again, or try another browser.",
+    "enableJavaScript": "Enable JavaScript to subscribe to the newsletter."
   },
   "faq": {
     "eyebrow": "FAQ",

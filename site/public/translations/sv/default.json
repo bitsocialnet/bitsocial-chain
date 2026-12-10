@@ -243,7 +243,8 @@
     "chainError": "Något gick fel. Försök igen.",
     "unavailable": "Nyhetsbrevsprenumeration är tillfälligt otillgänglig.",
     "privacy": "Ingen skräppost, någonsin. Avsluta prenumerationen när som helst.",
-    "verificationFailed": "Vi kunde inte bekräfta att den här anmälan kom från en person. Försök igen, eller prova en annan webbläsare."
+    "verificationFailed": "Vi kunde inte bekräfta att den här anmälan kom från en person. Försök igen, eller prova en annan webbläsare.",
+    "enableJavaScript": "Aktivera JavaScript för att prenumerera på nyhetsbrevet."
   },
   "faq": {
     "eyebrow": "FAQ",

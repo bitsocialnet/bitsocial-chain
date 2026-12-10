@@ -243,7 +243,8 @@
     "chainError": "Alguna cosa ha anat malament. Torna-ho a provar.",
     "unavailable": "La inscripció al butlletí no està disponible temporalment.",
     "privacy": "Mai spam. Pots donar-te de baixa quan vulguis.",
-    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torna-ho a provar o fes servir un altre navegador."
+    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torna-ho a provar o fes servir un altre navegador.",
+    "enableJavaScript": "Activa JavaScript per subscriure’t al butlletí."
   },
   "faq": {
     "eyebrow": "FAQ",

@@ -243,7 +243,8 @@
     "chainError": "Ceva nu a mers bine. Încearcă din nou.",
     "unavailable": "Înscrierea la newsletter este temporar indisponibilă.",
     "privacy": "Fără spam, niciodată. Te poți dezabona oricând.",
-    "verificationFailed": "Nu am putut confirma că această înscriere vine de la o persoană. Încearcă din nou sau folosește alt browser."
+    "verificationFailed": "Nu am putut confirma că această înscriere vine de la o persoană. Încearcă din nou sau folosește alt browser.",
+    "enableJavaScript": "Activează JavaScript pentru a te abona la buletinul informativ."
   },
   "faq": {
     "eyebrow": "FAQ",

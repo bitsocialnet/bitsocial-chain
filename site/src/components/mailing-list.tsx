@@ -93,7 +93,11 @@ export default function MailingList() {
           </p>
 
           {staticPage && !staticFormAvailable ? (
-            <p className="text-sm text-muted-foreground">{t("mailingList.unavailable")}</p>
+            <p className="text-sm text-muted-foreground">
+              {isNewsletterConfigured
+                ? t("mailingList.enableJavaScript")
+                : t("mailingList.unavailable")}
+            </p>
           ) : formState === "success" ? (
             <div className="flex items-center justify-center gap-2 font-display font-medium text-foreground/90">
               <Check className="h-5 w-5" aria-hidden="true" />

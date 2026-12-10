@@ -243,7 +243,8 @@
     "chainError": "Coś poszło nie tak. Spróbuj ponownie.",
     "unavailable": "Zapisanie się do newslettera jest tymczasowo niedostępne.",
     "privacy": "Nigdy spamu. Możesz zrezygnować w dowolnym momencie.",
-    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki."
+    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki.",
+    "enableJavaScript": "Włącz JavaScript, aby zapisać się do newslettera."
   },
   "faq": {
     "eyebrow": "Najczęstsze pytania",

@@ -243,7 +243,8 @@
     "chainError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "unavailable": "Die Newsletter-Anmeldung ist vorübergehend nicht verfügbar.",
     "privacy": "Kein Spam, versprochen. Jederzeit abmelden.",
-    "verificationFailed": "Wir konnten nicht bestätigen, dass diese Anmeldung von einem Menschen stammt. Bitte versuch es erneut oder nutze einen anderen Browser."
+    "verificationFailed": "Wir konnten nicht bestätigen, dass diese Anmeldung von einem Menschen stammt. Bitte versuch es erneut oder nutze einen anderen Browser.",
+    "enableJavaScript": "Aktiviere JavaScript, um den Newsletter zu abonnieren."
   },
   "faq": {
     "eyebrow": "FAQ",

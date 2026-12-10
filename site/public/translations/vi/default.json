@@ -243,7 +243,8 @@
     "chainError": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "unavailable": "Đăng ký nhận bản tin tạm thời không khả dụng.",
     "privacy": "Không bao giờ có spam. Bạn có thể hủy đăng ký bất cứ lúc nào.",
-    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác."
+    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác.",
+    "enableJavaScript": "Bật JavaScript để đăng ký nhận bản tin."
   },
   "faq": {
     "eyebrow": "Câu hỏi thường gặp",

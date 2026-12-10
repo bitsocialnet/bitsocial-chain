@@ -243,7 +243,8 @@
     "chainError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "unavailable": "Bülten kaydı geçici olarak kullanılamıyor.",
     "privacy": "Asla spam yok. İstediğiniz zaman abonelikten çıkabilirsiniz.",
-    "verificationFailed": "Bu kaydın bir insandan geldiğini doğrulayamadık. Lütfen tekrar deneyin veya başka bir tarayıcı deneyin."
+    "verificationFailed": "Bu kaydın bir insandan geldiğini doğrulayamadık. Lütfen tekrar deneyin veya başka bir tarayıcı deneyin.",
+    "enableJavaScript": "Bültene abone olmak için JavaScript’i etkinleştirin."
   },
   "faq": {
     "eyebrow": "SSS",

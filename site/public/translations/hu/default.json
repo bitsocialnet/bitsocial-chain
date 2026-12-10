@@ -243,7 +243,8 @@
     "chainError": "Valami hiba történt. Kérjük, próbáld újra.",
     "unavailable": "A hírlevél feliratkozás átmenetileg nem érhető el.",
     "privacy": "Soha nem küldünk kéretlen leveleket. Bármikor leiratkozhatsz.",
-    "verificationFailed": "Nem sikerült megerősítenünk, hogy ez a feliratkozás embertől származik. Próbáld újra, vagy próbálj ki egy másik böngészőt."
+    "verificationFailed": "Nem sikerült megerősítenünk, hogy ez a feliratkozás embertől származik. Próbáld újra, vagy próbálj ki egy másik böngészőt.",
+    "enableJavaScript": "A hírlevélre való feliratkozáshoz engedélyezd a JavaScriptet."
   },
   "faq": {
     "eyebrow": "GYIK",

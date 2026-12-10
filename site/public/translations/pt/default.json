@@ -243,7 +243,8 @@
     "chainError": "Algo deu errado. Tente novamente.",
     "unavailable": "A inscrição na newsletter está temporariamente indisponível.",
     "privacy": "Sem spam, nunca. Cancele a inscrição quando quiser.",
-    "verificationFailed": "Não conseguimos confirmar que esta inscrição veio de uma pessoa. Tente novamente ou use outro navegador."
+    "verificationFailed": "Não conseguimos confirmar que esta inscrição veio de uma pessoa. Tente novamente ou use outro navegador.",
+    "enableJavaScript": "Ative o JavaScript para assinar a newsletter."
   },
   "faq": {
     "eyebrow": "FAQ",
