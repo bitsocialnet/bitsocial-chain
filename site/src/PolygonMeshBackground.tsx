@@ -435,12 +435,16 @@ function supportsDynamicMesh() {
   );
 }
 
-function StaticPolygonMeshBackground({ theme }: { theme: Theme }) {
+function StaticPolygonMeshBackground({ theme }: { theme?: Theme }) {
   return (
     <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
       <div
-        className="h-full w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${STATIC_POLYGON_MESH_FALLBACK_SOURCES[theme]})` }}
+        className="chain-static-mesh h-full w-full bg-cover bg-center bg-no-repeat"
+        style={
+          theme
+            ? { backgroundImage: `url(${STATIC_POLYGON_MESH_FALLBACK_SOURCES[theme]})` }
+            : undefined
+        }
       />
     </div>
   );
@@ -493,7 +497,7 @@ const PolygonMeshBackground = memo(function PolygonMeshBackground() {
     return initMesh(canvas, root, viewport, ctx, isDark, shouldAnimate, meshSeed);
   }, [isGraphicsModePending, meshSeed, shouldAnimate, shouldUseStaticFallback, theme]);
 
-  if (staticPage) return <StaticPolygonMeshBackground theme={theme} />;
+  if (staticPage) return <StaticPolygonMeshBackground />;
 
   if (isGraphicsModePending) {
     return <NoScriptStaticPolygonMeshBackground />;

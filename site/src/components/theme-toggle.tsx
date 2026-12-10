@@ -5,47 +5,38 @@ import { Button } from "@/components/ui/button";
 import { normalizeLanguageCode } from "@/lib/locales";
 import { localizedPageHref, useStaticPage } from "@/lib/static-page";
 import { useTheme } from "@/lib/useTheme";
+import { cn } from "@/lib/utils";
 
 export function NoJsThemeToggle({ mobile }: { mobile?: boolean }) {
   const { i18n, t } = useTranslation();
   const page = useStaticPage();
   if (!page) return null;
 
-  const currentTheme = page.theme;
-  const nextTheme = currentTheme === "dark" ? "light" : "dark";
   const language = normalizeLanguageCode(i18n.resolvedLanguage ?? i18n.language);
-  const href = `${localizedPageHref(page.pathname, language, nextTheme)}?theme=${nextTheme}`;
+  const themes = ["light", "dark"] as const;
 
-  if (mobile) {
+  return themes.map((currentTheme) => {
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    const href = `${localizedPageHref(page.pathname, language, nextTheme)}?theme=${nextTheme}`;
+    const Icon = currentTheme === "dark" ? Moon : Sun;
     return (
       <a
+        key={currentTheme}
         href={href}
         data-static-theme-toggle
-        className="flex w-full items-center justify-center rounded-full glass-card px-3 py-3 font-display text-sm text-muted-foreground transition-all hover:border-muted-foreground/40 hover:text-foreground"
+        aria-label={t("nav.theme")}
+        className={cn(
+          currentTheme === "dark" ? "hidden dark:inline-flex" : "inline-flex dark:hidden",
+          mobile
+            ? "w-full items-center justify-center gap-2 rounded-full glass-card px-3 py-3 font-display text-sm text-muted-foreground transition-all hover:border-muted-foreground/40 hover:text-foreground"
+            : "h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 hover:bg-border/70 hover:text-foreground focus-visible:bg-border/70",
+        )}
       >
-        <span className="flex items-center gap-2">
-          {currentTheme === "dark" ? (
-            <Moon className="h-4 w-4 shrink-0" />
-          ) : (
-            <Sun className="h-4 w-4 shrink-0" />
-          )}
-          <span>{t("nav.theme")}</span>
-        </span>
+        <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+        <span className={mobile ? undefined : "sr-only"}>{t("nav.theme")}</span>
       </a>
     );
-  }
-
-  return (
-    <a
-      href={href}
-      data-static-theme-toggle
-      aria-label={t("nav.theme")}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-all duration-200 hover:bg-border/70 hover:text-foreground focus-visible:bg-border/70"
-    >
-      {currentTheme === "dark" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-      <span className="sr-only">{t("nav.theme")}</span>
-    </a>
-  );
+  });
 }
 
 export function ThemeToggle({ mobile }: { mobile?: boolean }) {

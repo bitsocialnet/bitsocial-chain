@@ -32,6 +32,7 @@ test("the production prerender emits the four Chain pages and localized navigati
   const home = await html("/");
   assert.match(home, /<html lang="en" dir="ltr"/);
   assert.match(home, /<h1[^>]*>/);
+  assert.match(home, /class="chain-static-mesh[^"]*"><\/div>/);
   assert.match(home, /id="why-a-chain" class="section[^"]* is-visible"/);
   assert.match(await html("/dark/"), /id="why-a-chain" class="section[^"]* is-visible"/);
   assert.match(await html("/chart/"), /<polyline[^>]*points="[^"]+"/);

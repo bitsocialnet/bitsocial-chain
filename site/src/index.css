@@ -38,6 +38,14 @@
 @tailwind utilities;
 
 @layer utilities {
+  .chain-static-mesh {
+    background-image: url("/polygon-mesh-fallback-light-vector.svg");
+  }
+
+  .dark .chain-static-mesh {
+    background-image: url("/polygon-mesh-fallback-dark-vector.svg");
+  }
+
   /* Exo's large uppercase glyphs read slightly indented on left-aligned headlines. */
   .optical-display-start {
     margin-left: -0.035em;
