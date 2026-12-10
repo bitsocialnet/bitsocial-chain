@@ -243,7 +243,8 @@
     "chainError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "unavailable": "Bülten kaydı geçici olarak kullanılamıyor.",
     "privacy": "Asla spam yok. İstediğiniz zaman abonelikten çıkabilirsiniz.",
-    "verificationFailed": "Bu kaydın bir insandan geldiğini doğrulayamadık. Lütfen tekrar deneyin veya başka bir tarayıcı deneyin."
+    "verificationFailed": "Bu kaydın bir insandan geldiğini doğrulayamadık. Lütfen tekrar deneyin veya başka bir tarayıcı deneyin.",
+    "enableJavaScript": "Bültene abone olmak için JavaScript’i etkinleştirin."
   },
   "faq": {
     "eyebrow": "SSS",
@@ -784,7 +785,8 @@
       "kindProfile": "Bir profil",
       "opensIn": "Kayıtlar {{time}} içinde açılıyor. Bir adı şimdiden rezerve edebilirsiniz.",
       "opensOn": "Kayıtlar {{date}} tarihinde açılıyor.",
-      "notDeployed": "Kayıt defteri yakında yayına giriyor. Adları ve fiyatları şimdiden kontrol edebilirsiniz."
+      "notDeployed": "Kayıt defteri yakında yayına giriyor. Adları ve fiyatları şimdiden kontrol edebilirsiniz.",
+      "staticLead": "Canlı ad sorgulama ve cüzdan işlemleri JavaScript gerektirir."
     },
     "plate": {
       "inputLabelCommunity": "Topluluğunuzun adı",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Kalanları yeniden dene ({{count}})",
       "done": "Bitti"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Canlı veriler ve etkileşimli kontroller için JavaScript’i etkinleştirin."
   }
 }

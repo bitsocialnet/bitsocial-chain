@@ -243,7 +243,8 @@
     "chainError": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "unavailable": "Đăng ký nhận bản tin tạm thời không khả dụng.",
     "privacy": "Không bao giờ có spam. Bạn có thể hủy đăng ký bất cứ lúc nào.",
-    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác."
+    "verificationFailed": "Chúng tôi không thể xác nhận lượt đăng ký này do một người thực hiện. Vui lòng thử lại hoặc thử một trình duyệt khác.",
+    "enableJavaScript": "Bật JavaScript để đăng ký nhận bản tin."
   },
   "faq": {
     "eyebrow": "Câu hỏi thường gặp",
@@ -779,7 +780,8 @@
       "kindProfile": "Một hồ sơ",
       "opensIn": "Mở đăng ký sau {{time}}. Bạn có thể đặt trước một tên ngay bây giờ.",
       "opensOn": "Mở đăng ký vào {{date}}.",
-      "notDeployed": "Sổ đăng ký sắp ra mắt. Bạn đã có thể kiểm tra tên và giá ngay bây giờ."
+      "notDeployed": "Sổ đăng ký sắp ra mắt. Bạn đã có thể kiểm tra tên và giá ngay bây giờ.",
+      "staticLead": "Tra cứu tên theo thời gian thực và thao tác với ví cần JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Tên cộng đồng của bạn",
@@ -1200,5 +1202,8 @@
       "retryRemaining": "Thử lại phần còn lại ({{count}})",
       "done": "Xong"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Bật JavaScript để xem dữ liệu trực tiếp và sử dụng các điều khiển tương tác."
   }
 }

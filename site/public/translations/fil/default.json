@@ -243,7 +243,8 @@
     "chainError": "May nangyaring mali. Pakisubukang muli.",
     "unavailable": "Pansamantalang hindi available ang pag-sign up sa newsletter.",
     "privacy": "Walang spam, kailanman. Maaari kang mag-unsubscribe anumang oras.",
-    "verificationFailed": "Hindi namin nakumpirma na galing sa isang tao ang signup na ito. Pakisubukang muli, o gumamit ng ibang browser."
+    "verificationFailed": "Hindi namin nakumpirma na galing sa isang tao ang signup na ito. Pakisubukang muli, o gumamit ng ibang browser.",
+    "enableJavaScript": "I-enable ang JavaScript para makapag-subscribe sa newsletter."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -784,7 +785,8 @@
       "kindProfile": "Isang profile",
       "opensIn": "Magbubukas ang registration sa loob ng {{time}}. Puwede ka nang mag-reserve ng pangalan ngayon.",
       "opensOn": "Magbubukas ang registration sa {{date}}.",
-      "notDeployed": "Malapit nang ilunsad ang registry. Puwede nang tingnan ang mga pangalan at presyo ngayon."
+      "notDeployed": "Malapit nang ilunsad ang registry. Puwede nang tingnan ang mga pangalan at presyo ngayon.",
+      "staticLead": "Kailangan ang JavaScript para sa live na paghahanap ng pangalan at mga aksyon sa wallet."
     },
     "plate": {
       "inputLabelCommunity": "Pangalan ng komunidad mo",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Subukang muli ang mga natitira ({{count}})",
       "done": "Tapos na"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Paganahin ang JavaScript para sa live na data at mga interaktibong kontrol."
   }
 }

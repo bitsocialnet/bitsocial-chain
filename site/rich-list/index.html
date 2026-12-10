@@ -65,9 +65,10 @@
               ? queryTheme
               : storedTheme === "light" || storedTheme === "dark"
                 ? storedTheme
-                : window.matchMedia("(prefers-color-scheme: light)").matches
-                  ? "light"
-                  : "dark";
+                : document.documentElement.dataset.staticTheme === "dark" ||
+                    !window.matchMedia("(prefers-color-scheme: light)").matches
+                  ? "dark"
+                  : "light";
           document.documentElement.classList.toggle("dark", theme === "dark");
           if (queryTheme === "light" || queryTheme === "dark") {
             window.localStorage.setItem("bso-theme", queryTheme);

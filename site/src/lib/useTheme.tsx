@@ -16,7 +16,10 @@ function getInitialTheme(): Theme {
     // Storage throws when the browser blocks site data; the system scheme decides then.
   }
 
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return document.documentElement.dataset?.staticTheme === "dark" ||
+    !window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "dark"
+    : "light";
 }
 
 function applyTheme(theme: Theme) {
@@ -28,8 +31,14 @@ const ThemeContext = createContext<{
   toggle: () => void;
 } | null>(null);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: React.ReactNode;
+  initialTheme?: Theme;
+}) {
+  const [theme, setTheme] = useState<Theme>(() => initialTheme ?? getInitialTheme());
 
   useEffect(() => {
     applyTheme(theme);
@@ -41,7 +50,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem("bso-theme", next);
     } catch {
-      // Without storage the choice lasts until the page is closed.
+      // The current page can still apply the selected theme.
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("theme")) {
+      const page = url.pathname.replace(/^\/dark(?=\/|$)/, "") || "/";
+      url.pathname = next === "dark" ? `/dark${page}` : page;
+      url.searchParams.set("theme", next);
+      window.history.replaceState(window.history.state, "", url);
     }
     setTheme(next);
   };

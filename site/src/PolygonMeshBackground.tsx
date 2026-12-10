@@ -1,3 +1,4 @@
+import { useStaticPage } from "@/lib/static-page";
 import { memo, useEffect, useRef, useState } from "react";
 import { useGraphicsMode } from "./lib/graphics-mode";
 import { useTheme, type Theme } from "./lib/useTheme";
@@ -434,12 +435,16 @@ function supportsDynamicMesh() {
   );
 }
 
-function StaticPolygonMeshBackground({ theme }: { theme: Theme }) {
+function StaticPolygonMeshBackground({ theme }: { theme?: Theme }) {
   return (
     <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
       <div
-        className="h-full w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${STATIC_POLYGON_MESH_FALLBACK_SOURCES[theme]})` }}
+        className="chain-static-mesh h-full w-full bg-cover bg-center bg-no-repeat"
+        style={
+          theme
+            ? { backgroundImage: `url(${STATIC_POLYGON_MESH_FALLBACK_SOURCES[theme]})` }
+            : undefined
+        }
       />
     </div>
   );
@@ -459,6 +464,7 @@ const PolygonMeshBackground = memo(function PolygonMeshBackground() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const meshSeedRef = useRef<number | null>(null);
   const { theme } = useTheme();
+  const staticPage = useStaticPage();
   const graphicsMode = useGraphicsMode();
   const [didCanvasInitFail, setDidCanvasInitFail] = useState(false);
   const isGraphicsModePending = graphicsMode === "pending";
@@ -490,6 +496,8 @@ const PolygonMeshBackground = memo(function PolygonMeshBackground() {
 
     return initMesh(canvas, root, viewport, ctx, isDark, shouldAnimate, meshSeed);
   }, [isGraphicsModePending, meshSeed, shouldAnimate, shouldUseStaticFallback, theme]);
+
+  if (staticPage) return <StaticPolygonMeshBackground />;
 
   if (isGraphicsModePending) {
     return <NoScriptStaticPolygonMeshBackground />;

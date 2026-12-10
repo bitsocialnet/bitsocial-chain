@@ -243,7 +243,8 @@
     "chainError": "Diçka shkoi keq. Provo përsëri, të lutem.",
     "unavailable": "Regjistrimi në buletinin e lajmeve nuk është i disponueshëm përkohësisht.",
     "privacy": "Pa spam, asnjëherë. Çregjistrohu kur të duash.",
-    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Të lutem, provo përsëri ose përdor një shfletues tjetër."
+    "verificationFailed": "Nuk arritëm të konfirmojmë që ky regjistrim vjen nga një person. Të lutem, provo përsëri ose përdor një shfletues tjetër.",
+    "enableJavaScript": "Aktivizo JavaScript për t’u abonuar në buletinin informativ."
   },
   "faq": {
     "eyebrow": "Pyetje të shpeshta",
@@ -784,7 +785,8 @@
       "kindProfile": "Një profil",
       "opensIn": "Regjistrimi hapet pas {{time}}. Mund të rezervosh një emër që tani.",
       "opensOn": "Regjistrimi hapet më {{date}}.",
-      "notDeployed": "Regjistri nis së shpejti. Emrat dhe çmimet mund t'i kontrollosh që tani."
+      "notDeployed": "Regjistri nis së shpejti. Emrat dhe çmimet mund t'i kontrollosh që tani.",
+      "staticLead": "Kërkimi i emrave në kohë reale dhe veprimet me portofolin kërkojnë JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Emri i komunitetit tënd",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Riprovo të mbeturat ({{count}})",
       "done": "U krye"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktivizoni JavaScript për të parë të dhënat në kohë reale dhe për të përdorur kontrollet interaktive."
   }
 }

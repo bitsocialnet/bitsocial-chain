@@ -243,7 +243,8 @@
     "chainError": "Noe gikk galt. Prøv igjen.",
     "unavailable": "Påmelding til nyhetsbrevet er midlertidig utilgjengelig.",
     "privacy": "Ingen spam, aldri. Du kan melde deg av når som helst.",
-    "verificationFailed": "Vi kunne ikke bekrefte at denne påmeldingen kom fra et menneske. Prøv igjen, eller prøv en annen nettleser."
+    "verificationFailed": "Vi kunne ikke bekrefte at denne påmeldingen kom fra et menneske. Prøv igjen, eller prøv en annen nettleser.",
+    "enableJavaScript": "Aktiver JavaScript for å abonnere på nyhetsbrevet."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -784,7 +785,8 @@
       "kindProfile": "En profil",
       "opensIn": "Registreringen åpner om {{time}}. Du kan reservere et navn allerede nå.",
       "opensOn": "Registreringen åpner {{date}}.",
-      "notDeployed": "Registeret lanseres snart. Navn og priser kan sjekkes allerede nå."
+      "notDeployed": "Registeret lanseres snart. Navn og priser kan sjekkes allerede nå.",
+      "staticLead": "Direkte navneoppslag og handlinger i lommeboken krever JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Navnet på fellesskapet ditt",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Prøv de gjenstående på nytt ({{count}})",
       "done": "Ferdig"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktiver JavaScript for å se live-data og bruke interaktive kontroller."
   }
 }

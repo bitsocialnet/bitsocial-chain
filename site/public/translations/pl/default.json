@@ -243,7 +243,8 @@
     "chainError": "Coś poszło nie tak. Spróbuj ponownie.",
     "unavailable": "Zapisanie się do newslettera jest tymczasowo niedostępne.",
     "privacy": "Nigdy spamu. Możesz zrezygnować w dowolnym momencie.",
-    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki."
+    "verificationFailed": "Nie udało nam się potwierdzić, że ten zapis pochodzi od człowieka. Spróbuj ponownie lub użyj innej przeglądarki.",
+    "enableJavaScript": "Włącz JavaScript, aby zapisać się do newslettera."
   },
   "faq": {
     "eyebrow": "Najczęstsze pytania",
@@ -794,7 +795,8 @@
       "kindProfile": "Profil",
       "opensIn": "Rejestracja ruszy za {{time}}. Nazwę możesz zarezerwować już teraz.",
       "opensOn": "Rejestracja ruszy {{date}}.",
-      "notDeployed": "Rejestr wkrótce wystartuje. Nazwy i ceny możesz sprawdzić już teraz."
+      "notDeployed": "Rejestr wkrótce wystartuje. Nazwy i ceny możesz sprawdzić już teraz.",
+      "staticLead": "Wyszukiwanie nazw na żywo i operacje w portfelu wymagają JavaScriptu."
     },
     "plate": {
       "inputLabelCommunity": "Nazwa twojej społeczności",
@@ -1215,5 +1217,8 @@
       "retryRemaining": "Ponów pozostałe ({{count}})",
       "done": "Gotowe"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Włącz JavaScript, aby zobaczyć dane na żywo i korzystać z interaktywnych elementów sterujących."
   }
 }

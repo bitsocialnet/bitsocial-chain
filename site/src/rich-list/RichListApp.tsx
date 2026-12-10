@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import BackToTop from "@/components/back-to-top";
 import Footer from "@/components/footer";
 import Topbar, { TopbarSpacer } from "@/components/topbar";
+import { useStaticPage } from "@/lib/static-page";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import PolygonMeshBackground from "@/PolygonMeshBackground";
 import Airdrops from "./Airdrops";
 import HoldersTable from "./HoldersTable";
+import StaticHoldersTable from "./StaticHoldersTable";
 import History from "./History";
 import LinkedWallets from "./LinkedWallets";
 import Method from "./Method";
@@ -30,6 +32,7 @@ export default function RichListApp() {
 function RichListPage() {
   useHashScroll();
   const { t } = useTranslation();
+  const staticPage = useStaticPage();
 
   return (
     <div className="shell rl-page">
@@ -44,6 +47,7 @@ function RichListPage() {
               <h1 className="section-title">{t("richList.hero.title")}</h1>
               <p className="rl-lead">{t("richList.hero.lead")}</p>
               <LiveStatus />
+              {staticPage ? <p className="rl-note">{t("snapshot.enableJavaScript")}</p> : null}
             </div>
             <SupplyStrip />
             <nav className="rl-chapters glass-card" aria-labelledby="rl-chapters-title">
@@ -74,9 +78,9 @@ function RichListPage() {
           <RichSection
             id="holders"
             title={t("richList.table.title")}
-            lead={t("richList.table.lead")}
+            lead={staticPage ? undefined : t("richList.table.lead")}
           >
-            <HoldersTable />
+            {staticPage ? <StaticHoldersTable /> : <HoldersTable />}
           </RichSection>
 
           <LinkedWallets />

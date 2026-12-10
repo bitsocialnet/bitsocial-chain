@@ -243,7 +243,8 @@
     "chainError": "문제가 발생했습니다. 다시 시도해 주세요.",
     "unavailable": "뉴스레터 가입은 일시적으로 이용할 수 없습니다.",
     "privacy": "스팸은 절대 없습니다. 언제든지 구독을 취소할 수 있어요.",
-    "verificationFailed": "이 가입이 사람에 의한 것인지 확인할 수 없었습니다. 다시 시도하거나 다른 브라우저로 시도해 주세요."
+    "verificationFailed": "이 가입이 사람에 의한 것인지 확인할 수 없었습니다. 다시 시도하거나 다른 브라우저로 시도해 주세요.",
+    "enableJavaScript": "뉴스레터를 구독하려면 JavaScript를 활성화하세요."
   },
   "faq": {
     "eyebrow": "자주 묻는 질문",
@@ -779,7 +780,8 @@
       "kindProfile": "프로필",
       "opensIn": "{{time}} 후에 등록이 시작됩니다. 지금 이름을 예약할 수 있습니다.",
       "opensOn": "{{date}}에 등록이 시작됩니다.",
-      "notDeployed": "레지스트리가 곧 출시됩니다. 이름과 가격은 지금 확인할 수 있습니다."
+      "notDeployed": "레지스트리가 곧 출시됩니다. 이름과 가격은 지금 확인할 수 있습니다.",
+      "staticLead": "실시간 이름 조회와 지갑 작업에는 JavaScript가 필요합니다."
     },
     "plate": {
       "inputLabelCommunity": "커뮤니티 이름",
@@ -1200,5 +1202,8 @@
       "retryRemaining": "남은 항목 다시 시도 ({{count}})",
       "done": "완료"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "실시간 데이터와 대화형 기능을 사용하려면 JavaScript를 활성화하세요."
   }
 }

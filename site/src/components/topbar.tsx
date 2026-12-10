@@ -22,6 +22,7 @@ import {
   NAMES_PATH,
   RICH_LIST_PATH,
 } from "@/lib/site";
+import { useStaticPage } from "@/lib/static-page";
 import { cn, getScrollBehavior } from "@/lib/utils";
 
 // Every topbar control is an explicit 44px flex-centred box on every pointer type, matching the
@@ -205,11 +206,9 @@ function TopbarLinks({ links, onNavClick }: { links: ExternalLink[]; onNavClick:
 function DesktopNavigation({
   links,
   onNavClick,
-  includeNoJsControls = true,
 }: {
   links: ExternalLink[];
   onNavClick: () => void;
-  includeNoJsControls?: boolean;
 }) {
   return (
     <div className="topbar-desktop-nav flex h-11 items-center">
@@ -222,14 +221,6 @@ function DesktopNavigation({
         <div className="js-only">
           <ThemeToggle />
         </div>
-        {includeNoJsControls ? (
-          <noscript>
-            <div className="topbar-nojs-controls nojs-inline-flex items-center gap-2">
-              <NoJsLanguageSelector />
-              <NoJsThemeToggle />
-            </div>
-          </noscript>
-        ) : null}
       </div>
     </div>
   );
@@ -258,9 +249,7 @@ function NoJsMobileMenu({ links }: { links: ExternalLink[] }) {
         </nav>
 
         <div className="mt-2 flex flex-col gap-3 border-t border-border/30 pt-4">
-          <div>
-            <NoJsThemeToggle mobile />
-          </div>
+          <NoJsThemeToggle mobile />
           <div>
             <NoJsLanguageSelector mobile />
           </div>
@@ -270,7 +259,42 @@ function NoJsMobileMenu({ links }: { links: ExternalLink[] }) {
   );
 }
 
+function StaticTopbar({ page }: { page: TopbarPage }) {
+  const { t } = useTranslation();
+  const links = useTopbarLinks();
+
+  return (
+    <TopbarPageContext.Provider value={page}>
+      <nav
+        className="topbar-position fixed z-50 mx-auto max-w-7xl"
+        aria-label={t("topbar.navLabel")}
+      >
+        <div className="topbar-frosted rounded-full">
+          <div className="flex min-h-11 items-center justify-between gap-2 px-4 py-2 md:px-5">
+            <a href="/" className="inline-flex shrink-0 items-center gap-1 font-display text-xl">
+              <img src="/logo-small.png" width={32} height={32} alt="" />
+              Bitsocial Chain
+            </a>
+            <div className="chain-static-desktop-nav flex items-center gap-4">
+              <TopbarLinks links={links} onNavClick={() => {}} />
+              <div className="flex items-center gap-2">
+                <NoJsLanguageSelector />
+                <NoJsThemeToggle />
+              </div>
+            </div>
+            <NoJsMobileMenu links={links} />
+          </div>
+        </div>
+      </nav>
+    </TopbarPageContext.Provider>
+  );
+}
+
 export default function Topbar({ page = "home" }: { page?: TopbarPage }) {
+  return useStaticPage() ? <StaticTopbar page={page} /> : <InteractiveTopbar page={page} />;
+}
+
+function InteractiveTopbar({ page }: { page: TopbarPage }) {
   const { t } = useTranslation();
   const links = useTopbarLinks();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -405,11 +429,7 @@ export default function Topbar({ page = "home" }: { page?: TopbarPage }) {
               aria-hidden="true"
               className="pointer-events-none invisible absolute left-0 top-0 whitespace-nowrap"
             >
-              <DesktopNavigation
-                links={links}
-                onNavClick={handleNavClick}
-                includeNoJsControls={false}
-              />
+              <DesktopNavigation links={links} onNavClick={handleNavClick} />
             </div>
 
             <div ref={topbarContentRef} className="flex h-11 items-center justify-between">
@@ -438,10 +458,6 @@ export default function Topbar({ page = "home" }: { page?: TopbarPage }) {
               ) : (
                 <DesktopNavigation links={links} onNavClick={handleNavClick} />
               )}
-
-              <noscript>
-                <NoJsMobileMenu links={links} />
-              </noscript>
             </div>
           </div>
           <MobileMenu

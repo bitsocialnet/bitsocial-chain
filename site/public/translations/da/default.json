@@ -243,7 +243,8 @@
     "chainError": "Noget gik galt. Prøv venligst igen.",
     "unavailable": "Tilmelding til nyhedsbrevet er midlertidigt utilgængelig.",
     "privacy": "Ingen spam, nogensinde. Du kan afmelde dig når som helst.",
-    "verificationFailed": "Vi kunne ikke bekræfte, at denne tilmelding kom fra et menneske. Prøv venligst igen, eller brug en anden browser."
+    "verificationFailed": "Vi kunne ikke bekræfte, at denne tilmelding kom fra et menneske. Prøv venligst igen, eller brug en anden browser.",
+    "enableJavaScript": "Aktivér JavaScript for at tilmelde dig nyhedsbrevet."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -784,7 +785,8 @@
       "kindProfile": "En profil",
       "opensIn": "Registreringen åbner om {{time}}. Du kan reservere et navn allerede nu.",
       "opensOn": "Registreringen åbner {{date}}.",
-      "notDeployed": "Registret lanceres snart. Navne og priser kan tjekkes allerede nu."
+      "notDeployed": "Registret lanceres snart. Navne og priser kan tjekkes allerede nu.",
+      "staticLead": "Liveopslag af navne og handlinger i din wallet kræver JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Dit fællesskabs navn",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Prøv de resterende igen ({{count}})",
       "done": "Færdig"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktivér JavaScript for at få live data og interaktive kontroller."
   }
 }

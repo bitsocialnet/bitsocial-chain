@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import autoprefixer from "autoprefixer";
 import tailwindcss from "tailwindcss";
+import staticPagesPlugin, { staticPagesDevPlugin } from "./scripts/static-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * These pages render entirely in the browser, and each HTML entry reaches its page through a
- * chain of dynamic imports (entry, bootstrap, page chunk, then the translations), so nothing
- * paints until four requests have run one after another. Listing the page's chunks, its
+ * Each HTML entry reaches its interactive page through a chain of dynamic imports (entry,
+ * bootstrap, page chunk, then the translations). Listing the page's chunks, its
  * stylesheets and the English translations (always fetched: the language itself or its
  * fallback) in the HTML lets them all download with the document.
  */
@@ -76,8 +76,7 @@ function pagePreloadPlugin(): Plugin {
   };
 }
 
-// Static marketing SPA for Bitsocial Chain. Mirrors the about/ app's build wiring
-// (root + config-relative Tailwind) but without SSR, proxies, or P2P polyfills.
+// Bitsocial Chain publishes static HTML and mounts the interactive app in the browser.
 export default defineConfig(({ mode }) => ({
   root: __dirname,
   base: "./",
@@ -87,7 +86,7 @@ export default defineConfig(({ mode }) => ({
       ...(mode === "profiling" ? { "react-dom/client": "react-dom/profiling" } : {}),
     },
   },
-  plugins: [react(), pagePreloadPlugin()],
+  plugins: [react(), pagePreloadPlugin(), staticPagesDevPlugin(), staticPagesPlugin()],
   build: {
     outDir: path.resolve(__dirname, mode === "profiling" ? "dist-profile" : "dist"),
     minify: mode === "profiling" ? false : undefined,

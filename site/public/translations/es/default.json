@@ -243,7 +243,8 @@
     "chainError": "Algo salió mal. Inténtalo de nuevo.",
     "unavailable": "El registro al boletín no está disponible temporalmente.",
     "privacy": "Nunca enviamos spam. Puedes darte de baja en cualquier momento.",
-    "verificationFailed": "No pudimos confirmar que este registro viniera de una persona. Inténtalo de nuevo o prueba con otro navegador."
+    "verificationFailed": "No pudimos confirmar que este registro viniera de una persona. Inténtalo de nuevo o prueba con otro navegador.",
+    "enableJavaScript": "Activa JavaScript para suscribirte al boletín."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -789,7 +790,8 @@
       "kindProfile": "Un perfil",
       "opensIn": "El registro abre en {{time}}. Ya puedes reservar un nombre.",
       "opensOn": "El registro abre el {{date}}.",
-      "notDeployed": "El registro se lanza pronto. Ya puedes consultar nombres y precios."
+      "notDeployed": "El registro se lanza pronto. Ya puedes consultar nombres y precios.",
+      "staticLead": "Las consultas de nombres en tiempo real y las acciones con la cartera requieren JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "El nombre de tu comunidad",
@@ -1210,5 +1212,8 @@
       "retryRemaining": "Reintentar los restantes ({{count}})",
       "done": "Listo"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Activa JavaScript para ver datos en directo y usar los controles interactivos."
   }
 }

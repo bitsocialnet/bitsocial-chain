@@ -38,6 +38,14 @@
 @tailwind utilities;
 
 @layer utilities {
+  .chain-static-mesh {
+    background-image: url("/polygon-mesh-fallback-light-vector.svg");
+  }
+
+  .dark .chain-static-mesh {
+    background-image: url("/polygon-mesh-fallback-dark-vector.svg");
+  }
+
   /* Exo's large uppercase glyphs read slightly indented on left-aligned headlines. */
   .optical-display-start {
     margin-left: -0.035em;
@@ -627,5 +635,67 @@
   .image-rendering-pixelated {
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+  }
+}
+
+.chain-static-page .js-only {
+  display: none !important;
+}
+
+.chain-static-page [style*="opacity:0;"],
+.chain-static-page [style$="opacity:0"] {
+  opacity: 1 !important;
+}
+
+.chain-static-page [style*="transform:translate"],
+.chain-static-page [style*="transform:scale"] {
+  transform: none !important;
+}
+
+.chain-static-page .topbar-frosted {
+  overflow: visible;
+  background-color: hsl(var(--background));
+}
+
+.chain-static-page .nojs-mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.chain-static-page .nojs-mobile-panel,
+.chain-static-page .nojs-language-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.75rem);
+  inline-size: min(28rem, calc(100vw - 2.25rem));
+  max-block-size: calc(100vh - 6rem);
+  max-block-size: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 60;
+  background-color: hsl(var(--background));
+}
+
+.chain-static-page .nojs-mobile-panel {
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: 1.5rem;
+}
+
+.chain-static-page .rl-table-scroll {
+  overflow-x: auto;
+}
+
+.chain-static-page .rl-table .rl-address-full {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .chain-static-page .chain-static-desktop-nav {
+    display: none;
+  }
+
+  .chain-static-page .nojs-mobile-menu {
+    display: block;
   }
 }

@@ -243,7 +243,8 @@
     "chainError": "出错了。请重试。",
     "unavailable": "暂时无法订阅通讯。",
     "privacy": "绝不发垃圾邮件。可随时取消订阅。",
-    "verificationFailed": "我们无法确认这次订阅来自真人。请重试，或换一个浏览器试试。"
+    "verificationFailed": "我们无法确认这次订阅来自真人。请重试，或换一个浏览器试试。",
+    "enableJavaScript": "启用 JavaScript 以订阅新闻通讯。"
   },
   "faq": {
     "eyebrow": "常见问题",
@@ -779,7 +780,8 @@
       "kindProfile": "个人资料",
       "opensIn": "注册将在 {{time}} 后开放。你现在就可以预留名称。",
       "opensOn": "注册将于 {{date}} 开放。",
-      "notDeployed": "注册表即将上线。现在已可查询名称和价格。"
+      "notDeployed": "注册表即将上线。现在已可查询名称和价格。",
+      "staticLead": "实时查询名称和操作钱包需要 JavaScript。"
     },
     "plate": {
       "inputLabelCommunity": "你的社区名称",
@@ -1200,5 +1202,8 @@
       "retryRemaining": "重试剩余项（{{count}}）",
       "done": "完成"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "启用 JavaScript 即可查看实时数据并使用交互控件。"
   }
 }

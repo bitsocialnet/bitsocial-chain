@@ -1,3 +1,4 @@
+import { useStaticPage } from "@/lib/static-page";
 import type { ReactNode } from "react";
 import { type SectionId, useSectionCopy } from "@/lib/faq";
 import { useReveal } from "../lib/useReveal";
@@ -23,13 +24,14 @@ export function SectionFrame({
   children,
   quote,
 }: SectionFrameProps) {
+  const staticPage = useStaticPage();
   const { ref, revealed } = useReveal<HTMLElement>();
 
   return (
     <section
       ref={ref}
       id={id}
-      className={`section${className ? ` ${className}` : ""}${revealed ? " is-visible" : ""}`}
+      className={`section${className ? ` ${className}` : ""}${staticPage || revealed ? " is-visible" : ""}`}
       aria-labelledby={`${id}-title`}
     >
       <div className="section-inner">

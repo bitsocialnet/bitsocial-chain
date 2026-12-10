@@ -243,7 +243,8 @@
     "chainError": "Er ging iets mis. Probeer het opnieuw.",
     "unavailable": "Aanmelden voor de nieuwsbrief is tijdelijk niet beschikbaar.",
     "privacy": "Geen spam, nooit. U kunt zich op elk moment uitschrijven.",
-    "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser."
+    "verificationFailed": "We konden niet bevestigen dat deze aanmelding van een persoon komt. Probeer het opnieuw of probeer een andere browser.",
+    "enableJavaScript": "Schakel JavaScript in om je aan te melden voor de nieuwsbrief."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -784,7 +785,8 @@
       "kindProfile": "Een profiel",
       "opensIn": "De registratie opent over {{time}}. Je kunt nu al een naam reserveren.",
       "opensOn": "De registratie opent op {{date}}.",
-      "notDeployed": "Het register komt binnenkort. Namen en prijzen kun je nu al controleren."
+      "notDeployed": "Het register komt binnenkort. Namen en prijzen kun je nu al controleren.",
+      "staticLead": "Voor het live opzoeken van namen en voor handelingen met je wallet is JavaScript vereist."
     },
     "plate": {
       "inputLabelCommunity": "De naam van je community",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Resterende wijzigingen opnieuw proberen ({{count}})",
       "done": "Klaar"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Schakel JavaScript in voor livegegevens en interactieve bediening."
   }
 }

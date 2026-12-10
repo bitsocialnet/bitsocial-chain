@@ -243,7 +243,8 @@
     "chainError": "Jokin meni pieleen. Yritä uudelleen.",
     "unavailable": "Uutiskirjeen tilaus ei ole tilapäisesti käytettävissä.",
     "privacy": "Ei koskaan roskapostia. Voit perua tilauksen milloin tahansa.",
-    "verificationFailed": "Emme pystyneet varmistamaan, että tämä tilaus tuli ihmiseltä. Yritä uudelleen tai kokeile toista selainta."
+    "verificationFailed": "Emme pystyneet varmistamaan, että tämä tilaus tuli ihmiseltä. Yritä uudelleen tai kokeile toista selainta.",
+    "enableJavaScript": "Ota JavaScript käyttöön, jotta voit tilata uutiskirjeen."
   },
   "faq": {
     "eyebrow": "UKK",
@@ -784,7 +785,8 @@
       "kindProfile": "Profiili",
       "opensIn": "Rekisteröinti avautuu {{time}} kuluttua. Voit varata nimen jo nyt.",
       "opensOn": "Rekisteröinti avautuu {{date}}.",
-      "notDeployed": "Rekisteri käynnistyy pian. Nimet ja hinnat voi tarkistaa jo nyt."
+      "notDeployed": "Rekisteri käynnistyy pian. Nimet ja hinnat voi tarkistaa jo nyt.",
+      "staticLead": "Reaaliaikaiset nimihaut ja lompakkotoiminnot edellyttävät JavaScriptiä."
     },
     "plate": {
       "inputLabelCommunity": "Yhteisösi nimi",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Yritä jäljellä olevia uudelleen ({{count}})",
       "done": "Valmis"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Ota JavaScript käyttöön, niin saat reaaliaikaiset tiedot ja voit käyttää vuorovaikutteisia toimintoja."
   }
 }

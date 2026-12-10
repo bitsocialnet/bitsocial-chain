@@ -243,7 +243,8 @@
     "chainError": "Alguna cosa ha anat malament. Torna-ho a provar.",
     "unavailable": "La inscripció al butlletí no està disponible temporalment.",
     "privacy": "Mai spam. Pots donar-te de baixa quan vulguis.",
-    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torna-ho a provar o fes servir un altre navegador."
+    "verificationFailed": "No hem pogut confirmar que aquesta subscripció vingui d'una persona. Torna-ho a provar o fes servir un altre navegador.",
+    "enableJavaScript": "Activa JavaScript per subscriure’t al butlletí."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -789,7 +790,8 @@
       "kindProfile": "Un perfil",
       "opensIn": "El registre s'obre d'aquí a {{time}}. Ja pots reservar un nom.",
       "opensOn": "El registre s'obre el {{date}}.",
-      "notDeployed": "El registre es llança aviat. Ja pots consultar noms i preus."
+      "notDeployed": "El registre es llança aviat. Ja pots consultar noms i preus.",
+      "staticLead": "Les consultes de noms en directe i les accions de la cartera requereixen JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "El nom de la teva comunitat",
@@ -1210,5 +1212,8 @@
       "retryRemaining": "Torna a provar els restants ({{count}})",
       "done": "Fet"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Activau el JavaScript per veure dades en directe i utilitzar els controls interactius."
   }
 }

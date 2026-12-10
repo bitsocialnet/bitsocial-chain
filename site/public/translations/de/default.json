@@ -243,7 +243,8 @@
     "chainError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "unavailable": "Die Newsletter-Anmeldung ist vorübergehend nicht verfügbar.",
     "privacy": "Kein Spam, versprochen. Jederzeit abmelden.",
-    "verificationFailed": "Wir konnten nicht bestätigen, dass diese Anmeldung von einem Menschen stammt. Bitte versuch es erneut oder nutze einen anderen Browser."
+    "verificationFailed": "Wir konnten nicht bestätigen, dass diese Anmeldung von einem Menschen stammt. Bitte versuch es erneut oder nutze einen anderen Browser.",
+    "enableJavaScript": "Aktiviere JavaScript, um den Newsletter zu abonnieren."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -784,7 +785,8 @@
       "kindProfile": "Ein Profil",
       "opensIn": "Die Registrierung öffnet in {{time}}. Du kannst schon jetzt einen Namen reservieren.",
       "opensOn": "Die Registrierung öffnet am {{date}}.",
-      "notDeployed": "Die Registry startet bald. Namen und Preise kannst du schon jetzt prüfen."
+      "notDeployed": "Die Registry startet bald. Namen und Preise kannst du schon jetzt prüfen.",
+      "staticLead": "Die Live-Namensabfrage und Aktionen mit der Wallet erfordern JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Name deiner Community",
@@ -1205,5 +1207,8 @@
       "retryRemaining": "Verbleibende erneut versuchen ({{count}})",
       "done": "Fertig"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Aktiviere JavaScript für Live-Daten und interaktive Bedienelemente."
   }
 }

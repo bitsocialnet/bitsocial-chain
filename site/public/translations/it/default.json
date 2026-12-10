@@ -243,7 +243,8 @@
     "chainError": "Qualcosa è andato storto. Riprova.",
     "unavailable": "L'iscrizione alla newsletter è temporaneamente non disponibile.",
     "privacy": "Niente spam, mai. Annulla l'iscrizione in qualsiasi momento.",
-    "verificationFailed": "Non siamo riusciti a confermare che questa iscrizione provenga da una persona. Riprova o prova con un altro browser."
+    "verificationFailed": "Non siamo riusciti a confermare che questa iscrizione provenga da una persona. Riprova o prova con un altro browser.",
+    "enableJavaScript": "Abilita JavaScript per iscriverti alla newsletter."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -789,7 +790,8 @@
       "kindProfile": "Un profilo",
       "opensIn": "Le registrazioni aprono tra {{time}}. Puoi già prenotare un nome.",
       "opensOn": "Le registrazioni aprono il {{date}}.",
-      "notDeployed": "Il registro arriva presto. Nomi e prezzi si possono già controllare."
+      "notDeployed": "Il registro arriva presto. Nomi e prezzi si possono già controllare.",
+      "staticLead": "La ricerca dei nomi in tempo reale e le operazioni con il wallet richiedono JavaScript."
     },
     "plate": {
       "inputLabelCommunity": "Il nome della tua comunità",
@@ -1210,5 +1212,8 @@
       "retryRemaining": "Riprova le rimanenti ({{count}})",
       "done": "Fatto"
     }
+  },
+  "snapshot": {
+    "enableJavaScript": "Attiva JavaScript per vedere i dati in tempo reale e usare i controlli interattivi."
   }
 }

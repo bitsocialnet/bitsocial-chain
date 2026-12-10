@@ -44,9 +44,16 @@ function replaceGlobal(t, name, value) {
 }
 
 /** A browser whose system scheme is `system`; `storage: null` blocks site data like a browser does. */
-function chainBrowser(t, { system, storage = new Map() }) {
+function chainBrowser(t, { system, storage = new Map(), href = "https://chain.bitsocial.net/" }) {
   const darkClass = { value: null };
   const window = {
+    location: new URL(href),
+    history: {
+      state: null,
+      replaceState: (_state, _unused, url) => {
+        window.location = new URL(url);
+      },
+    },
     matchMedia: (query) => ({ matches: query.includes(system) }),
   };
   Object.defineProperty(window, "localStorage", {
@@ -71,7 +78,7 @@ function chainBrowser(t, { system, storage = new Map() }) {
       },
     },
   });
-  return { darkClass, storage };
+  return { darkClass, storage, window };
 }
 
 test("the chain theme renders when the browser blocks site data", async (t) => {
@@ -109,6 +116,24 @@ test("a stored chain theme wins over the system", async (t) => {
   const runner = createHookRunner(() => ThemeProvider({ children: null }));
 
   assert.equal(runner.render().props.value.theme, "dark");
+});
+
+test("interactive theme changes keep explicit theme links consistent after reload", async (t) => {
+  const { storage, window } = chainBrowser(t, {
+    system: "light",
+    storage: new Map([["bso-theme", "dark"]]),
+    href: "https://chain.bitsocial.net/dark/languages/ar/names/?theme=dark&name=alice#faq",
+  });
+  const { ThemeProvider } = await loadChainModule("src/lib/useTheme.tsx");
+  const runner = createHookRunner(() => ThemeProvider({ children: null }));
+
+  runner.render().props.value.toggle();
+
+  assert.equal(runner.render().props.value.theme, "light");
+  assert.equal(storage.get("bso-theme"), "light");
+  assert.equal(window.location.pathname, "/languages/ar/names/");
+  assert.equal(window.location.search, "?theme=light&name=alice");
+  assert.equal(window.location.hash, "#faq");
 });
 
 const DAY_MS = 86_400_000;
@@ -194,4 +219,23 @@ test("rich list history does not retry a top-up that needs more pages than it ma
   await settle();
   assert.equal(requests.length, pages);
   assert.equal(runner.render().history, state.history);
+});
+
+test("choosing a language updates explicit localized URLs without changing page state", async () => {
+  const { updateExplicitLanguage } = await loadChainModule("src/lib/static-page.ts");
+  const darkNames = new URL("https://chain.bitsocial.net/dark/languages/ar/names/?name=alice#faq");
+  updateExplicitLanguage(darkNames, "en");
+  assert.equal(darkNames.pathname, "/dark/names/");
+  assert.equal(darkNames.searchParams.get("lang"), "en");
+  assert.equal(darkNames.searchParams.get("name"), "alice");
+  assert.equal(darkNames.hash, "#faq");
+
+  const chart = new URL("https://chain.bitsocial.net/languages/ar/chart/?lang=ar");
+  updateExplicitLanguage(chart, "it");
+  assert.equal(chart.pathname, "/languages/it/chart/");
+  assert.equal(chart.searchParams.get("lang"), "it");
+
+  const automatic = new URL("https://chain.bitsocial.net/rich-list/");
+  updateExplicitLanguage(automatic, "fr");
+  assert.equal(automatic.href, "https://chain.bitsocial.net/rich-list/");
 });
