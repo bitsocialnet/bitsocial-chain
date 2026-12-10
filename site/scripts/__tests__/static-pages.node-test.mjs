@@ -30,6 +30,7 @@ test("the production prerender emits the four Chain pages and localized navigati
   await plugin.closeBundle();
 
   const home = await html("/");
+  assert.match(home, /<html lang="en" dir="ltr"/);
   assert.match(home, /<h1[^>]*>/);
   assert.match(home, /id="why-a-chain" class="section[^"]* is-visible"/);
   assert.match(await html("/dark/"), /id="why-a-chain" class="section[^"]* is-visible"/);
@@ -45,7 +46,7 @@ test("the production prerender emits the four Chain pages and localized navigati
   assert.match(names, /<h2[^>]*id="nm-life-title"[^>]*>/);
   assert.match(names, /<h2[^>]*id="nm-eth-title"[^>]*>/);
   const darkNames = await html("/dark/names/");
-  assert.match(darkNames, /<html[^>]*class="dark"/);
+  assert.match(darkNames, /<html lang="en" dir="ltr" class="dark"/);
   assert.match(darkNames, /href="\/names\/\?theme=light"[^>]*data-static-theme-toggle/);
   assert.match(darkNames, /href="\/dark\/chart\/"/);
   assert.match(darkNames, /href="\/dark\/languages\/ar\/names\/"/);

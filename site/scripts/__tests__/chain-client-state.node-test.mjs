@@ -195,3 +195,22 @@ test("rich list history does not retry a top-up that needs more pages than it ma
   assert.equal(requests.length, pages);
   assert.equal(runner.render().history, state.history);
 });
+
+test("choosing a language updates explicit localized URLs without changing page state", async () => {
+  const { updateExplicitLanguage } = await loadChainModule("src/lib/static-page.ts");
+  const darkNames = new URL("https://chain.bitsocial.net/dark/languages/ar/names/?name=alice#faq");
+  updateExplicitLanguage(darkNames, "en");
+  assert.equal(darkNames.pathname, "/dark/names/");
+  assert.equal(darkNames.searchParams.get("lang"), "en");
+  assert.equal(darkNames.searchParams.get("name"), "alice");
+  assert.equal(darkNames.hash, "#faq");
+
+  const chart = new URL("https://chain.bitsocial.net/languages/ar/chart/?lang=ar");
+  updateExplicitLanguage(chart, "it");
+  assert.equal(chart.pathname, "/languages/it/chart/");
+  assert.equal(chart.searchParams.get("lang"), "it");
+
+  const automatic = new URL("https://chain.bitsocial.net/rich-list/");
+  updateExplicitLanguage(automatic, "fr");
+  assert.equal(automatic.href, "https://chain.bitsocial.net/rich-list/");
+});

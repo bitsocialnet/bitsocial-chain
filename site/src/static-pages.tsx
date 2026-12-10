@@ -77,7 +77,7 @@ function renderPage(
         .replace(
           /(<html\b[^>]*\blang=")en"/,
           (_attribute, prefix: string) =>
-            `${prefix}${code}" dir="${dir}"${theme === "dark" ? ' class="dark" data-static-theme="dark"' : ""}`,
+            `${prefix}${code}" dir="${dir ?? "ltr"}"${theme === "dark" ? ' class="dark" data-static-theme="dark"' : ""}`,
         )
         .replace(
           /<title>[^<]*<\/title>/,

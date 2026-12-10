@@ -10,7 +10,7 @@ import {
   SUPPORTED_LANGUAGES,
   type SupportedLanguage,
 } from "@/lib/locales";
-import { localizedPageHref, useStaticPage } from "@/lib/static-page";
+import { localizedPageHref, updateExplicitLanguage, useStaticPage } from "@/lib/static-page";
 import { cn } from "@/lib/utils";
 
 type LanguageEntry = SupportedLanguage;
@@ -137,8 +137,13 @@ export default function LanguageSelector({
   const activeLanguage = effectiveActiveIndex >= 0 ? filteredLanguages[effectiveActiveIndex] : null;
 
   const handleLanguageChange = useCallback(
-    (code: string) => {
-      i18n.changeLanguage(code);
+    (code: LanguageEntry["code"]) => {
+      const url = new URL(window.location.href);
+      updateExplicitLanguage(url, code);
+      if (url.href !== window.location.href) {
+        window.history.replaceState(window.history.state, "", url);
+      }
+      void i18n.changeLanguage(code);
       setOpen(false);
       setSearchQuery("");
       setActiveIndex(0);
