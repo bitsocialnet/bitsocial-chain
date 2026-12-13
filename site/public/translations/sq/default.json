@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototipi</proofLink> teston vetëm emrat .bso. <nativeLink>Native Rollups</nativeLink> janë alternativa më premtuese. Asnjë projekt nuk i ka përmbushur ende të gjitha <principlesLink>kërkesat për lançimin e rrjetit</principlesLink>."
     },
     "bsoNames": {
-      "title": "Një emër i vetëm .bso për të gjitha aplikacionet e Bitsocial.",
-      "supporting": "Bëje të lehtë gjetjen e komunitetit ose profilit tënd në aplikacionet e Bitsocial. Regjistro një emër në Ethereum duke filluar nga 0,0005 ETH në vit. Gas-i paguhet veçmas. Me portofolin tënd vendos se ku të çon emri.",
+      "title": "Emri yt .bso është një NFT.",
+      "supporting": "Një emër .bso i lehtë për t’u lexuar zë vendin e një çelësi të gjatë publik IPNS. Nëse e shet emrin në Ethereum, blerësi vendos se ku drejtohen abonimet e lidhura me atë emër. Një audiencë më e madhe mund ta rrisë vlerën e emrit në rishitje.",
       "manage": "Ke tashmë një emër? <manageLink>Rinovoje ose ndrysho regjistrimet e tij</manageLink>."
     },
     "communityMoney": {

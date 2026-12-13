@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototyp</proofLink> testuje pouze jména .bso. Hlavním kandidátem jsou <nativeLink>nativní rollupy</nativeLink>. Žádný návrh zatím nesplnil všechny <principlesLink>požadavky pro spuštění</principlesLink>."
     },
     "bsoNames": {
-      "title": "Jedno jméno .bso pro celý Bitsocial.",
-      "supporting": "Usnadněte ostatním hledání vaší komunity nebo profilu v aplikacích Bitsocial. Zaregistrujte si jméno na Ethereu od 0,0005 ETH ročně. Gas se platí navíc. Pomocí své peněženky určujete, kam jméno odkazuje.",
+      "title": "Vaše jméno .bso je NFT.",
+      "supporting": "Snadno čitelné jméno .bso nahrazuje dlouhý veřejný klíč IPNS. Pokud jméno prodáte v síti Ethereum, kupující určuje, kam odkazují odběry vázané na toto jméno. Větší publikum může zvýšit cenu jména při dalším prodeji.",
       "manage": "Už máte název? <manageLink>Obnovte ho nebo upravte jeho záznamy</manageLink>."
     },
     "communityMoney": {

@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototip</proofLink> yalnızca .bso adlarını test ediyor. En güçlü aday <nativeLink>Native Rollups</nativeLink>. Henüz hiçbir tasarım <principlesLink>lansman koşullarının</principlesLink> tamamını karşılamadı."
     },
     "bsoNames": {
-      "title": "Tüm Bitsocial uygulamalarında tek bir .bso adı.",
-      "supporting": "Bitsocial uygulamalarında topluluğunuzun veya profilinizin kolayca bulunmasını sağlayın. Ethereum'da yıllık 0,0005 ETH'den başlayan fiyatlarla bir ad kaydedin. Gas ücreti ayrıca ödenir. Adın nereye yönlendirileceğini cüzdanınızla siz belirlersiniz.",
+      "title": ".bso adınız bir NFT’dir.",
+      "supporting": "Uzun bir IPNS genel anahtarının yerini kolay okunan bir .bso adı alır. Bu adı Ethereum'da satarsanız, ada bağlı aboneliklerin nereye yönlendirileceğini alıcı belirler. Daha geniş bir kitle, adın yeniden satış değerini artırabilir.",
       "manage": "Zaten bir adınız var mı? <manageLink>Adınızı yenileyin veya kayıtlarını düzenleyin</manageLink>."
     },
     "communityMoney": {

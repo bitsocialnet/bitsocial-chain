@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototypen</proofLink> tester kun .bso-navne. <nativeLink>Native rollups</nativeLink> er førstevalget. Intet design har endnu opfyldt alle <principlesLink>kravene til lancering</principlesLink>."
     },
     "bsoNames": {
-      "title": "Ét .bso-navn på tværs af Bitsocial.",
-      "supporting": "Gør det nemt at finde dit fællesskab eller din profil i Bitsocial-apps. Registrer et navn på Ethereum fra 0,0005 ETH om året plus gas. Med din wallet bestemmer du, hvor navnet peger hen.",
+      "title": "Dit .bso-navn er en NFT.",
+      "supporting": "Et letlæseligt .bso-navn erstatter en lang offentlig IPNS-nøgle. Sælger du navnet på Ethereum, bestemmer køberen, hvor abonnementer på navnet peger hen. Et større publikum kan øge navnets videresalgsværdi.",
       "manage": "Har du allerede et navn? <manageLink>Forny det, eller rediger dets poster</manageLink>."
     },
     "communityMoney": {

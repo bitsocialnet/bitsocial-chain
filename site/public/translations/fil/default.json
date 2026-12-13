@@ -154,8 +154,8 @@
       "proofOfConcept": "Mga pangalang .bso lang ang sinusubok sa <proofLink>prototype</proofLink>. <nativeLink>Native rollups</nativeLink> ang nangungunang opsyon. Wala pang disenyong nakatugon sa lahat ng <principlesLink>kinakailangan para sa paglulunsad</principlesLink>."
     },
     "bsoNames": {
-      "title": "Iisang .bso name sa lahat ng Bitsocial app.",
-      "supporting": "Gawing madaling mahanap ang komunidad o profile mo sa mga Bitsocial app. Mag-register ng pangalan sa Ethereum mula 0.0005 ETH bawat taon, bukod pa sa gas. Gamit ang wallet mo, ikaw ang magpapasya kung saan nakaturo ang pangalan.",
+      "title": "Ang .bso name mo ay isang NFT.",
+      "supporting": "Isang .bso name na madaling basahin ang pumapalit sa mahabang IPNS public key. Kung ibebenta mo ang pangalan sa Ethereum, ang bibili ang magpapasya kung saan ituturo ang mga subscription sa pangalang iyon. Kapag mas marami ang sumusubaybay, puwedeng tumaas ang halaga ng pangalan sa muling pagbebenta.",
       "manage": "May pangalan ka na ba? <manageLink>I-renew ito o i-edit ang mga record nito</manageLink>."
     },
     "communityMoney": {

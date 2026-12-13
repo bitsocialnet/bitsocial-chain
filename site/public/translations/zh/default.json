@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>原型</proofLink>仅用于测试 .bso 名称。<nativeLink>原生 Rollup</nativeLink> 是目前的首选方案。尚无任何设计满足全部<principlesLink>上线要求</principlesLink>。"
     },
     "bsoNames": {
-      "title": "一个 .bso 名称，通用于所有 Bitsocial 应用。",
-      "supporting": "让大家在 Bitsocial 应用中轻松找到你的社区或个人资料。在 Ethereum 上注册名称，每年 0.0005 ETH 起，gas 费另计。你可以用自己的钱包设置名称指向哪里。",
+      "title": "你的 .bso 名称就是一个 NFT。",
+      "supporting": "一个易读的 .bso 名称可以代替冗长的 IPNS 公钥。如果你在 Ethereum 上卖出这个名称，买家就能决定与该名称关联的订阅指向哪里。受众越多，名称的转售价值就可能越高。",
       "manage": "已经有名称了？<manageLink>为名称续费或编辑其记录</manageLink>。"
     },
     "communityMoney": {

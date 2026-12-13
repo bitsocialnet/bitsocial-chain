@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototyypillä</proofLink> testataan vain .bso-nimiä. <nativeLink>Natiivit rollupit</nativeLink> ovat vahvin ehdokas. Mikään suunnitelma ei vielä täytä kaikkia <principlesLink>käyttöönoton vaatimuksia</principlesLink>."
     },
     "bsoNames": {
-      "title": "Yksi .bso-nimi kaikkiin Bitsocial-sovelluksiin.",
-      "supporting": "Tee yhteisöstäsi tai profiilistasi helposti löydettävä Bitsocial-sovelluksissa. Rekisteröi nimi Ethereumissa alkaen 0,0005 ETH vuodessa. Gas-maksu tulee päälle. Lompakollasi päätät, mihin nimi osoittaa.",
+      "title": ".bso-nimesi on NFT.",
+      "supporting": "Helppolukuinen .bso-nimi korvaa pitkän julkisen IPNS-avaimen. Jos myyt nimen Ethereum-verkossa, ostaja päättää, mihin kyseiseen nimeen liitetyt tilaukset ohjautuvat. Suurempi yleisö voi nostaa nimen jälleenmyyntiarvoa.",
       "manage": "Onko sinulla jo nimi? <manageLink>Uusi se tai muokkaa sen tietueita</manageLink>."
     },
     "communityMoney": {

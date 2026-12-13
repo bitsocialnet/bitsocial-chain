@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>試作版</proofLink>で検証しているのは .bso 名だけです。最有力候補は<nativeLink>ネイティブロールアップ</nativeLink>です。<principlesLink>リリース要件</principlesLink>をすべて満たす設計はまだありません。"
     },
     "bsoNames": {
-      "title": "すべてのBitsocialアプリで使える、ひとつの.bso名。",
-      "supporting": "Bitsocialアプリであなたのコミュニティやプロフィールを見つけやすくしましょう。Ethereum上で年0.0005 ETHから名前を登録できます。ガス代は別途かかります。名前のリンク先は自分のウォレットで設定できます。",
+      "title": "あなたの.bso名はNFTです。",
+      "supporting": "長いIPNS公開鍵の代わりに、読みやすい.bso名を使えます。Ethereum上で名前を売ると、その名前に紐付いた購読の参照先は買い手が決めます。購読者が多いほど、名前の再販価値が高まる可能性があります。",
       "manage": "すでに名前をお持ちですか？<manageLink>名前を更新するか、レコードを編集できます</manageLink>。"
     },
     "communityMoney": {

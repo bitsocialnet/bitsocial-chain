@@ -154,8 +154,8 @@
       "proofOfConcept": "A <proofLink>prototípus</proofLink> csak a .bso neveket teszteli. Jelenleg a <nativeLink>natív rollupok</nativeLink> a legesélyesebbek. Még egyetlen terv sem teljesítette az összes <principlesLink>indulási feltételt</principlesLink>."
     },
     "bsoNames": {
-      "title": "Egyetlen .bso név az összes Bitsocial-alkalmazásban.",
-      "supporting": "Tedd könnyen megtalálhatóvá a közösségedet vagy a profilodat a Bitsocial-alkalmazásokban. Regisztrálj nevet az Ethereumon évi 0,0005 ETH-tól. A gas díja ezen felül fizetendő. A tárcáddal állíthatod be, hová mutasson a név.",
+      "title": "A .bso neved egy NFT.",
+      "supporting": "Egy könnyen olvasható .bso név váltja fel a hosszú nyilvános IPNS-kulcsot. Ha eladod a nevet az Ethereum hálózatán, a vevő dönti el, hová mutassanak a névhez kapcsolódó feliratkozások. A nagyobb közönség növelheti a név viszonteladási értékét.",
       "manage": "Van már neved? <manageLink>Újítsd meg, vagy szerkeszd a rekordjait</manageLink>."
     },
     "communityMoney": {

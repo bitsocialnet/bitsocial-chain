@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>אב הטיפוס</proofLink> בודק רק שמות ‎.bso. האפשרות המובילה היא <nativeLink>Native Rollups</nativeLink>. אף תכנון עדיין לא עמד בכל <principlesLink>דרישות ההשקה</principlesLink>."
     },
     "bsoNames": {
-      "title": "שם ‎.bso אחד לכל האפליקציות של Bitsocial.",
-      "supporting": "הקלו על אחרים למצוא את הקהילה או הפרופיל שלכם באפליקציות של Bitsocial. רשמו שם ב-Ethereum החל מ-0.0005 ETH לשנה, בתוספת עמלת גז. באמצעות הארנק שלכם אתם קובעים לאן השם מצביע.",
+      "title": "שם ה־‎.bso שלכם הוא NFT.",
+      "supporting": "שם ‎.bso קל לקריאה מחליף מפתח ציבורי ארוך של IPNS. אם תמכרו את השם ב-Ethereum, הקונה יקבע לאן יפנו המינויים הקשורים לשם הזה. קהל גדול יותר עשוי להעלות את ערך השם במכירה חוזרת.",
       "manage": "כבר יש לכם שם? <manageLink>חדשו אותו או ערכו את הרשומות שלו</manageLink>."
     },
     "communityMoney": {

@@ -154,8 +154,8 @@
       "proofOfConcept": "Het <proofLink>prototype</proofLink> test alleen .bso-namen. <nativeLink>Native rollups</nativeLink> zijn de voornaamste kandidaat. Nog geen enkel ontwerp voldoet aan alle <principlesLink>eisen voor de lancering</principlesLink>."
     },
     "bsoNames": {
-      "title": "Eén .bso-naam voor heel Bitsocial.",
-      "supporting": "Zorg dat anderen je community of profiel makkelijk kunnen vinden in Bitsocial-apps. Registreer een naam op Ethereum vanaf 0,0005 ETH per jaar, plus gas. Met je wallet bepaal je waar de naam naar verwijst.",
+      "title": "Je .bso-naam is een NFT.",
+      "supporting": "Een goed leesbare .bso-naam vervangt een lange openbare IPNS-sleutel. Als je de naam op Ethereum verkoopt, bepaalt de koper waar de abonnementen op die naam naar verwijzen. Een groter publiek kan de waarde van de naam bij doorverkoop verhogen.",
       "manage": "Heb je al een naam? <manageLink>Verleng de naam of bewerk de bijbehorende records</manageLink>."
     },
     "communityMoney": {

@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototipul</proofLink> testează doar numele .bso. <nativeLink>Rollup-urile native</nativeLink> sunt opțiunea cu cele mai mari șanse. Nicio soluție nu a îndeplinit încă toate <principlesLink>cerințele de lansare</principlesLink>."
     },
     "bsoNames": {
-      "title": "Un singur nume .bso pentru toate aplicațiile Bitsocial.",
-      "supporting": "Ajută-i pe ceilalți să-ți găsească ușor comunitatea sau profilul în aplicațiile Bitsocial. Înregistrează un nume pe Ethereum de la 0,0005 ETH pe an. Gasul se plătește separat. Cu ajutorul portofelului tău, decizi unde duce numele.",
+      "title": "Numele tău .bso este un NFT.",
+      "supporting": "Un nume .bso ușor de citit înlocuiește o cheie publică IPNS lungă. Dacă vinzi numele pe Ethereum, cumpărătorul decide unde duc abonamentele asociate acestui nume. Un public mai numeros poate crește valoarea de revânzare a numelui.",
       "manage": "Ai deja un nume? <manageLink>Reînnoiește-l sau editează-i înregistrările</manageLink>."
     },
     "communityMoney": {

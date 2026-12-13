@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Nguyên mẫu</proofLink> chỉ thử nghiệm tên .bso. <nativeLink>Native rollup</nativeLink> là ứng viên hàng đầu. Chưa có thiết kế nào đáp ứng tất cả <principlesLink>yêu cầu để ra mắt</principlesLink>."
     },
     "bsoNames": {
-      "title": "Một tên .bso cho mọi ứng dụng Bitsocial.",
-      "supporting": "Giúp mọi người dễ dàng tìm thấy cộng đồng hoặc hồ sơ của bạn trong các ứng dụng Bitsocial. Đăng ký tên trên Ethereum với giá từ 0,0005 ETH mỗi năm, chưa bao gồm phí gas. Bạn dùng ví của mình để quyết định tên đó trỏ đến đâu.",
+      "title": "Tên .bso của bạn là một NFT.",
+      "supporting": "Một tên .bso dễ đọc thay thế cho khóa công khai IPNS dài. Nếu bạn bán tên trên Ethereum, người mua sẽ quyết định các lượt đăng ký theo dõi tên đó trỏ đến đâu. Lượng người theo dõi lớn hơn có thể làm tăng giá trị bán lại của tên.",
       "manage": "Bạn đã có tên? <manageLink>Gia hạn tên hoặc chỉnh sửa các bản ghi của tên đó</manageLink>."
     },
     "communityMoney": {

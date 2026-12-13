@@ -154,8 +154,8 @@
       "proofOfConcept": "El <proofLink>prototipo</proofLink> solo prueba los nombres .bso. Los <nativeLink>rollups nativos</nativeLink> son la opción con más posibilidades. Ningún diseño cumple todavía todos los <principlesLink>requisitos de lanzamiento</principlesLink>."
     },
     "bsoNames": {
-      "title": "Un solo nombre .bso para todo Bitsocial.",
-      "supporting": "Haz que sea fácil encontrar tu comunidad o tu perfil en las apps de Bitsocial. Registra un nombre en Ethereum desde 0,0005 ETH al año, más el gas. Con tu billetera decides a dónde apunta el nombre.",
+      "title": "Tu nombre .bso es un NFT.",
+      "supporting": "Un nombre .bso fácil de leer sustituye a una larga clave pública de IPNS. Si vendes el nombre en Ethereum, quien lo compra decide a dónde apuntan las suscripciones a ese nombre. Una audiencia mayor puede aumentar su valor de reventa.",
       "manage": "¿Ya tienes un nombre? <manageLink>Renuévalo o edita sus registros</manageLink>."
     },
     "communityMoney": {

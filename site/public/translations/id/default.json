@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototipe</proofLink> ini hanya menguji nama .bso. <nativeLink>Native rollup</nativeLink> adalah kandidat terkuat. Belum ada rancangan yang memenuhi semua <principlesLink>persyaratan peluncuran</principlesLink>."
     },
     "bsoNames": {
-      "title": "Satu nama .bso untuk semua aplikasi Bitsocial.",
-      "supporting": "Permudah orang lain menemukan komunitas atau profilmu di aplikasi Bitsocial. Daftarkan nama di Ethereum mulai 0,0005 ETH per tahun, ditambah biaya gas. Dengan dompetmu, kamu menentukan ke mana nama itu mengarah.",
+      "title": "Nama .bso-mu adalah NFT.",
+      "supporting": "Nama .bso yang mudah dibaca menggantikan kunci publik IPNS yang panjang. Jika kamu menjual nama itu di Ethereum, pembeli menentukan ke mana langganan yang terkait dengan nama itu diarahkan. Audiens yang lebih besar bisa meningkatkan nilai jual kembali nama tersebut.",
       "manage": "Sudah punya nama? <manageLink>Perpanjang masa berlakunya atau edit catatannya</manageLink>."
     },
     "communityMoney": {

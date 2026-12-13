@@ -154,8 +154,8 @@
       "proofOfConcept": "<proofLink>Prototyp</proofLink> testuje tylko nazwy .bso. Najpoważniejszym kandydatem są <nativeLink>natywne rollupy</nativeLink>. Żaden projekt nie spełnił jeszcze wszystkich <principlesLink>warunków uruchomienia</principlesLink>."
     },
     "bsoNames": {
-      "title": "Jedna nazwa .bso we wszystkich aplikacjach Bitsocial.",
-      "supporting": "Ułatw innym znalezienie twojej społeczności lub profilu w aplikacjach Bitsocial. Zarejestruj nazwę na Ethereum już od 0,0005 ETH rocznie. Do tego dochodzi opłata za gas. Za pomocą portfela decydujesz, dokąd prowadzi nazwa.",
+      "title": "Twoja nazwa .bso to NFT.",
+      "supporting": "Czytelna nazwa .bso zastępuje długi klucz publiczny IPNS. Jeśli sprzedasz nazwę w sieci Ethereum, kupujący zdecyduje, dokąd prowadzą subskrypcje powiązane z tą nazwą. Większe grono odbiorców może podnieść wartość nazwy przy odsprzedaży.",
       "manage": "Masz już nazwę? <manageLink>Odnów ją lub edytuj jej rekordy</manageLink>."
     },
     "communityMoney": {
