@@ -45,6 +45,13 @@ test("the production prerender emits the four Chain pages and localized navigati
   assert.match(home, /class="chain-static-mesh[^"]*"><\/div>/);
   assert.match(home, /id="why-a-chain" class="section[^"]* is-visible"/);
   assert.match(await html("/dark/"), /id="why-a-chain" class="section[^"]* is-visible"/);
+  for (const prefix of ["", "/dark/languages/ar"]) {
+    const landing = await html(prefix || "/");
+    const section = landing.match(/<section id="bso-names"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section);
+    assert.ok(section.includes(`href="${prefix}/names/"`));
+    assert.ok(section.includes(`href="${prefix}/names/?for=profile"`));
+  }
   assert.match(await html("/chart/"), /<polyline[^>]*points="[^"]+"/);
   assert.match(await html("/rich-list/"), /<table[\s\S]+BSO holders by balance/);
   assert.match(await html("/names/"), /Live name lookups and wallet actions require JavaScript\./);

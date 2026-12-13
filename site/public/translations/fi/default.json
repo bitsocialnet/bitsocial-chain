@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototyypillä</proofLink> testataan vain .bso-nimiä. <nativeLink>Natiivit rollupit</nativeLink> ovat vahvin ehdokas. Mikään suunnitelma ei vielä täytä kaikkia <principlesLink>käyttöönoton vaatimuksia</principlesLink>."
     },
     "bsoNames": {
-      "title": ".bso-nimesi pysyy sinun.",
-      "supporting": "Bitsocial-sovellukset <resolverLink>selvittävät .bso-nimet jo nyt</resolverLink> lainaamalla ENS:ää, nimijärjestelmää, jota Ethereum-lompakot käyttävät: mycommunity.bso on oikeasti mycommunity.eth, jossa on bitsocial-tietue. Natiivi rekisteri jakaisi jokaisen jo käytössä olevan nimen airdropilla sille lompakolle, joka sen omistaa – ei mitään lunastettavaa eikä mitään uudelleenrekisteröitävää.",
-      "ensBadge": "ENS · nyt",
-      "pointsTo": "osoittaa kohteeseen",
-      "communityKey": "yhteisön avain",
-      "airdropAtLaunch": "airdrop käynnistyessä",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "omistaja",
-      "sameWallet": "sama lompakko",
-      "fees": "Ennen kuin ketju on olemassa, .bso-nimet siirtyvät <bsipLink>väliaikaiseen rekisteriin Ethereumissa</bsipLink>, jonka maksut rahoittavat Bitsocialin kehittäjiä. Bitsocial Chainissa nimimaksut on tarkoitus sen sijaan polttaa tai käyttää BSO:n takaisinostoon ja polttamiseen. Mekanismista ei ole vielä päätetty."
+      "title": "Yksi .bso-nimi kaikkiin Bitsocial-sovelluksiin.",
+      "supporting": "Tee yhteisöstäsi tai profiilistasi helposti löydettävä Bitsocial-sovelluksissa. Rekisteröi nimi Ethereumissa alkaen 0,0005 ETH vuodessa. Gas-maksu tulee päälle. Lompakollasi päätät, mihin nimi osoittaa.",
+      "manage": "Onko sinulla jo nimi? <manageLink>Uusi se tai muokkaa sen tietueita</manageLink>."
     },
     "communityMoney": {
       "title": "Yksi omaisuuserä monen yhteisön alla.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Ehdotettu avoimesti.",
-      "supporting": "Ei vielä käytössä. BSO on käytössä Ethereumissa jo nyt; Bitsocial Chain on ehdotus, ja sen ensimmäinen konseptitodiste, natiivit .bso-nimet, toimii paikallisella kehitysketjulla. Millään alla olevalla ei ole päivämäärää. Se on sitä, mitä sosiaalinen kerros omalla rahallaan mahdollistaisi: osa rakennetaan, osa korvataan paremmilla ideoilla, ja osan rakentavat ihmiset, jotka eivät ole vielä ilmestyneet paikalle.",
+      "supporting": "BSO ja .bso-nimet ovat jo käytössä Ethereumissa. Bitsocial Chain on yhä ehdotus. Millekään alla mainitulle ei ole vielä sovittu päivämäärää. Osa näistä ideoista toteutetaan, osa korvataan paremmilla ideoilla ja osan toteuttavat ihmiset, jotka eivät ole vielä tulleet mukaan.",
       "ideas": {
         "chain": {
           "note": "Itse Ethereum L2 -appchain ja paikka, jossa BSO selvitetään."
         },
         "registry": {
-          "label": "Natiivi .bso-rekisteri",
-          "note": "Nimet ja identiteetti rekisteröidään ketjuun sen sijaan, että ne lainattaisiin ENS:stä."
+          "label": ".bso-nimien siirto Bitsocial Chainiin",
+          "note": "Voimassa olevat ja armonajalla olevat nimet siirrettäisiin maksutta. Kunkin nimen omistaja, vanhenemispäivä ja tietueet säilyisivät ennallaan."
         },
         "l3s": {
           "label": "Yhteisöjen L3:t ja tokenit",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO-nimet",
-        "question": "Mitä .bso-nimelleni tapahtuu?"
+        "question": "Miten saan .bso-nimen?"
       },
       "communityMoney": {
         "eyebrow": "Yhteisön raha",

@@ -154,16 +154,9 @@
       "proofOfConcept": "El <proofLink>prototip</proofLink> només posa a prova els noms .bso. Els <nativeLink>rollups natius</nativeLink> són l'opció preferida. Encara cap disseny no compleix tots els <principlesLink>requisits de llançament</principlesLink>."
     },
     "bsoNames": {
-      "title": "El teu nom .bso continua sent teu.",
-      "supporting": "Les aplicacions de Bitsocial <resolverLink>resolen els noms .bso avui</resolverLink> prenent ENS en préstec, el sistema de noms que fan servir les carteres d'Ethereum: mycommunity.bso és en realitat mycommunity.eth amb un registre bitsocial. Un registre natiu faria un airdrop de cada nom que ja s'utilitza a la cartera que el té — sense res a reclamar i sense res a tornar a registrar.",
-      "ensBadge": "ENS · avui",
-      "pointsTo": "apunta a",
-      "communityKey": "la clau de la comunitat",
-      "airdropAtLaunch": "airdrop en el llançament",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "propietari",
-      "sameWallet": "la mateixa cartera",
-      "fees": "Abans que la cadena existeixi, els noms .bso passen a un <bsipLink>registre provisional a Ethereum</bsipLink> les comissions del qual financen els desenvolupadors de Bitsocial. A Bitsocial Chain, el pla és que les comissions dels noms es cremin, o que serveixin per recomprar BSO i cremar-lo. El mecanisme encara no està decidit."
+      "title": "Un sol nom .bso per a tot Bitsocial.",
+      "supporting": "Fes que sigui fàcil trobar la teva comunitat o el teu perfil a les aplicacions de Bitsocial. Registra un nom a Ethereum des de 0,0005 ETH l'any, amb el gas a part. Amb la teva cartera decideixes on apunta el nom.",
+      "manage": "Ja tens un nom? <manageLink>Renova’l o edita’n els registres</manageLink>."
     },
     "communityMoney": {
       "title": "Un sol actiu sota moltes comunitats.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Proposada, a la vista de tothom.",
-      "supporting": "Encara no està en marxa. BSO ja està en marxa a Ethereum avui; Bitsocial Chain és una proposta, i la seva primera prova de concepte, els noms .bso natius, s'executa en una cadena de desenvolupament local. Res del que ve a continuació no té data. És el que faria possible una capa social amb els seus propis diners: una part es construirà, una part serà substituïda per idees millors, i una part la construiran persones que encara no han aparegut.",
+      "supporting": "BSO i els noms .bso ja funcionen a Ethereum. Bitsocial Chain encara és una proposta. Res del que ve a continuació no té data. Algunes d’aquestes idees es faran realitat, d’altres se substituiran per idees millors i d’altres les faran realitat persones que encara no han aparegut.",
       "ideas": {
         "chain": {
           "note": "L'appchain L2 d'Ethereum en si, i la llar de liquidació de BSO."
         },
         "registry": {
-          "label": "Un registre .bso natiu",
-          "note": "Noms i identitat registrats a la cadena, en lloc de manllevats d'ENS."
+          "label": "Trasllat dels noms .bso a Bitsocial Chain",
+          "note": "Els noms actius i els que estiguessin en període de gràcia es traslladarien de franc i conservarien el propietari, la data de venciment i els registres."
         },
         "l3s": {
           "label": "L3 i tokens comunitaris",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Noms BSO",
-        "question": "Què passa amb el meu nom .bso?"
+        "question": "Com puc obtenir un nom .bso?"
       },
       "communityMoney": {
         "eyebrow": "Diner comunitari",

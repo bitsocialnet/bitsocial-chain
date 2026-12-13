@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototyp</proofLink> testuje pouze jména .bso. Hlavním kandidátem jsou <nativeLink>nativní rollupy</nativeLink>. Žádný návrh zatím nesplnil všechny <principlesLink>požadavky pro spuštění</principlesLink>."
     },
     "bsoNames": {
-      "title": "Vaše jméno .bso zůstane vaše.",
-      "supporting": "Aplikace Bitsocial <resolverLink>překládají jména .bso už dnes</resolverLink> tak, že si půjčují ENS, systém jmen, který používají peněženky Ethereum: mycommunity.bso je ve skutečnosti mycommunity.eth se záznamem bitsocial. Nativní registr by každé už používané jméno rozdal airdropem peněžence, která ho drží — není co vyzvedávat a není co znovu registrovat.",
-      "ensBadge": "ENS · dnes",
-      "pointsTo": "ukazuje na",
-      "communityKey": "klíč komunity",
-      "airdropAtLaunch": "airdrop při spuštění",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "vlastník",
-      "sameWallet": "stejná peněženka",
-      "fees": "Než řetězec vznikne, přesunou se jména .bso do <bsipLink>dočasného registru na Ethereu</bsipLink>, jehož poplatky financují vývojáře Bitsocialu. Na Bitsocial Chain se počítá s tím, že se poplatky za jména budou místo toho pálit, nebo se za ně bude vykupovat a pálit BSO. Mechanismus zatím není rozhodnut."
+      "title": "Jedno jméno .bso pro celý Bitsocial.",
+      "supporting": "Usnadněte ostatním hledání vaší komunity nebo profilu v aplikacích Bitsocial. Zaregistrujte si jméno na Ethereu od 0,0005 ETH ročně. Gas se platí navíc. Pomocí své peněženky určujete, kam jméno odkazuje.",
+      "manage": "Už máte název? <manageLink>Obnovte ho nebo upravte jeho záznamy</manageLink>."
     },
     "communityMoney": {
       "title": "Jedno aktivum pod mnoha komunitami.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Navrženo veřejně.",
-      "supporting": "Zatím nespuštěno. BSO už dnes běží na Ethereum; Bitsocial Chain je návrh a jeho první ověření konceptu, nativní jména .bso, běží na lokálním vývojovém blockchainu. Nic z uvedeného níže nemá datum. Je to to, co by sociální vrstva s vlastními penězi umožnila: něco z toho vznikne, něco nahradí lepší nápady a něco postaví lidé, kteří se zatím neobjevili.",
+      "supporting": "BSO i jména .bso už fungují v síti Ethereum. Bitsocial Chain je stále jen návrh. Nic z níže uvedeného nemá stanovený termín. Některé z těchto nápadů se uskuteční, některé nahradí lepší nápady a jiné zrealizují lidé, kteří se zatím neobjevili.",
       "ideas": {
         "chain": {
           "note": "Samotný Ethereum L2 appchain a domov pro vypořádání BSO."
         },
         "registry": {
-          "label": "Nativní registr .bso",
-          "note": "Jména a identita registrované na blockchainu místo vypůjčení z ENS."
+          "label": "Přesun názvů .bso na Bitsocial Chain",
+          "note": "Aktivní jména i jména v ochranné lhůtě by se převedla zdarma. Vlastník, datum vypršení i záznamy by u každého jména zůstaly beze změny."
         },
         "l3s": {
           "label": "Komunitní L3 a tokeny",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Jména BSO",
-        "question": "Co se stane s mým jménem .bso?"
+        "question": "Jak získám název .bso?"
       },
       "communityMoney": {
         "eyebrow": "Komunitní peníze",

@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototip</proofLink> yalnızca .bso adlarını test ediyor. En güçlü aday <nativeLink>Native Rollups</nativeLink>. Henüz hiçbir tasarım <principlesLink>lansman koşullarının</principlesLink> tamamını karşılamadı."
     },
     "bsoNames": {
-      "title": ".bso adınız sizin kalır.",
-      "supporting": "Bitsocial uygulamaları, Ethereum cüzdanlarının kullandığı adlandırma sistemi ENS'yi ödünç alarak <resolverLink>.bso adlarını bugün çözümler</resolverLink>: mycommunity.bso aslında bir bitsocial kaydı taşıyan mycommunity.eth adıdır. Yerleşik bir kayıt defteri, kullanımda olan her adı onu elinde tutan cüzdana airdrop ile dağıtırdı — talep edilecek bir şey ve yeniden kaydedilecek bir şey yok.",
-      "ensBadge": "ENS · bugün",
-      "pointsTo": "işaret eder",
-      "communityKey": "topluluğun anahtarı",
-      "airdropAtLaunch": "lansmanda airdrop",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "sahip",
-      "sameWallet": "aynı cüzdan",
-      "fees": "Zincir var olana kadar .bso adları, ücretleri Bitsocial geliştiricilerini finanse eden <bsipLink>Ethereum üzerindeki geçici bir kayıt defterine</bsipLink> taşınıyor. Bitsocial Chain'de ise plan, ad ücretlerinin bunun yerine yakılması ya da BSO geri alıp yakmak için kullanılması. Mekanizma henüz kararlaştırılmadı."
+      "title": "Tüm Bitsocial uygulamalarında tek bir .bso adı.",
+      "supporting": "Bitsocial uygulamalarında topluluğunuzun veya profilinizin kolayca bulunmasını sağlayın. Ethereum'da yıllık 0,0005 ETH'den başlayan fiyatlarla bir ad kaydedin. Gas ücreti ayrıca ödenir. Adın nereye yönlendirileceğini cüzdanınızla siz belirlersiniz.",
+      "manage": "Zaten bir adınız var mı? <manageLink>Adınızı yenileyin veya kayıtlarını düzenleyin</manageLink>."
     },
     "communityMoney": {
       "title": "Birçok topluluğun altında tek bir varlık.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Herkesin gözü önünde önerildi.",
-      "supporting": "Henüz yayında değil. BSO bugün Ethereum'da yayında; Bitsocial Chain bir öneridir ve ilk kavram kanıtı olan yerleşik .bso adları yerel bir geliştirme zincirinde çalışıyor. Aşağıdakilerin hiçbirinin tarihi yok. Kendi parası olan bir sosyal katmanın mümkün kılacağı şeyler bunlar: bir kısmı inşa edilecek, bir kısmının yerini daha iyi fikirler alacak, bir kısmını da henüz ortaya çıkmamış insanlar inşa edecek.",
+      "supporting": "BSO ve .bso adları Ethereum'da kullanıma açık. Bitsocial Chain hâlâ bir öneri. Aşağıdakilerin hiçbiri için tarih belirlenmedi. Bu fikirlerin bir kısmı hayata geçirilecek, bir kısmının yerini daha iyi fikirler alacak, bir kısmını da henüz ortaya çıkmamış insanlar hayata geçirecek.",
       "ideas": {
         "chain": {
           "note": "Ethereum L2 uygulama zincirinin kendisi ve BSO'nun mutabakat merkezi."
         },
         "registry": {
-          "label": "Yerleşik bir .bso kayıt defteri",
-          "note": "ENS'den ödünç alınmak yerine zincirde kaydedilen adlar ve kimlik."
+          "label": ".bso adlarının Bitsocial Chain'e taşınması",
+          "note": "Öneri hayata geçerse etkin adlar ve ek süresi devam eden adlar ücretsiz taşınacak. Her adın sahibi, bitiş tarihi ve kayıtları aynı kalacak."
         },
         "l3s": {
           "label": "Topluluk L3'leri ve token'ları",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO Adları",
-        "question": ".bso adıma ne olur?"
+        "question": "Nasıl .bso adı alabilirim?"
       },
       "communityMoney": {
         "eyebrow": "Topluluk Parası",

@@ -50,7 +50,7 @@ function renderPage(
   i18n: I18n,
   theme: Theme,
 ) {
-  const links = /\bhref="(\/(?:chart\/|rich-list\/|names\/)?)(?=[#"])/g;
+  const links = /\bhref="(\/(?:chart\/|rich-list\/|names\/)?)(?=[#"]|\?for=)/g;
   const markup = renderToStaticMarkup(
     <I18nextProvider i18n={i18n}>
       <StaticPageContext.Provider value={{ pathname, theme }}>

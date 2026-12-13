@@ -154,16 +154,9 @@
       "proofOfConcept": "Mga pangalang .bso lang ang sinusubok sa <proofLink>prototype</proofLink>. <nativeLink>Native rollups</nativeLink> ang nangungunang opsyon. Wala pang disenyong nakatugon sa lahat ng <principlesLink>kinakailangan para sa paglulunsad</principlesLink>."
     },
     "bsoNames": {
-      "title": "Mananatiling iyo ang .bso name mo.",
-      "supporting": "Ang mga Bitsocial app ay <resolverLink>nagre-resolve ng mga .bso name ngayon</resolverLink> sa pamamagitan ng paghiram sa ENS, ang naming system na ginagamit ng mga Ethereum wallet: ang mycommunity.bso ay talagang mycommunity.eth na may dalang bitsocial record. Kung magkakaroon ng native registry, ia-airdrop nito ang bawat pangalang ginagamit na sa wallet na may hawak nito — walang kailangang i-claim at walang kailangang muling i-register.",
-      "ensBadge": "ENS · ngayon",
-      "pointsTo": "tumuturo sa",
-      "communityKey": "ang susi ng komunidad",
-      "airdropAtLaunch": "airdrop sa paglulunsad",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "may-ari",
-      "sameWallet": "ang parehong wallet",
-      "fees": "Habang wala pa ang chain, lilipat ang mga .bso name sa isang <bsipLink>pansamantalang registry sa Ethereum</bsipLink> na ang mga bayad ay pumopondo sa mga developer ng Bitsocial. Sa Bitsocial Chain, ang plano ay sunugin na lang ang mga bayad sa pangalan, o gamitin ang mga ito para bilhin pabalik at sunugin ang BSO. Hindi pa napagpapasyahan ang mekanismo."
+      "title": "Iisang .bso name sa lahat ng Bitsocial app.",
+      "supporting": "Gawing madaling mahanap ang komunidad o profile mo sa mga Bitsocial app. Mag-register ng pangalan sa Ethereum mula 0.0005 ETH bawat taon, bukod pa sa gas. Gamit ang wallet mo, ikaw ang magpapasya kung saan nakaturo ang pangalan.",
+      "manage": "May pangalan ka na ba? <manageLink>I-renew ito o i-edit ang mga record nito</manageLink>."
     },
     "communityMoney": {
       "title": "Isang asset sa ilalim ng maraming komunidad.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Iminumungkahi, nang hayagan.",
-      "supporting": "Hindi pa live. Live na ang BSO sa Ethereum ngayon; ang Bitsocial Chain ay isang panukala, at ang unang patunay ng konsepto nito, ang mga native na .bso name, ay tumatakbo sa isang local dev chain. Walang petsa ang anumang nasa ibaba. Ito ang magiging posible sa isang social layer na may sariling pera: may ilang mabubuo, may ilang mapapalitan ng mas magagandang ideya, at may ilang bubuuin ng mga taong hindi pa dumarating.",
+      "supporting": "Live na sa Ethereum ang BSO at mga pangalang .bso. Panukala pa rin ang Bitsocial Chain. Wala pang nakatakdang petsa para sa alinman sa mga nasa ibaba. May ilan sa mga ideyang ito na matutupad, may ilang mapapalitan ng mas magagandang ideya, at may ilang isasakatuparan ng mga taong hindi pa dumarating.",
       "ideas": {
         "chain": {
           "note": "Ang Ethereum L2 appchain mismo, at ang tahanan ng settlement para sa BSO."
         },
         "registry": {
-          "label": "Isang native na .bso registry",
-          "note": "Mga pangalan at identidad na nakarehistro sa chain, sa halip na hiniram mula sa ENS."
+          "label": "Paglipat ng mga .bso na pangalan sa Bitsocial Chain",
+          "note": "Kung matutuloy ang panukala, ililipat nang libre ang mga pangalang aktibo o nasa grace period pa. Hindi magbabago ang may-ari, petsa ng pag-expire at mga record ng bawat pangalan."
         },
         "l3s": {
           "label": "Mga L3 at token ng komunidad",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Mga BSO Name",
-        "question": "Ano ang mangyayari sa .bso name ko?"
+        "question": "Paano ako makakakuha ng .bso na pangalan?"
       },
       "communityMoney": {
         "eyebrow": "Pera ng Komunidad",

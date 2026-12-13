@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>原型</proofLink>仅用于测试 .bso 名称。<nativeLink>原生 Rollup</nativeLink> 是目前的首选方案。尚无任何设计满足全部<principlesLink>上线要求</principlesLink>。"
     },
     "bsoNames": {
-      "title": "你的 .bso 名称始终归你所有。",
-      "supporting": "Bitsocial 应用目前通过借用 ENS 来<resolverLink>解析 .bso 名称</resolverLink>。ENS 是 Ethereum 钱包使用的命名系统：mycommunity.bso 实际上是携带 bitsocial 记录的 mycommunity.eth。原生注册表会把每个已在使用的名称空投给持有它的钱包——无需领取，也无需重新注册。",
-      "ensBadge": "ENS · 目前",
-      "pointsTo": "指向",
-      "communityKey": "社区的密钥",
-      "airdropAtLaunch": "上线时空投",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "所有者",
-      "sameWallet": "同一个钱包",
-      "fees": "在链诞生之前，.bso 名称会迁移到<bsipLink>以太坊上的临时注册表</bsipLink>，其费用用于资助 Bitsocial 的开发者。在 Bitsocial Chain 上，计划改为销毁名称费用，或用它回购并销毁 BSO。具体机制尚未确定。"
+      "title": "一个 .bso 名称，通用于所有 Bitsocial 应用。",
+      "supporting": "让大家在 Bitsocial 应用中轻松找到你的社区或个人资料。在 Ethereum 上注册名称，每年 0.0005 ETH 起，gas 费另计。你可以用自己的钱包设置名称指向哪里。",
+      "manage": "已经有名称了？<manageLink>为名称续费或编辑其记录</manageLink>。"
     },
     "communityMoney": {
       "title": "一种资产，支撑众多社区。",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "拟议中，公开进行。",
-      "supporting": "尚未上线。BSO 目前已在 Ethereum 上线；Bitsocial Chain 是一个提案，其第一个概念验证，即原生 .bso 名称，运行在本地开发链上。下面的任何内容都没有日期。这是一个拥有自己货币的社交层所能带来的可能：其中一些会被建成，一些会被更好的想法取代，还有一些将由尚未现身的人来建造。",
+      "supporting": "BSO 和 .bso 名称已在 Ethereum 上线。Bitsocial Chain 仍处于提案阶段。以下想法都还没有确定的时间表。有些会实现，有些会被更好的想法取代，还有些将由尚未现身的人来实现。",
       "ideas": {
         "chain": {
           "note": "Ethereum L2 应用链本身，也是 BSO 的结算落脚点。"
         },
         "registry": {
-          "label": "原生 .bso 注册表",
-          "note": "名称和身份直接在链上注册，而不是借用 ENS。"
+          "label": "将 .bso 名称迁移到 Bitsocial Chain",
+          "note": "若按提案实施，有效期或宽限期内的名称将免费迁移，所有者、到期时间和记录均保持不变。"
         },
         "l3s": {
           "label": "社区 L3 与代币",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO 名称",
-        "question": "我的 .bso 名称会怎么样？"
+        "question": "如何获取 .bso 名称？"
       },
       "communityMoney": {
         "eyebrow": "社区货币",

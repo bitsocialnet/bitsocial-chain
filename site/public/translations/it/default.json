@@ -154,16 +154,9 @@
       "proofOfConcept": "Il <proofLink>prototipo</proofLink> testa solo i nomi .bso. I <nativeLink>rollup nativi</nativeLink> sono l’opzione più promettente. Nessuna architettura soddisfa ancora tutti i <principlesLink>requisiti per il lancio</principlesLink>."
     },
     "bsoNames": {
-      "title": "Il tuo nome .bso resta tuo.",
-      "supporting": "Le app Bitsocial <resolverLink>risolvono già oggi i nomi .bso</resolverLink> prendendo in prestito ENS, il sistema di nomi usato dai portafogli Ethereum: mycommunity.bso è in realtà mycommunity.eth con un record bitsocial. Un registro nativo assegnerebbe con un airdrop ogni nome già in uso al portafoglio che lo detiene — niente da rivendicare e niente da registrare di nuovo.",
-      "ensBadge": "ENS · oggi",
-      "pointsTo": "punta a",
-      "communityKey": "la chiave della comunità",
-      "airdropAtLaunch": "airdrop al lancio",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "proprietario",
-      "sameWallet": "lo stesso portafoglio",
-      "fees": "Finché la chain non esiste, i nomi .bso passano a un <bsipLink>registro provvisorio su Ethereum</bsipLink> le cui commissioni finanziano gli sviluppatori di Bitsocial. Su Bitsocial Chain il piano è che le commissioni dei nomi vengano invece bruciate, oppure usate per riacquistare BSO e bruciarli. Il meccanismo non è ancora deciso."
+      "title": "Un solo nome .bso per tutto Bitsocial.",
+      "supporting": "Aiuta gli altri a trovare facilmente la tua comunità o il tuo profilo nelle app Bitsocial. Registra un nome su Ethereum a partire da 0,0005 ETH all'anno, più il gas. Con il tuo portafoglio decidi dove punta il nome.",
+      "manage": "Hai già un nome? <manageLink>Rinnovalo o modifica i suoi record</manageLink>."
     },
     "communityMoney": {
       "title": "Un solo asset per tante comunità.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Proposta, alla luce del sole.",
-      "supporting": "Non è ancora attiva. BSO è attivo su Ethereum oggi; Bitsocial Chain è una proposta, e il suo primo proof of concept, i nomi .bso nativi, gira su una chain di sviluppo locale. Niente di ciò che segue ha una data. È ciò che uno strato sociale con un proprio denaro renderebbe possibile: una parte verrà costruita, una parte sostituita da idee migliori e una parte costruita da persone che non si sono ancora fatte avanti.",
+      "supporting": "BSO e i nomi .bso sono già attivi su Ethereum. Bitsocial Chain è ancora una proposta. Nessuna delle idee qui sotto ha una data fissata. Alcune verranno realizzate, altre saranno sostituite da idee migliori e altre ancora verranno realizzate da persone che non si sono ancora fatte avanti.",
       "ideas": {
         "chain": {
           "note": "L'appchain Ethereum L2 stessa e la sede di regolamento di BSO."
         },
         "registry": {
-          "label": "Un registro .bso nativo",
-          "note": "Nomi e identità registrati sulla chain, invece che presi in prestito da ENS."
+          "label": "Trasferimento dei nomi .bso su Bitsocial Chain",
+          "note": "I nomi attivi e quelli nel periodo di grazia verrebbero trasferiti gratuitamente, mantenendo lo stesso proprietario, la stessa data di scadenza e gli stessi record."
         },
         "l3s": {
           "label": "L3 e token delle comunità",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Nomi BSO",
-        "question": "Che cosa succede al mio nome .bso?"
+        "question": "Come posso ottenere un nome .bso?"
       },
       "communityMoney": {
         "eyebrow": "Denaro delle comunità",

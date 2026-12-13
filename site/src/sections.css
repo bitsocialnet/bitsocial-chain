@@ -776,136 +776,64 @@
 }
 
 /* ============================================================
-   .bso namespace — ENS-to-native name mapping
+   .bso names — community and profile registration
    ============================================================ */
-.bso-map {
+#bso-names .section-supporting {
+  text-wrap: balance;
+}
+
+.bso-choices {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: stretch;
-  gap: clamp(0.7rem, 2.4vw, 1.4rem);
-  max-width: 46rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  max-width: 40rem;
   margin: 0 auto;
 }
 
-.bso-caption {
-  max-width: 62ch;
-}
-
-.bso-card {
+.bso-choice {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: clamp(1.1rem, 2.6vw, 1.5rem);
+  justify-content: space-between;
+  gap: 1.3rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
   text-align: start;
   border-radius: 1rem;
+  transition: border-color 180ms ease;
 }
 
-.bso-card-next {
-  border-color: var(--signal);
-  box-shadow: var(--glow-box);
-}
-
-.bso-card-badge {
-  align-self: flex-start;
-  padding: 0.16rem 0.5rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.bso-card-badge-next {
-  color: var(--signal);
+.bso-choice:hover,
+.bso-choice:focus-visible {
   border-color: var(--signal);
 }
 
-/* The proposed card carries two pills on one row, so its name and record lines
-   stay level with the single-pill card beside it. */
-.bso-card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.bso-row-name {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 0.9rem;
-  color: var(--ink);
-}
-
-.bso-row-name-next {
-  color: var(--signal);
-}
-
-.bso-row-record {
+.bso-example,
+.bso-action {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  max-width: 100%;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
-.bso-row-record svg {
-  flex: none;
-  color: var(--ink-faint);
-}
-
-.bso-row-key {
-  flex: none;
-  color: var(--ink-faint);
-}
-
-/* Wraps instead of truncating with an ellipsis: this holds translated prose, and a cut-off
-   translation reads as broken. */
-.bso-row-value {
-  min-width: 0;
+  gap: 0.75rem;
   overflow-wrap: anywhere;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-.bso-row-value-next {
-  overflow-wrap: anywhere;
-  font-family: var(--font-body);
-  color: var(--ink);
-  white-space: normal;
-}
-
-.bso-connector {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.bso-connector-arrow {
-  color: var(--ink-faint);
-}
-
-.bso-connector-arrow-column {
-  display: none;
-}
-
-.bso-connector-pill {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  padding: 0.16rem 0.5rem;
+.bso-example {
   font-family: var(--font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--ink-faint);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transform: translate(-50%, calc(-50% - 1.15rem));
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bso-example .flow-icon,
+.bso-action svg {
+  flex: none;
+  color: var(--signal);
+}
+
+.bso-action {
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 /* ============================================================
@@ -939,8 +867,7 @@
   padding: 0.05em 0.35em;
   /* The 42-character address is one unbreakable token: without this its
      min-content width sizes the whole `.verify` grid track and every child
-     overflows the section on a narrow viewport. Same treatment as
-     `.bso-row-name`. */
+     overflows the section on a narrow viewport. */
   overflow-wrap: anywhere;
   font-size: 0.86em;
   color: var(--ink);
@@ -994,7 +921,7 @@
   }
 
   .premise,
-  .bso-map {
+  .bso-choices {
     grid-template-columns: 1fr;
   }
 
@@ -1013,25 +940,6 @@
     right: auto;
     left: 50%;
     transform: translate(-50%, -70%) rotate(135deg);
-  }
-
-  .bso-connector {
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.2rem 0;
-  }
-
-  .bso-connector-arrow-row {
-    display: none;
-  }
-
-  .bso-connector-arrow-column {
-    display: block;
-  }
-
-  .bso-connector-pill {
-    position: static;
-    transform: none;
   }
 }
 

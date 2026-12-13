@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>試作版</proofLink>で検証しているのは .bso 名だけです。最有力候補は<nativeLink>ネイティブロールアップ</nativeLink>です。<principlesLink>リリース要件</principlesLink>をすべて満たす設計はまだありません。"
     },
     "bsoNames": {
-      "title": ".bso名はあなたのものであり続けます。",
-      "supporting": "Bitsocialのアプリは、Ethereumウォレットが使うネーミングシステムのENSを借りることで、今日すでに<resolverLink>.bso名を解決しています</resolverLink>。mycommunity.bsoは、実際にはbitsocialレコードを持つmycommunity.ethです。ネイティブのレジストリなら、すでに使われているすべての名前を、それを保有するウォレットにエアドロップすることになります。クレームするものも、再登録するものもありません。",
-      "ensBadge": "ENS · 現在",
-      "pointsTo": "指し示す",
-      "communityKey": "コミュニティの鍵",
-      "airdropAtLaunch": "ローンチ時にエアドロップ",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "所有者",
-      "sameWallet": "同じウォレット",
-      "fees": "チェーンができるまでの間、.bso名は<bsipLink>Ethereum上の暫定レジストリ</bsipLink>に移り、その手数料はBitsocialの開発者の資金になります。Bitsocial Chainでは、名前の手数料はその代わりにバーンされるか、BSOを買い戻してバーンするために使われる計画です。仕組みはまだ決まっていません。"
+      "title": "すべてのBitsocialアプリで使える、ひとつの.bso名。",
+      "supporting": "Bitsocialアプリであなたのコミュニティやプロフィールを見つけやすくしましょう。Ethereum上で年0.0005 ETHから名前を登録できます。ガス代は別途かかります。名前のリンク先は自分のウォレットで設定できます。",
+      "manage": "すでに名前をお持ちですか？<manageLink>名前を更新するか、レコードを編集できます</manageLink>。"
     },
     "communityMoney": {
       "title": "多くのコミュニティの下に、一つの資産。",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "オープンな場で提案中。",
-      "supporting": "まだ稼働していません。BSOは今日Ethereum上で稼働していますが、Bitsocial Chainは提案の段階で、最初の概念実証であるネイティブな.bso名は、ローカルの開発用チェーン上で動いています。以下のいずれにも日付はありません。これは、独自のお金を持つソーシャルレイヤーが可能にするであろうことです。一部は実際に作られ、一部はより良いアイデアに置き換わり、一部はまだ現れていない人たちによって作られるでしょう。",
+      "supporting": "BSOと.bso名はすでにEthereum上で利用できます。Bitsocial Chainはまだ提案の段階です。以下のアイデアはいずれも実現の時期が決まっていません。一部は実現し、一部はより良いアイデアに置き換わり、一部はまだ現れていない人たちの手で実現するでしょう。",
       "ideas": {
         "chain": {
           "note": "Ethereum L2のアプリチェーンそのものであり、BSOの決済の拠点です。"
         },
         "registry": {
-          "label": "ネイティブな.bsoレジストリ",
-          "note": "名前とアイデンティティは、ENSから借りるのではなく、チェーン上で登録されます。"
+          "label": ".bso名のBitsocial Chainへの移行",
+          "note": "提案どおりに進めば、有効期間中または猶予期間中の名前は、所有者、有効期限、レコードをそのまま引き継いで無料で移行されます。"
         },
         "l3s": {
           "label": "コミュニティL3とトークン",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO名",
-        "question": "自分の.bso名はどうなりますか？"
+        "question": ".bso名を取得するにはどうすればいいですか？"
       },
       "communityMoney": {
         "eyebrow": "コミュニティのお金",

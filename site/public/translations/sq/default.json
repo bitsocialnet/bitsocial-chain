@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototipi</proofLink> teston vetëm emrat .bso. <nativeLink>Native Rollups</nativeLink> janë alternativa më premtuese. Asnjë projekt nuk i ka përmbushur ende të gjitha <principlesLink>kërkesat për lançimin e rrjetit</principlesLink>."
     },
     "bsoNames": {
-      "title": "Emri yt .bso mbetet yti.",
-      "supporting": "Aplikacionet Bitsocial <resolverLink>i zgjidhin sot emrat .bso</resolverLink> duke huazuar ENS, sistemin e emërtimit që përdorin portofolët e Ethereum: mycommunity.bso është në fakt mycommunity.eth me një regjistrim bitsocial. Një regjistër nativ do të shpërndante me airdrop çdo emër që përdoret tashmë te portofoli që e mban — asgjë për të marrë dhe asgjë për t'u regjistruar përsëri.",
-      "ensBadge": "ENS · sot",
-      "pointsTo": "tregon te",
-      "communityKey": "çelësi i komunitetit",
-      "airdropAtLaunch": "airdrop në lansim",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "pronari",
-      "sameWallet": "i njëjti portofol",
-      "fees": "Derisa zinxhiri të ekzistojë, emrat .bso kalojnë në një <bsipLink>regjistër të përkohshëm në Ethereum</bsipLink>, tarifat e të cilit financojnë zhvilluesit e Bitsocial. Në Bitsocial Chain, plani është që tarifat e emrave të digjen, ose të përdoren për të riblerë dhe djegur BSO. Mekanizmi nuk është vendosur ende."
+      "title": "Një emër i vetëm .bso për të gjitha aplikacionet e Bitsocial.",
+      "supporting": "Bëje të lehtë gjetjen e komunitetit ose profilit tënd në aplikacionet e Bitsocial. Regjistro një emër në Ethereum duke filluar nga 0,0005 ETH në vit. Gas-i paguhet veçmas. Me portofolin tënd vendos se ku të çon emri.",
+      "manage": "Ke tashmë një emër? <manageLink>Rinovoje ose ndrysho regjistrimet e tij</manageLink>."
     },
     "communityMoney": {
       "title": "Një aset nën shumë komunitete.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Propozuar publikisht.",
-      "supporting": "Ende jo live. BSO është live në Ethereum sot; Bitsocial Chain është një propozim, dhe prova e tij e parë e konceptit, emrat nativë .bso, funksionon në një zinxhir lokal zhvillimi. Asgjë më poshtë nuk ka datë. Është ajo që një shtresë sociale me paranë e vet do ta bënte të mundur: një pjesë do të ndërtohet, një pjesë do të zëvendësohet nga ide më të mira dhe një pjesë do të ndërtohet nga njerëz që nuk kanë ardhur ende.",
+      "supporting": "BSO dhe emrat .bso tashmë funksionojnë në Ethereum. Bitsocial Chain mbetet ende një propozim. Për asgjë nga sa vijon nuk është caktuar një datë. Disa prej këtyre ideve do të realizohen, disa do të zëvendësohen nga ide më të mira dhe disa do t’i realizojnë njerëz që nuk janë shfaqur ende.",
       "ideas": {
         "chain": {
           "note": "Vetë appchain-i Ethereum L2 dhe shtëpia e shlyerjes për BSO."
         },
         "registry": {
-          "label": "Një regjistër nativ .bso",
-          "note": "Emra dhe identitet të regjistruar në zinxhir, në vend që të huazohen nga ENS."
+          "label": "Kalimi i emrave .bso në Bitsocial Chain",
+          "note": "Emrat aktivë dhe ata në periudhën e faljes do të transferoheshin falas, duke ruajtur të njëjtin pronar, të njëjtën datë skadimi dhe të njëjtat regjistrime."
         },
         "l3s": {
           "label": "L3-të e komunitetit dhe tokenët",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Emrat BSO",
-        "question": "Çfarë ndodh me emrin tim .bso?"
+        "question": "Si mund të marr një emër .bso?"
       },
       "communityMoney": {
         "eyebrow": "Paraja e komunitetit",

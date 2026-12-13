@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Nguyên mẫu</proofLink> chỉ thử nghiệm tên .bso. <nativeLink>Native rollup</nativeLink> là ứng viên hàng đầu. Chưa có thiết kế nào đáp ứng tất cả <principlesLink>yêu cầu để ra mắt</principlesLink>."
     },
     "bsoNames": {
-      "title": "Tên .bso của bạn vẫn là của bạn.",
-      "supporting": "Các ứng dụng Bitsocial <resolverLink>hiện đã phân giải tên .bso</resolverLink> bằng cách mượn ENS, hệ thống đặt tên mà các ví Ethereum sử dụng: mycommunity.bso thực chất là mycommunity.eth mang một bản ghi bitsocial. Một sổ đăng ký gốc sẽ airdrop mọi tên đang được dùng cho ví đang nắm giữ nó — không có gì để nhận và không phải đăng ký lại.",
-      "ensBadge": "ENS · hiện nay",
-      "pointsTo": "trỏ đến",
-      "communityKey": "khóa của cộng đồng",
-      "airdropAtLaunch": "airdrop khi ra mắt",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "chủ sở hữu",
-      "sameWallet": "cùng một ví",
-      "fees": "Trước khi chuỗi ra đời, tên .bso chuyển sang một <bsipLink>sổ đăng ký tạm thời trên Ethereum</bsipLink>, phí của sổ này tài trợ cho các nhà phát triển Bitsocial. Trên Bitsocial Chain, kế hoạch là phí tên sẽ được đốt, hoặc dùng để mua lại và đốt BSO. Cơ chế chưa được quyết định."
+      "title": "Một tên .bso cho mọi ứng dụng Bitsocial.",
+      "supporting": "Giúp mọi người dễ dàng tìm thấy cộng đồng hoặc hồ sơ của bạn trong các ứng dụng Bitsocial. Đăng ký tên trên Ethereum với giá từ 0,0005 ETH mỗi năm, chưa bao gồm phí gas. Bạn dùng ví của mình để quyết định tên đó trỏ đến đâu.",
+      "manage": "Bạn đã có tên? <manageLink>Gia hạn tên hoặc chỉnh sửa các bản ghi của tên đó</manageLink>."
     },
     "communityMoney": {
       "title": "Một tài sản cho nhiều cộng đồng.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Đề xuất công khai.",
-      "supporting": "Chưa hoạt động. BSO hiện đã hoạt động trên Ethereum; Bitsocial Chain là một đề xuất, và bản chứng minh khái niệm đầu tiên của nó, tên .bso gốc, chạy trên một dev chain cục bộ. Không mục nào bên dưới có ngày cụ thể. Đó là những gì một lớp xã hội có tiền riêng có thể làm nên: một số sẽ được xây dựng, một số bị thay bằng ý tưởng tốt hơn, và một số do những người chưa xuất hiện xây dựng.",
+      "supporting": "BSO và các tên .bso đã hoạt động trên Ethereum. Bitsocial Chain vẫn là một đề xuất. Chưa có ngày cụ thể cho bất kỳ mục nào dưới đây. Một số ý tưởng sẽ trở thành hiện thực, một số sẽ được thay bằng những ý tưởng hay hơn, còn một số sẽ được chính những người chưa xuất hiện biến thành hiện thực.",
       "ideas": {
         "chain": {
           "note": "Chính appchain Ethereum L2 này, và là nơi quyết toán của BSO."
         },
         "registry": {
-          "label": "Sổ đăng ký .bso gốc",
-          "note": "Tên và danh tính được đăng ký trên Chain, thay vì mượn từ ENS."
+          "label": "Chuyển các tên .bso sang Bitsocial Chain",
+          "note": "Nếu đề xuất được thực hiện, các tên đang hoạt động và các tên còn trong thời gian ân hạn sẽ được chuyển miễn phí, giữ nguyên chủ sở hữu, ngày hết hạn và các bản ghi."
         },
         "l3s": {
           "label": "L3 và token của cộng đồng",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Tên BSO",
-        "question": "Tên .bso của tôi sẽ ra sao?"
+        "question": "Làm thế nào để có tên .bso?"
       },
       "communityMoney": {
         "eyebrow": "Tiền cộng đồng",

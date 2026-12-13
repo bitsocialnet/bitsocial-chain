@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototypen</proofLink> tester bare .bso-navn. <nativeLink>Native rollups</nativeLink> er den fremste kandidaten. Ingen løsning har ennå oppfylt alle <principlesLink>kravene til lansering</principlesLink>."
     },
     "bsoNames": {
-      "title": "Ditt .bso-navn forblir ditt.",
-      "supporting": "Bitsocial-apper <resolverLink>løser .bso-navn i dag</resolverLink> ved å låne ENS, navnesystemet Ethereum-lommebøker bruker: mycommunity.bso er egentlig mycommunity.eth med en bitsocial-oppføring. Et native register ville airdroppet hvert navn som allerede er i bruk til lommeboken som eier det – ingenting å claime og ingenting å registrere på nytt.",
-      "ensBadge": "ENS · i dag",
-      "pointsTo": "peker til",
-      "communityKey": "fellesskapets nøkkel",
-      "airdropAtLaunch": "airdrop ved lansering",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "eier",
-      "sameWallet": "den samme lommeboken",
-      "fees": "Inntil kjeden finnes, flyttes .bso-navn til et <bsipLink>midlertidig register på Ethereum</bsipLink>, der gebyrene finansierer Bitsocials utviklere. På Bitsocial Chain er planen at navnegebyrer i stedet brennes, eller brukes til å kjøpe tilbake og brenne BSO. Mekanismen er ikke bestemt."
+      "title": "Ett .bso-navn i alle Bitsocial-apper.",
+      "supporting": "Gjør det enkelt å finne fellesskapet ditt eller profilen din i Bitsocial-apper. Registrer et navn på Ethereum fra 0,0005 ETH i året. Gas kommer i tillegg. Med lommeboken din bestemmer du hvor navnet peker.",
+      "manage": "Har du allerede et navn? <manageLink>Forny det eller rediger oppføringene for navnet</manageLink>."
     },
     "communityMoney": {
       "title": "Ett aktivum under mange fellesskap.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Foreslått i åpenhet.",
-      "supporting": "Ikke live ennå. BSO er live på Ethereum i dag; Bitsocial Chain er et forslag, og det første konseptbeviset, native .bso-navn, kjører på en lokal utviklingskjede. Ingenting nedenfor har en dato. Det er hva et sosialt lag med egne penger ville gjøre mulig: noe av det blir bygget, noe blir erstattet av bedre ideer, og noe blir bygget av folk som ikke har dukket opp ennå.",
+      "supporting": "BSO og .bso-navn er allerede i bruk på Ethereum. Bitsocial Chain er fortsatt et forslag. Det er ikke satt noen dato for noe av det som står nedenfor. Noen av disse ideene blir realisert, noen blir erstattet av bedre ideer, og andre blir realisert av folk som ikke har dukket opp ennå.",
       "ideas": {
         "chain": {
           "note": "Selve Ethereum L2-appchainen, og hjemmet for BSOs oppgjør."
         },
         "registry": {
-          "label": "Et native .bso-register",
-          "note": "Navn og identitet registrert på kjeden, i stedet for lånt fra ENS."
+          "label": "Flytting av .bso-navn til Bitsocial Chain",
+          "note": "Aktive navn og navn i respittperioden ville bli flyttet gratis og beholde samme eier, utløpsdato og oppføringer."
         },
         "l3s": {
           "label": "L3-er og tokens for fellesskap",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO-navn",
-        "question": "Hva skjer med .bso-navnet mitt?"
+        "question": "Hvordan får jeg et .bso-navn?"
       },
       "communityMoney": {
         "eyebrow": "Fellesskapspenger",

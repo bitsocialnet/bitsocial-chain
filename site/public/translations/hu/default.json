@@ -154,16 +154,9 @@
       "proofOfConcept": "A <proofLink>prototípus</proofLink> csak a .bso neveket teszteli. Jelenleg a <nativeLink>natív rollupok</nativeLink> a legesélyesebbek. Még egyetlen terv sem teljesítette az összes <principlesLink>indulási feltételt</principlesLink>."
     },
     "bsoNames": {
-      "title": "A .bso neved a tiéd marad.",
-      "supporting": "A Bitsocial alkalmazások <resolverLink>már ma feloldják a .bso neveket</resolverLink> az ENS kölcsönvételével, azzal a névrendszerrel, amelyet az Ethereum-tárcák használnak: a mycommunity.bso valójában egy mycommunity.eth, amely egy bitsocial rekordot hordoz. Egy natív registry airdroppal osztaná ki minden már használt nevet annak a tárcának, amely birtokolja – semmit sem kell igényelni, és semmit sem kell újra regisztrálni.",
-      "ensBadge": "ENS · ma",
-      "pointsTo": "erre mutat",
-      "communityKey": "a közösség kulcsa",
-      "airdropAtLaunch": "airdrop induláskor",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "tulajdonos",
-      "sameWallet": "ugyanaz a tárca",
-      "fees": "Amíg a lánc nem létezik, a .bso nevek egy <bsipLink>ideiglenes Ethereum-nyilvántartásba</bsipLink> kerülnek, amelynek díjai a Bitsocial fejlesztőit finanszírozzák. A Bitsocial Chainen a terv az, hogy a névdíjakat ehelyett elégetik, vagy BSO-t vásárolnak vissza belőlük, és azt égetik el. A mechanizmusról még nincs döntés."
+      "title": "Egyetlen .bso név az összes Bitsocial-alkalmazásban.",
+      "supporting": "Tedd könnyen megtalálhatóvá a közösségedet vagy a profilodat a Bitsocial-alkalmazásokban. Regisztrálj nevet az Ethereumon évi 0,0005 ETH-tól. A gas díja ezen felül fizetendő. A tárcáddal állíthatod be, hová mutasson a név.",
+      "manage": "Van már neved? <manageLink>Újítsd meg, vagy szerkeszd a rekordjait</manageLink>."
     },
     "communityMoney": {
       "title": "Egy eszköz sok közösség alatt.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Javasolt, nyíltan.",
-      "supporting": "Még nincs élesben. A BSO ma már élesben van az Ethereumon; a Bitsocial Chain egy javaslat, és az első koncepcióbizonyítása, a natív .bso nevek, egy helyi fejlesztői láncon fut. Az alábbiak egyikének sincs dátuma. Ez az, amit egy saját pénzzel rendelkező közösségi réteg lehetővé tenne: egy részük megépül, egy részüket jobb ötletek váltják fel, más részüket pedig olyanok építik meg, akik még meg sem jelentek.",
+      "supporting": "A BSO és a .bso nevek már használhatók az Ethereumon. A Bitsocial Chain továbbra is csak javaslat. Az alábbiak egyikének sincs kitűzött időpontja. Az ötletek egy része megvalósul, egy részüket jobb ötletek váltják fel, más részüket pedig olyanok valósítják meg, akik még meg sem jelentek.",
       "ideas": {
         "chain": {
           "note": "Maga az Ethereum L2 appchain, és a BSO elszámolási otthona."
         },
         "registry": {
-          "label": "Natív .bso registry",
-          "note": "Nevek és identitás a láncon regisztrálva, az ENS-ből kölcsönzött helyett."
+          "label": "A .bso nevek átköltöztetése a Bitsocial Chainre",
+          "note": "Az aktív és a türelmi időben lévő nevek ingyen kerülnének át. A tulajdonos, a lejárati dátum és a rekordok minden névnél változatlanok maradnának."
         },
         "l3s": {
           "label": "Közösségi L3-ak és tokenek",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "BSO nevek",
-        "question": "Mi lesz a .bso nevemmel?"
+        "question": "Hogyan szerezhetek .bso nevet?"
       },
       "communityMoney": {
         "eyebrow": "Közösségi pénz",

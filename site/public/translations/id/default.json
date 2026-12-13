@@ -154,16 +154,9 @@
       "proofOfConcept": "<proofLink>Prototipe</proofLink> ini hanya menguji nama .bso. <nativeLink>Native rollup</nativeLink> adalah kandidat terkuat. Belum ada rancangan yang memenuhi semua <principlesLink>persyaratan peluncuran</principlesLink>."
     },
     "bsoNames": {
-      "title": "Nama .bso tetap milikmu.",
-      "supporting": "Aplikasi Bitsocial <resolverLink>me-resolve nama .bso saat ini</resolverLink> dengan meminjam ENS, sistem penamaan yang dipakai dompet Ethereum: mycommunity.bso sebenarnya adalah mycommunity.eth yang membawa catatan bitsocial. Registry native akan meng-airdrop setiap nama yang sudah dipakai ke dompet yang memegangnya — tidak ada yang perlu diklaim dan tidak ada yang perlu didaftarkan ulang.",
-      "ensBadge": "ENS · saat ini",
-      "pointsTo": "menunjuk ke",
-      "communityKey": "kunci komunitas",
-      "airdropAtLaunch": "airdrop saat peluncuran",
-      "bsoBadge": ".bso · Bitsocial Chain",
-      "owner": "pemilik",
-      "sameWallet": "dompet yang sama",
-      "fees": "Sebelum chain ada, nama .bso pindah ke <bsipLink>registri sementara di Ethereum</bsipLink> yang biayanya mendanai para pengembang Bitsocial. Di Bitsocial Chain, rencananya biaya nama akan dibakar, atau dipakai untuk membeli kembali dan membakar BSO. Mekanismenya belum diputuskan."
+      "title": "Satu nama .bso untuk semua aplikasi Bitsocial.",
+      "supporting": "Permudah orang lain menemukan komunitas atau profilmu di aplikasi Bitsocial. Daftarkan nama di Ethereum mulai 0,0005 ETH per tahun, ditambah biaya gas. Dengan dompetmu, kamu menentukan ke mana nama itu mengarah.",
+      "manage": "Sudah punya nama? <manageLink>Perpanjang masa berlakunya atau edit catatannya</manageLink>."
     },
     "communityMoney": {
       "title": "Satu aset di bawah banyak komunitas.",
@@ -192,14 +185,14 @@
     },
     "possibilities": {
       "title": "Diusulkan, secara terbuka.",
-      "supporting": "Belum aktif. BSO sudah aktif di Ethereum hari ini; Bitsocial Chain baru berupa usulan, dan proof of concept pertamanya, nama .bso native, berjalan di chain dev lokal. Tidak ada yang di bawah ini punya tanggal. Ini adalah hal-hal yang akan dimungkinkan oleh lapisan sosial dengan uangnya sendiri: sebagian akan dibangun, sebagian digantikan oleh ide yang lebih baik, dan sebagian dibangun oleh orang yang belum muncul.",
+      "supporting": "BSO dan nama .bso sudah aktif di Ethereum. Bitsocial Chain masih berupa usulan. Belum ada tanggal yang ditetapkan untuk satu pun hal di bawah ini. Sebagian ide ini akan diwujudkan, sebagian digantikan oleh ide yang lebih baik, dan sebagian lagi diwujudkan oleh orang-orang yang belum bergabung.",
       "ideas": {
         "chain": {
           "note": "Appchain Ethereum L2 itu sendiri, dan rumah settlement bagi BSO."
         },
         "registry": {
-          "label": "Registry .bso native",
-          "note": "Nama dan identitas didaftarkan di chain, bukan dipinjam dari ENS."
+          "label": "Pemindahan nama .bso ke Bitsocial Chain",
+          "note": "Jika usulan ini terwujud, nama yang aktif dan yang masih dalam masa tenggang akan dipindahkan secara gratis tanpa mengubah pemilik, tanggal kedaluwarsa, atau catatan tiap nama."
         },
         "l3s": {
           "label": "L3 dan token komunitas",
@@ -271,7 +264,7 @@
       },
       "bsoNames": {
         "eyebrow": "Nama BSO",
-        "question": "Apa yang terjadi pada nama .bso saya?"
+        "question": "Bagaimana cara mendapatkan nama .bso?"
       },
       "communityMoney": {
         "eyebrow": "Uang Komunitas",
