@@ -1,6 +1,6 @@
 # Economics Discussion — Burn, Liquidity, and the Stage 2 Constraint
 
-**Status: open design discussion, not a spec.** Nothing here is normative or committed. Companion to [DESIGN.md](DESIGN.md) (architecture reasoning) and [POC_LIMITATIONS.md](POC_LIMITATIONS.md), which both defer economics to future work. This document captures a recurring design debate so it survives outside chat logs. Last updated 2026-11-30.
+**Status: open design discussion, not a spec.** Nothing here is normative or committed. Companion to [DESIGN.md](DESIGN.md) (architecture reasoning) and [POC_LIMITATIONS.md](POC_LIMITATIONS.md), which both defer economics to future work. This document captures a recurring design debate so it survives outside chat logs. Last updated 2026-12-13.
 
 ## Where this stands
 
@@ -21,7 +21,7 @@ For an engineer picking this up: what the rounds below have converged on, what b
 
 **Blocking, in order**
 
-1. **Chain architecture and sequencing:** native rollup, Ethereum Economic Zone, or another Stage 2 design, and based or sequenced blocks ([README](README.md#production-architecture-open)). Everything below depends on it; questions 4, 5, and 7 are part of it.
+1. **Chain architecture and sequencing.** Choose a verification model and decide who may order transactions ([README](README.md#production-architecture-open)). Round 8 adds auctioned proposal rights to the sequencing options. Questions 4, 5 and 7 remain open.
 2. **Gas-fee split:** the burn and security shares, and whether they can be fixed forever at deployment (question 2).
 3. **Community-token template v1:** whether it issues at all (19), owner allocation and vesting (14), the creation gate (11), enforced disclosures (16), and how revenue splits between the community's own burn, a BSO burn share, tips, and any treasury (12, 15, 20).
 4. **AgoraSwap routing:** BSO-only pairs or BSO plus stable pairs, and where the hedge leg lives (1, 9, 18).
@@ -219,20 +219,34 @@ If a future template does issue, flow-reactive issuance with an asymmetric respo
 
 **Disposition.** Standard's central-bank model is not adopted. Its surviving parts are recorded as a candidate launch template for round 5's versioned registry: non-withdrawable single-sided genesis liquidity, a Dutch-auctioned opening, and exit-pressure fees wherever a template has a position to exit, all fixed at deployment with no owner.
 
+## Round 8. Spire and AgoraSwap (December 13, 2026)
+
+[Spire's research and contracts](RESEARCH_SPIRE.md) suggest two experiments that can run independently of the chain choice. Neither changes the settled constraints above.
+
+**Who gets paid for ordering?** Question 4 assumed all based designs leave the value of ordering with L1 builders. Spire's [sequencer election](https://docs.spire.dev/based-stack/based-sequencing) introduces a second market. Bidders buy the right to propose blocks, so competition can return part of the expected MEV to the chain. A Bitsocial variant could burn BSO paid for those rights. This auction sells control over ordering. An AgoraSwap batch auction clears users' orders at a common price. By reducing the value of ordering, better clearing could lower ticket bids while improving execution for users.
+
+Compare plain based sequencing and auctioned rights on the same order flow, with and without batch clearing. Measure trader proceeds after fees, ticket revenue net of extra L1 costs, bidder concentration and time to inclusion. Test no bids, one recurring winner, a missed slot and a winner that selectively censors orders. Reject any design that depends on an administrator or cannot bound censorship through L1, regardless of the burn.
+
+**How long is a price good for?** [BaiBai v2.2](https://docs.baibai.cx/takers/overview) raises fees as quotes age and rejects them after a maximum number of blocks. For AgoraSwap, independent makers could post competing quotes backed by their own inventory. When a maker stops refreshing, its quote expires and traders can use remaining liquidity, subject to their minimum output. The protocol need not pick makers, fund positions or consult an external price feed.
+
+Replay identical price and order histories at one-, four- and twelve-second block intervals. Compare batch clearing alone with the addition of maker quotes, first with fixed expiry and then with age-based fees. Hold expiry time in seconds comparable across runs. Include a price jump immediately after a quote, delayed inclusion and a maker going offline. Track realized spreads, maker losses, update costs, fill rate and the share of orders left with only the passive pool. Block age cannot protect a quote from a price jump inside the same block.
+
+**Where does the hedge trade settle?** A synchronous price read still requires someone to hold inventory locally. For question 9, count L1 liquidity as directly available only when a trade can consume it and settle both legs atomically. Pylon's demo uses local inventory. [EEZ has demonstrated the L1 fill on a testnet](RESEARCH_EEZ.md#what-was-demonstrated-devcon-2026-11-04).
+
 ## Open questions
 
 1. **Numeraire policy**: BSO pairs only, or BSO + stable pairs? What does the ETH-pairs-lost-to-USDC precedent imply for LP incentives and the moneyness thesis?
 2. **Fee-split immutability**: can burn/security/liquidity percentages be fixed forever at deployment, or do they need adjustment — and if they need adjustment, what replaces governance? (Fork-based upgrades, per Facet, are the current best answer.)
 3. **Volatility prerequisite**: can community tokens with immutable value accrual actually reach the low-volatility regime where tight liquidity is viable, and on what timescale?
-4. **MEV under based sequencing**: ordering is decided by L1 builders, so the chain cannot internalize MEV at the protocol level. Do per-block batch auctions at the app layer capture enough of it?
+4. **MEV under based sequencing.** After per-block batch clearing, how much value remains in ordering? Can an ownerless auction for proposal rights recover enough to justify its costs while preserving forced inclusion and competition (round 8)?
 5. **Bridge and settlement**: Facet is Stage 2 *without* a canonical bridge; value enters externally. What does that imply for how BSO itself reaches the appchain?
 6. **Regulatory shape**: a protocol operating a discretionary market-making strategy looks like an investment scheme; mechanical burns and permissionless venues look like protocol rules. Another reason the discretion line matters.
 
 Added after round 2:
 
-7. **Tail latency**: can any retreat rule win the race on a based 12-second chain, or is per-block batch clearing the only real defense? What block cadence would the appchain need for the smart layer to be viable, and is that cadence compatible with staying based and Stage 2?
+7. **Tail latency.** At what block cadence do quote expiry and age-based fees improve on batch clearing alone without pricing out small trades or leaving them unfilled? Can that cadence work with based sequencing and the Stage 2 constraints (rounds 2 and 8)?
 8. **Manipulation resistance**: for internal-price repositioning rules (EMA lookback, profit gates), what does the attack cost — capital needed to move the dumb base layer and trigger an exploitable reposition — look like versus defense parameters?
-9. **The hedge leg**: where does the deep canonical BSO/stable market live (L1 vs appchain), and how deep must it be before independent MMs will quote eco-token/BSO pairs?
+9. **The hedge leg.** Where should the deep BSO/stable market live, and how deep must it be before independent makers will quote community-token/BSO pairs? If it stays on L1, how do the cost and delay of an atomic fill compare with holding inventory on both chains and hedging separately (rounds 6 and 8)?
 10. **Subsidy accounting**: how to measure rebalancing P&L / LVR on-chain so the "losses within fee budget" condition is enforced by rule (e.g. the smart layer auto-widens or retreats when its running P&L breaches budget) rather than monitored socially.
 
 Added after round 3:
@@ -264,6 +278,7 @@ Added November 2026:
 
 ## References
 
+- [Spire Labs](RESEARCH_SPIRE.md) covers Pylon's settlement limits, the [auction for proposal rights](https://docs.spire.dev/based-stack/based-sequencing) and [BaiBai's quote expiry rules](https://docs.baibai.cx/takers/overview) (round 8, checked 2026-12-13).
 - Facet: [facet.org](https://facet.org/), [docs.facet.org](https://docs.facet.org/), [L2Beat — Facet](https://l2beat.com/scaling/projects/facet) (Stage 2 assessment, risk analysis, cost and activity data; checked 2026-07-04).
 - Milionis, Moallemi, Roughgarden, Zhang — *Automated Market Making and Loss-Versus-Rebalancing* (2022): the adverse-selection cost of passive liquidity.
 - Adams, Moallemi, Reynolds, Robinson — *am-AMM: An Auction-Managed Automated Market Maker* (2024): trustless dynamic pool management via on-chain auctions.

@@ -27,7 +27,7 @@ Bitsocial Chain is proposed as an Ethereum L2 dedicated to Bitsocial, rather tha
 **A shared L2** fixes cost but fails on three counts.
 
 - **Trust.** Arbitrum One, the largest optimistic rollup, is Stage 1 on L2BEAT: its Security Council (9 of 12) can upgrade it with no delay, Offchain Labs runs its only sequencer, and forced inclusion takes a day (L2BEAT, 2026-11-28). The [README](README.md#production-architecture-open) requires no trust assumption beyond Ethereum L1, with Stage 2 as the floor. Inheriting a council and an operator would break that for every Bitsocial contract on the chain.
-- **Fee asset.** On a shared L2, gas is that chain's token (ETH on Arbitrum, FCT on Facet, AZTEC on Aztec), so fees and sequencing revenue accrue to its holders and operator, and BSO is one ERC-20 among thousands. The burn-centric design (BSO as gas, base fee burned, the remainder paying for security, name fees burned) requires owning the fee market. Native rollups support exactly that: a custom gas token and custom base-fee handling ([RESEARCH_NATIVE_ROLLUPS.md](RESEARCH_NATIVE_ROLLUPS.md)).
+- **Fee asset.** On a shared L2, gas is that chain's token (ETH on Arbitrum, FCT on Facet, AZTEC on Aztec), so fees and sequencing revenue accrue to its holders and operator, and BSO is one ERC-20 among thousands. A [native rollup](RESEARCH_NATIVE_ROLLUPS.md) could use BSO as gas and burn the L2 base fee. How to cover security costs from the remaining fees is still open ([economics question 2](ECONOMICS_DISCUSSION.md#open-questions)).
 - **Block production.** Whether AgoraSwap is viable depends on sequencing and block cadence: based sequencing or preconfirmations, and per-block batch clearing ([ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md), open questions 4 and 7). A tenant takes whatever its host chose.
 
 Facet and Aztec isolate the deciding reason. Both are Stage 2 ([RESEARCH_AZTEC_VS_FACET.md](RESEARCH_AZTEC_VS_FACET.md)), so the trust requirement alone no longer forces a dedicated chain. The fee asset and sequencing still do: Facet is based, with 12-second blocks, calldata DA and FCT gas, and Aztec runs on AZTEC gas with a staked sequencer committee. Building on either is alternative C [below](#alternatives-considered), living inside another project's appchain, applied to production.
@@ -41,7 +41,7 @@ The dependency runs from token to chain, not the reverse. BSO does not need an a
 ### What it costs
 
 - **Liquidity and composability.** A dedicated L2 is separated from L1 liquidity. That is why the Ethereum Economic Zone, with synchronous calls into L1, is the second candidate ([RESEARCH_EEZ.md](RESEARCH_EEZ.md)), and why the deep canonical BSO/stable market may stay on L1 ([ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md), round 2).
-- **Timeline.** The leading architecture, native rollups, is not part of any scheduled Ethereum hard fork ([RESEARCH_NATIVE_ROLLUPS.md](RESEARCH_NATIVE_ROLLUPS.md)). Until a chain ships, BSO's value rests on expectation rather than function.
+- **Timeline.** The [native rollup timeline](RESEARCH_NATIVE_ROLLUPS.md#timeline) estimates 2028–2029 at the earliest for one L1 prerequisite, zkzkframes. Ethereum has yet to schedule a native rollup fork. The interim name registry can run on L1 in the meantime.
 - **Scope.** Names alone do not justify a chain; BSIP-13 runs them on L1. The case rests on the economic layer: tipping at scale, community tokens and AgoraSwap.
 
 ## Social data stays P2P

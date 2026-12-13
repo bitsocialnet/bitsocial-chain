@@ -1,6 +1,6 @@
 # Native rollups and a .gwei fork for Bitsocial Chain
 
-Research snapshot, 2026-10-05; status updated 2026-10-26 after EIP-8357 was merged as a Draft; cross-references updated 2026-11-05 for BSIP-13 and [RESEARCH_EEZ.md](RESEARCH_EEZ.md). Sources: nativerollups.fyi (live explorer and its About page), l2beat.com/native-rollups, EIP-8079, EIP-8288, EIP-8357 (merged Draft text), EIP-8142, coverage of the Hegotá fork scope, and github.com/lucadonnoh/gwei-names. Companion docs: [DESIGN.md](DESIGN.md), [ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md), [RESEARCH_AZTEC_VS_FACET.md](RESEARCH_AZTEC_VS_FACET.md).
+Research snapshot, 2026-10-05. Devnet checked 2026-10-26. Updated for BSIP-13 and [EEZ](RESEARCH_EEZ.md) on 2026-11-05, then for the [L1 timeline](#timeline) and fee market on 2026-12-13. See also [DESIGN.md](DESIGN.md), [ECONOMICS_DISCUSSION.md](ECONOMICS_DISCUSSION.md) and [RESEARCH_AZTEC_VS_FACET.md](RESEARCH_AZTEC_VS_FACET.md).
 
 **Status of this document: candidate evaluation, not a decision.** The `.bso` POC in this repo remains the reference for the naming primitive. Nothing described here is implemented.
 
@@ -8,9 +8,9 @@ Research snapshot, 2026-10-05; status updated 2026-10-26 after EIP-8357 was merg
 
 - **A native rollup is an L2 whose blocks Ethereum verifies with its own EVM proof program**, the same stateless validation program L1 is moving toward for its own blocks. There are no bespoke verifier contracts or proof routers to deploy and govern, and verifier fixes ship in Ethereum client releases.
 - **It covers the gaps this repo already documents.** DESIGN.md lists a proof system, a challenge game, and real state commitments as missing for Stage 2. ECONOMICS_DISCUSSION.md names batching, DA, and sequencing as the real AgoraSwap blocker. The POC's L1-calldata derivation pattern solves none of these; a native rollup addresses all of them.
-- **BSO gas and BSO fee burning fit the design.** Native rollups support a custom gas token bridged from L1 through Ethereum-native messaging, and custom handling of the base fee (burn, or direct it elsewhere).
-- **It cannot ship yet.** Per L2BEAT, native rollups are "not part of any scheduled Ethereum hard fork," and the mandatory execution proofs they need are "expected in K* at the earliest." Block-in-Blobs (EIP-8142), which binds L2 block data to blobs, was declined for Hegotá. The nativerollups.fyi devnet runs everything real except what L1 does not have yet: blocks are signed by a trusted key instead of proven, and the L1 proof check (EIP-8288) and in-program blob check (EIP-8142) are mocked. Since October 2026 the verification key registry (EIP-8357) is the real contract, with a placeholder key hash. Bitsocial does not control this timeline.
-- **Sequencing becomes the main open decision.** A native rollup's contract chooses centralized sequencing with preconfirmations, based sequencing, or a staked set. That choice decides whether the POC's "no operator" property survives. It is ECONOMICS_DISCUSSION.md open question 7 in concrete form.
+- **BSO gas and burning fit the design.** An L1 contract can escrow BSO to back the [L2 gas token](https://nativerollups.fyi/book/gas_token_deposits.html). The [current fee market](https://nativerollups.fyi/book/l2_fee_market.html) burns the L2 base fee. Redirecting it would require a change to Ethereum's proof program.
+- **No mainnet date.** The November 2026 [Native Rollups Book](https://nativerollups.fyi/book/status.html#timeline) estimates **2028–2029 at the earliest** for zkzkframes, one of the required L1 features on the current path. Ethereum has yet to schedule native rollups for a fork. The reference devnet still uses mock proofs.
+- **Sequencing remains open.** Who orders transactions determines the inclusion guarantee, who can capture MEV and how quickly AgoraSwap makers can update quotes. See [economics questions 4 and 7](ECONOMICS_DISCUSSION.md#open-questions).
 - **Following or pinning L1's EVM is the second.** EIP-8357 lets a rollup contract follow the current EVM verification key, inheriting every L1 execution upgrade, or pin a historical one. For an ownerless, non-upgradeable rollup contract the choice is permanent. Following risks a halt at an L1 fork if no prover is ready; pinning keeps a key that is never revoked even if later found insecure. Recommended direction: follow (section 4).
 - **A fork of the .gwei name service (GNS) is a strong candidate for `.bso` on that chain.** GNS is ownerless, non-upgradeable, MIT-licensed, and ENS-compatible, including text records, so the `bitsocial` record clients already read carries over. It has fixed burned fees, expiry, and anti-snipe premiums, which is the economics the POC lacks. It would replace this POC's [SPEC.md](SPEC.md) rules, not extend them.
 - **Recommendation:** name native rollups as the leading candidate for the production chain without committing to it, and keep everything built in the meantime as plain EVM contracts so it can move. The Bitsocial-side work that is useful now is a `.bso` fork of GNS, which [BSIP-13](https://bsips.bitsocial.net/bsip-13) now specifies as an interim registry on Ethereum mainnet.
@@ -31,7 +31,7 @@ Related work: a FOCIL-based forced-transaction inbox (ethresear.ch, June 2026; p
 
 Authorship note: Luca Donno (L2BEAT) co-authored EIP-8079, wrote EIP-8357, announced nativerollups.fyi, and maintains GNS (section 6). The native rollup path and the `.gwei` fork path both lead back to the same researcher's work. That is useful for coordination, and a concentration to keep in mind.
 
-## 2. Status (updated 2026-10-26)
+## 2. Status
 
 ### nativerollups.fyi: what is real and what is mocked
 
@@ -60,12 +60,19 @@ Permissions in the demo: the rollup contract has no owner. Only the sequencer ad
 | EIP-8025 | Optional execution proofs (consensus-layer proof infrastructure) | Draft; **declined for Hegotá** on 2026-10-15 per the Native Rollups Book status page (l2beat.com/native-rollups still says proposed). EIP-8357 lists it as a requirement |
 | EIP-8142 | Block-in-Blobs: execution-payload data published in blobs | Draft; **declined for Hegotá**. Native rollups need it in a later fork or another way to bind L2 data |
 | EIP-8288 | In-mempool signature and STARK aggregation through an EIP-8141 frame mode; dependencies are folded into one recursive block-level STARK (Buterin, Coratger; created 2026-06-03) | Draft (merged September 2026, last updated 2026-10-15). Open questions on mempool proving costs and how the aggregate enters the block proof; it does not yet define LeanSTARK dependencies for arbitrary programs |
-| EIP-8357 | EVM verification key registry: a system contract with the canonical EVM verification key hash per L1 fork; requires EIP-8288 among others | Draft, merged 2026-10-14 (PR #12055); not in any client or fork |
-| Mandatory execution proofs, leanVM | One L1 block proof that validators verify instead of re-executing, which also covers rollup proofs; the zkVM shared by L1 and EIP-8288 (moving to RISC-V) | Expected in K* at the earliest under the current strawmap |
+| EIP-8357 | A system contract records the canonical EVM verification key hash for each L1 fork | Draft merged 2026-10-14. [Reference implementation](https://github.com/ethereum/sys-asm/pull/56) and [tests](https://github.com/ethereum/execution-specs/pull/3466) exist. Client adoption and fork inclusion remain open. |
+| Mandatory execution proofs, leanVM | One L1 block proof that also covers rollup proofs | The tentative fork order puts mandatory proofs in `K*`. A change in priorities could move them to `L*`. |
 | EIP-7805 (FOCIL), EIP-8141 (Frame transactions) | Fork-choice enforced inclusion lists; programmable transaction validation and gas payment | **Scheduled for Hegotá**, the fork's only two must-ship items |
 | Proof-carrying transactions | The transaction type for native proof verification | Research proposal, no EIP; now the main alternative to EIP-8288 |
 
-L2BEAT's roadmap no longer carries dates for upcoming work: "What comes next depends on L1, so it has no dates." The 2026-10-05 snapshot cited targets of December 2026 for a native proof verification EIP and devnet and June 2027 for proof aggregation; those dates are gone. L2BEAT's roadmap now lists as done: EIP-8288 adopted as the proof path and the specification rebased on Glamsterdam and Hegotá (September 2026), and EIP-8357 merged as a Draft and the rollup contract running on a live devnet (October 2026). Only the EIP-8357 merge is newer than the 2026-10-05 snapshot; the devnet was already live then. Planned, undated: LeanSTARK dependencies in EIP-8288, EIP-8357 in clients and proposed for a fork together with EIP-8288, the L1 block proof absorbing the EIP-8288 aggregate, a block data path now that Block-in-Blobs missed Hegotá, real zkVM proofs on the devnet, and research into native rollups with extensions. Mainnet needs a hard fork after all of that. No date exists.
+### Timeline
+
+**Checked 2026-12-13.** [L2BEAT's project roadmap](https://l2beat.com/native-rollups) leaves future milestones undated. It dropped the December 2026 proof-verification and June 2027 aggregation targets cited in the October 5 snapshot. The [November edition of the Native Rollups Book](https://nativerollups.fyi/book/status.html#timeline) gives a lower bound for one dependency. Two pieces must come together on the current design.
+
+1. **Proof aggregation.** EIP-8288 (zkzkframes) would let a transaction declare a proof dependency. Mempool nodes and block builders would aggregate those proofs. The book estimates **2028–2029 at the earliest** for zkzkframes. An equivalent mechanism could replace it. The draft still needs support for proofs of arbitrary programs.
+2. **Mandatory execution proofs.** The L1 block proof must cover that aggregate. The [Ethereum Foundation's fork planning](https://blog.ethereum.org/2026/09/07/protocol-priorities) puts mandatory proofs in `K*` under the tentative ordering. If post-quantum consensus moves forward a fork, mandatory proofs could move back to `L*`.
+
+Neither estimate commits Ethereum to a native rollup fork or sets a Bitsocial Chain launch date. The [remaining work](https://nativerollups.fyi/book/status.html#next-steps) also includes EIP-8357 in clients, binding L2 block data to blobs after EIP-8142 missed Hegotá, and replacing trusted signatures with zkVM proofs on the devnet. Until then, keep the interim name registry on L1, build portable EVM contracts and continue evaluating [EEZ](RESEARCH_EEZ.md) for L1 liquidity.
 
 ## 3. Fit for Bitsocial Chain
 
@@ -79,7 +86,7 @@ Mapped against gaps this repo already documents:
 | Real state commitments (#7) | Standard EVM state root, recorded on L1 |
 | AgoraSwap's "physics" blocker: batching, DA, sequencing (ECONOMICS_DISCUSSION.md) | Blob DA, batched blocks, sequencing chosen in the rollup contract |
 | Community tokens, AMMs, arbitrary contracts | Full EVM, identical to L1 |
-| BSO-denominated gas with a burn (chain.bitsocial.net tokenomics) | Custom gas token over L1→L2 messaging; base fee burned or redirected |
+| BSO-denominated gas with a burn (chain.bitsocial.net tokenomics) | L1 escrow can back a BSO gas token. The L2 base fee burns by default. The L1 BSO contract and its supply stay unchanged. |
 | Anyone can verify by re-deriving from L1 (README, "What this POC proves") | Kept: an independent follower rebuilds the L2 from L1 data alone |
 
 What it costs relative to the POC:
@@ -99,7 +106,7 @@ What it costs relative to the POC:
 | Sequencer with bonded preconfirmations and a forced-transaction inbox (the demo's model: 4-second blocks, 2-hour liveness fallback) | Forced inbox (FOCIL-based design, still research) | Fast preconfirmations | No: an operator exists, bounded by its bond and forced inclusion |
 | Staked sequencer set | Honest minority plus forced inbox | Depends on the set | Partially |
 
-This is ECONOMICS_DISCUSSION.md open question 7: what block cadence the smart liquidity layer needs, and whether that cadence is compatible with staying based and Stage 2. It should be decided there, together with AgoraSwap's mechanism choice. Per-block batch auctions tolerate 12-second based blocks far better than continuous AMMs do.
+[Spire's ticket auction](RESEARCH_SPIRE.md#3-auctioning-block-proposal-rights) is a variant worth comparing with plain based sequencing. It gives a winner exclusive proposal rights, so the first row's inclusion guarantee needs a separate check. [Economics round 8](ECONOMICS_DISCUSSION.md#round-8-spire-and-agoraswap-december-13-2026) asks how much ordering value remains after batch clearing and how well quote expiry works on 12-second blocks.
 
 ### Following or pinning L1's EVM (EIP-8357)
 
@@ -180,12 +187,12 @@ Needs no hard fork and adds synchronous calls to L1, which suits AgoraSwap's liq
 1. **`.bso` GNS fork**: superseded by [BSIP-13](https://bsips.bitsocial.net/bsip-13), which specifies the fork for Ethereum mainnet (TLD, label rules with ENSIP-15 in clients, upstream ETH prices, fees to a multisig) ahead of Bitsocial Chain. Fee levels in BSO remain open for the chain's own registry BSIP.
 2. **Sequencing decision** in ECONOMICS_DISCUSSION.md (question 7), together with AgoraSwap's mechanism choice.
 3. **Follow-or-pin decision** for the rollup contract's EVM verification key (section 4), including how prover readiness at each L1 fork would be organized without an admin key.
-4. **Track L1 milestones** (L2BEAT's roadmap is now undated): EIP-8288 and EIP-8357 proposed together for a named fork, EIP-8357 in clients, a block data path after Block-in-Blobs was declined for Hegotá, real zkVM proofs replacing the devnet's signed mocks, and the fork that brings mandatory execution proofs (K* at the earliest).
+4. **Track L1 milestones.** Look for a named fork covering EIP-8288 or its successor, EIP-8357 in clients, integration with mandatory L1 proofs, a way to bind L2 data to blobs and real zkVM proofs on the devnet. See the [timeline](#timeline).
 5. **Migration policy** for current ENS-alias `.bso` holders: specified by BSIP-13 (seed list at a snapshot block, then a frozen-state import when the chain launches).
 
 ## 9. Risks and monitoring signals
 
-- **Timeline**: no scheduled fork, L2BEAT's roadmap no longer carries dates, and mandatory execution proofs are expected in K* at the earliest. Signals: EIP-8288 and EIP-8357 proposed for a named fork, real zkVM proofs on a public devnet, and a block data path to replace Block-in-Blobs after it missed Hegotá.
+- **Timeline.** The [2028–2029 estimate](#timeline) covers zkzkframes alone. Either a change to the proof design or a reordering of Ethereum forks could move the earliest feasible launch.
 - **Design churn**: the proof path has already changed twice (EXECUTE re-execution, then proof-carrying transactions, then EIP-8288 proof dependencies). Plain EVM contracts are insulated; anything that depends on the rollup-contract interface is not.
 - **Fork-boundary liveness**: a rollup that follows the current EVM key can halt at an L1 fork if no prover is ready under the new key; a pinned rollup keeps a key that is never revoked. The mode is fixed at deployment, but a following rollup faces the liveness risk again at every L1 fork, while a pinned one stays tied to the key it chose.
 - **Sequencer centralization**: the reference demo uses one sequencer. Adopting it unchanged would regress the POC's no-operator property.
@@ -195,6 +202,7 @@ Needs no hard fork and adds synchronous calls to L1, which suits AgoraSwap's liq
 
 ## 10. Sources
 
+- December 13, 2026 review of the [Native Rollups Book's status and timeline](https://nativerollups.fyi/book/status.html), [gas token deposits](https://nativerollups.fyi/book/gas_token_deposits.html), [L2 fee market](https://nativerollups.fyi/book/l2_fee_market.html), [L2BEAT roadmap](https://l2beat.com/native-rollups) and [Ethereum Foundation priorities](https://blog.ethereum.org/2026/09/07/protocol-priorities).
 - nativerollups.fyi: explorer home and About page ("What's real and what's mocked", "Contracts and permissions"), captured 2026-10-05 and again 2026-10-26; Native Rollups Book status page (`nativerollups.fyi/book/status.html`), captured 2026-10-26; @donnoh_eth announcement post describing it as "a closed devnet based on frames-devnet-0 running a (half mocked) native rollup"
 - L2BEAT: `l2beat.com/native-rollups` (design overview, customization surface, roadmap, "not part of any scheduled Ethereum hard fork", "What Ethereum still needs"), captured 2026-10-05 and again 2026-10-26; L2BEAT thread on native proof verification, 2026-10-26 (`x.com/l2beat/status/2114715822820143218`)
 - `eips.ethereum.org/EIPS/eip-8079` (Native rollups, Draft), `…/eip-8288` (In-mempool signature and proof aggregation, Draft), `…/eip-8142` (Block-in-Blobs, Draft), `…/eip-8025` (Optional Execution Proofs, Draft)
