@@ -49,6 +49,9 @@ test("the production prerender emits the four Chain pages and localized navigati
     const landing = await html(prefix || "/");
     const section = landing.match(/<section id="bso-names"[\s\S]*?<\/section>/)?.[0];
     assert.ok(section);
+    assert.match(section, /12D3KooW[a-zA-Z0-9]{44}/);
+    assert.ok(section.includes(prefix ? "مجتمعك.bso" : "yourcommunity.bso"));
+    assert.ok(section.includes(prefix ? "اسمك.bso" : "yourname.bso"));
     assert.ok(section.includes(`href="${prefix}/names/"`));
     assert.ok(section.includes(`href="${prefix}/names/?for=profile"`));
   }

@@ -1,6 +1,7 @@
 import { ArrowRight, UserRound, UsersRound } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { NAMES_PATH } from "@/lib/site";
+import NameComparison, { SAMPLE_KEY } from "@/names/NameComparison";
 import Section from "./Section";
 
 export default function BsoNames() {
@@ -9,13 +10,13 @@ export default function BsoNames() {
     {
       href: NAMES_PATH,
       icon: UsersRound,
-      example: "gardening.bso",
+      example: t("names.plate.placeholderCommunity"),
       label: t("names.hero.titleCommunity"),
     },
     {
       href: `${NAMES_PATH}?for=profile`,
       icon: UserRound,
-      example: "alice.bso",
+      example: t("names.plate.placeholderProfile"),
       label: t("names.hero.titleProfile"),
     },
   ];
@@ -26,19 +27,21 @@ export default function BsoNames() {
       title={t("sections.bsoNames.title")}
       supporting={t("sections.bsoNames.supporting")}
     >
+      <NameComparison publicKey={SAMPLE_KEY}>
+        <span className="bso-examples">
+          {choices.map(({ href, icon: Icon, example }) => (
+            <span key={href} className="bso-example">
+              <Icon size={19} aria-hidden="true" />
+              <bdi dir="ltr">{example}.bso</bdi>
+            </span>
+          ))}
+        </span>
+      </NameComparison>
       <div className="bso-choices">
-        {choices.map(({ href, icon: Icon, example, label }) => (
+        {choices.map(({ href, label }) => (
           <a key={href} className="glass-card bso-choice" href={href}>
-            <span className="bso-example" aria-hidden="true">
-              <span className="flow-icon">
-                <Icon size={20} strokeWidth={1.75} />
-              </span>
-              <bdi dir="ltr">{example}</bdi>
-            </span>
-            <span className="bso-action">
-              {label}
-              <ArrowRight aria-hidden size={17} strokeWidth={1.8} className="rtl:-scale-x-100" />
-            </span>
+            {label}
+            <ArrowRight aria-hidden size={17} strokeWidth={1.8} className="rtl:-scale-x-100" />
           </a>
         ))}
       </div>

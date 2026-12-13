@@ -778,62 +778,112 @@
 /* ============================================================
    .bso names — community and profile registration
    ============================================================ */
+.nm-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+  max-width: 65rem;
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+
+.nm-compare-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rl-control-line, hsl(var(--foreground) / 0.24));
+  border-radius: 1.25rem;
+}
+
+.nm-compare-card[data-highlight="true"] {
+  border-color: color-mix(in srgb, var(--signal) 40%, transparent);
+  background: var(--signal-soft);
+}
+
+.nm-compare-label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.nm-compare-key {
+  margin: 0.3rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.nm-compare-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--nm-accent, var(--signal-strong));
+  overflow-wrap: anywhere;
+}
+
 #bso-names .section-supporting {
   text-wrap: balance;
+}
+
+#bso-names .nm-compare {
+  margin-top: 0;
+  text-align: start;
+}
+
+.dark #bso-names {
+  --nm-accent: #60a5fa;
+  --rl-control-line: var(--line);
+}
+
+.bso-examples,
+.bso-example {
+  display: flex;
+  align-items: center;
+}
+
+.bso-examples {
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.bso-example {
+  gap: 0.45rem;
+}
+
+.bso-example svg,
+.bso-choice svg {
+  flex: none;
 }
 
 .bso-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.75rem;
   max-width: 40rem;
-  margin: 0 auto;
+  margin: 1.5rem auto 0;
 }
 
 .bso-choice {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.3rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  text-align: start;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--ink);
   border-radius: 1rem;
   transition: border-color 180ms ease;
+}
+
+.bso-choice svg {
+  color: var(--signal);
 }
 
 .bso-choice:hover,
 .bso-choice:focus-visible {
   border-color: var(--signal);
-}
-
-.bso-example,
-.bso-action {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  overflow-wrap: anywhere;
-}
-
-.bso-example {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.bso-example .flow-icon,
-.bso-action svg {
-  flex: none;
-  color: var(--signal);
-}
-
-.bso-action {
-  justify-content: space-between;
-  padding-top: 0.9rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink);
-  border-top: 1px solid var(--line);
 }
 
 /* ============================================================

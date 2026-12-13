@@ -775,51 +775,6 @@
   font-size: 0.85rem;
 }
 
-/* ---------- The before/after cards ---------- */
-
-.nm-compare {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 0.75rem;
-  max-width: 65rem;
-  margin: 1.25rem auto 0;
-  text-align: left;
-}
-
-.nm-compare-card {
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--rl-control-line);
-  border-radius: 1.25rem;
-}
-
-.nm-compare-card[data-highlight="true"] {
-  border-color: color-mix(in srgb, var(--signal) 40%, transparent);
-  background: var(--signal-soft);
-}
-
-.nm-compare-label {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--ink-faint);
-}
-
-.nm-compare-key {
-  margin: 0.3rem 0 0;
-  font-family: var(--rl-mono);
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  overflow-wrap: anywhere;
-}
-
-.nm-compare-name {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--nm-accent);
-  overflow-wrap: anywhere;
-}
-
 /* ---------- Claiming ---------- */
 
 .nm-eyebrow {

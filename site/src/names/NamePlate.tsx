@@ -14,10 +14,9 @@ import {
   useNamesFormat,
 } from "./format";
 import type { Kind } from "./kind";
+import NameComparison, { SAMPLE_KEY } from "./NameComparison";
 import { type Opening, RESERVE_WINDOW } from "./opening";
 import type { Lookup } from "./use-name-lookup";
-
-const SAMPLE_KEY = "12D3KooWNsF2eMrdw3YFPycAaFEvZ9Eq3ekhNL3vrAAfN6dAwXLp";
 
 type Tone = "ok" | "warn" | "bad" | "neutral";
 type Check = { key: string; label: string; text: ReactNode; tone: Tone };
@@ -354,20 +353,9 @@ export default function NamePlate({
         </figcaption>
       </figure>
 
-      <div className="nm-compare">
-        <div className="nm-compare-card">
-          <p className="nm-compare-label">
-            {t(isProfile ? "names.plate.withoutProfile" : "names.plate.withoutCommunity")}
-          </p>
-          <p className="nm-compare-key">{isProfile ? shortKey(record) : record}</p>
-        </div>
-        <div className="nm-compare-card" data-highlight="true">
-          <p className="nm-compare-label">
-            {t(isProfile ? "names.plate.withProfile" : "names.plate.withCommunity")}
-          </p>
-          <p className="nm-compare-name">{shown}</p>
-        </div>
-      </div>
+      <NameComparison isProfile={isProfile} publicKey={isProfile ? shortKey(record) : record}>
+        {shown}
+      </NameComparison>
     </>
   );
 }
