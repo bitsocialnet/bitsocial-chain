@@ -12,7 +12,7 @@ Every important shortcut in this proof of concept, stated plainly. See DESIGN.md
 ## Economics and governance
 
 - **No economics or pricing.** Registration is free except for L1 gas, which invites mass squatting; there is no auction, renewal, expiry, or anti-squatting mechanism. Final pricing/tokenomics are explicitly out of scope.
-- **No final governance model.** How protocol rules evolve (schema version bumps), who stewards them, and with what user protections is undecided.
+- **No migration mechanism.** [Production must be ownerless](PRINCIPLES.md). The POC leaves schema transitions, [post-quantum migration](RESEARCH_POST_QUANTUM.md) and exits unresolved.
 - **No canonical bridge and no bridge assumptions.** Nothing moves value between L1 and the derived layer; if value transfer is added later it needs its own design and proofs.
 
 ## Protocol shortcuts

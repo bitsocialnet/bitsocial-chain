@@ -4,7 +4,7 @@
 
 ## Where this stands
 
-For an engineer picking this up: what the rounds below have converged on, what blocks building, and what can wait. The settled positions are not a spec, but treat them as constraints unless a later round reverses one.
+The [production requirements](PRINCIPLES.md) bind every design, including BSO as gas, economic independence and the prohibition on token-holder control of the protocol. Later rounds can revisit the economic choices below within those limits.
 
 **Settled**
 

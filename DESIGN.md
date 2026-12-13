@@ -107,7 +107,7 @@ Within B, two intent transports were considered: an **immutable Solidity inbox c
 ## Decentralization properties inherited from Ethereum
 
 - **Ordering and finality** of all intents — no sequencer exists in this design, so there is nothing to decentralize later in the intent path.
-- **Data availability**: the full registry history is ordinary L1 calldata, retrievable from any Ethereum node.
+- **Data availability.** The registry history is ordinary L1 calldata. Replay requires a source that retains the relevant blocks. See the [independent recovery requirement](PRINCIPLES.md#non-negotiable-production-requirements).
 - **Censorship resistance**: anyone who can get a transaction into an Ethereum block can register or manage a name; there is no relayer, allowlist, or admin in between.
 - **Authentication**: ownership is L1 signature possession; no platform account, no recovery backdoor.
 - **Exit/fork-ability**: because state is derived, the community can fork the rules and re-derive — the history can't be held hostage.
@@ -127,7 +127,7 @@ Stage 2 (per L2Beat-style maturity standards) needs more than "no admin keys", w
 
 1. **A proof system.** Today equivocating read APIs can only be caught by re-derivation. Production needs validity proofs (zk over the derivation function) or permissionless fault proofs with a challenge game, so light clients can verify `stateHash` against L1 without re-deriving.
 2. **Challenge rules and bonds** — who can challenge, timeouts, slashing economics.
-3. **An upgrade/exit model** — how rules change (schema `v` bumps) with user-protecting delays, and what "exit" means for name ownership if the project dies.
+3. **A migration and exit model.** Specify how schema versions and cryptography evolve under the [ownerless production rules](PRINCIPLES.md#how-the-rules-can-evolve) and how users retain control of names and funds if every maintainer disappears.
 4. **Finality-aware derivation** — follow finalized L1 blocks with checkpointed state instead of POC re-derivation-from-genesis.
 5. **Economics** — registration pricing/anti-squatting, fee routing, and the renewal/expiry question (the POC has none).
 6. **Security review** of the spec (normalization edge cases, intent malleability) and implementations.

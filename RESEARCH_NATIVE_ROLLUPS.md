@@ -72,7 +72,9 @@ Permissions in the demo: the rollup contract has no owner. Only the sequencer ad
 1. **Proof aggregation.** EIP-8288 (zkzkframes) would let a transaction declare a proof dependency. Mempool nodes and block builders would aggregate those proofs. The book estimates **2028–2029 at the earliest** for zkzkframes. An equivalent mechanism could replace it. The draft still needs support for proofs of arbitrary programs.
 2. **Mandatory execution proofs.** The L1 block proof must cover that aggregate. The [Ethereum Foundation's fork planning](https://blog.ethereum.org/2026/09/07/protocol-priorities) puts mandatory proofs in `K*` under the tentative ordering. If post-quantum consensus moves forward a fork, mandatory proofs could move back to `L*`.
 
-Neither estimate commits Ethereum to a native rollup fork or sets a Bitsocial Chain launch date. The [remaining work](https://nativerollups.fyi/book/status.html#next-steps) also includes EIP-8357 in clients, binding L2 block data to blobs after EIP-8142 missed Hegotá, and replacing trusted signatures with zkVM proofs on the devnet. Until then, keep the interim name registry on L1, build portable EVM contracts and continue evaluating [EEZ](RESEARCH_EEZ.md) for L1 liquidity.
+Neither estimate commits Ethereum to a native rollup fork or sets a Bitsocial Chain launch date. Ethereum's [post-quantum plan](https://pq.ethereum.org/plan/) targets H1 2027. That separate target gives no assurance about the readiness of native rollup proofs or the [end-to-end post-quantum security Bitsocial requires](RESEARCH_POST_QUANTUM.md).
+
+The [remaining work](https://nativerollups.fyi/book/status.html#next-steps) also includes EIP-8357 in clients, binding L2 block data to blobs after EIP-8142 missed Hegotá, and replacing trusted signatures with zkVM proofs on the devnet. Until then, keep the interim name registry on L1, build portable EVM contracts and continue evaluating [EEZ](RESEARCH_EEZ.md) for L1 liquidity.
 
 ## 3. Fit for Bitsocial Chain
 
