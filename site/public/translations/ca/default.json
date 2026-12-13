@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "La cadena encara no està en marxa, subscriu-te per rebre novetats",
     "title": "La <mark>capa social</mark> que falta al món cripto",
-    "supporting": "El món cripto s'ha convertit en un casino perquè Web2, TradFi i la infraestructura centralitzada posseeixen les vies de distribució i distorsionen els incentius. Bitsocial Chain ho soluciona: una <appchainLink>appchain</appchainLink> <l2Link>L2 d'Ethereum</l2Link> imparable i totalment descentralitzada on les comunitats posseeixen les seves xarxes, els seus tokens i els seus ingressos.",
+    "supporting": "El món cripto s'ha convertit en un casino perquè Web2, TradFi i la infraestructura centralitzada posseeixen les vies de distribució i distorsionen els incentius. Bitsocial Chain és una proposta d'<appchainLink>appchain</appchainLink> totalment descentralitzada <l2Link>L2 d'Ethereum</l2Link> on les comunitats serien propietàries de les seves xarxes, els seus tokens i els seus ingressos.",
     "namesCta": "Aconsegueix avui el teu nom .bso"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Immutable i sense administrador: ja no queda cap clau d'administrador que algú pugui tenir, així que ningú no el pot canviar, inflar ni congelar."
     },
     "unstoppable": {
-      "title": "Construïda sobre Ethereum. No la gestiona ningú.",
-      "supporting": "Una nova blockchain hauria de reconstruir la seguretat i la base de desenvolupadors que Ethereum ja té, i necessitaria un token nou quan BSO ja està completament distribuït. El mateix Ethereum és massa lent i car per a propines i intercanvis, i en <designLink>una L2 compartida</designLink> BSO seria un token més, sotmès al gas, la seqüenciació i les regles d'actualització de tercers. Per això Bitsocial Chain està dissenyada com una L2 d'Ethereum pròpia i sense operador: cada acció és una transacció d'Ethereum corrent enviada a una adreça que ningú controla, i qualsevol pot executar un node que derivi el mateix estat a partir de l'historial d'Ethereum. No hi ha cap empresa a la qual pressionar ni cap interruptor per accionar.",
+      "title": "Pensada per sobreviure als seus creadors.",
+      "supporting": "Amb <designLink>una L2 pròpia d'Ethereum</designLink>, Bitsocial podria fer servir BSO per pagar el gas sense cedir el control als titulars dels tokens. Fins i tot si tots els col·laboradors pleguessin, qualsevol persona ha de poder recuperar l'historial de la cadena, verificar-lo i produir blocs. Des del llançament, la <quantumLink>seguretat postquàntica</quantumLink> ha de protegir els comptes, els noms, les proves i les retirades de fons.",
       "locks": {
-        "noSequencer": {
-          "label": "No cal seqüenciador",
-          "note": "Ethereum ordena cada transacció"
-        },
         "noAdminKeys": {
           "label": "Sense claus d'administrador",
           "note": "ningú no canvia les regles per tu"
         },
-        "noUpgradeableContract": {
-          "label": "Sense contracte actualitzable",
-          "note": "res a Ethereum que es pugui confiscar"
-        },
         "noPrivilegedNode": {
           "label": "Sense node privilegiat",
           "note": "qualsevol pot derivar el mateix estat"
+        },
+        "noGatekeeper": {
+          "label": "Accés sense permís",
+          "note": "envia transaccions i retira fons a través d’Ethereum fins i tot si et censuren"
+        },
+        "noSponsor": {
+          "label": "No cal cap patrocinador",
+          "note": "els usuaris poden reactivar la cadena a càrrec seu"
         }
       },
-      "proofOfConcept": "La prova de concepte ja deriva els noms .bso d'aquesta manera, en una cadena de desenvolupament local. Un llançament en producció encara necessita un sistema de proves, una auditoria i una economia definitiva. <proofLink>Llegeix la prova de concepte</proofLink>."
+      "proofOfConcept": "El <proofLink>prototip</proofLink> només posa a prova els noms .bso. Els <nativeLink>rollups natius</nativeLink> són l'opció preferida. Encara cap disseny no compleix tots els <principlesLink>requisits de llançament</principlesLink>."
     },
     "bsoNames": {
       "title": "El teu nom .bso continua sent teu.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Qualsevol altra cosa que hi encaixi",
-          "note": "Tokens de client, seqüenciació descentralitzada i idees que ningú no ha proposat encara."
+          "note": "Tokens de client i idees que ningú no ha proposat encara."
         }
       }
     },

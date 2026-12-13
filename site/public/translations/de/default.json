@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Die Chain ist noch nicht live, abonniere Updates",
     "title": "Die fehlende <mark>soziale Schicht</mark> der Kryptowelt",
-    "supporting": "Krypto wurde zum Casino, weil Web2, TradFi und zentralisierte Infrastruktur die Vertriebskanäle besitzen und die Anreize verbiegen. Bitsocial Chain löst das: eine unaufhaltsame, vollständig dezentralisierte <l2Link>Ethereum-L2</l2Link>-<appchainLink>Appchain</appchainLink>, in der Communities ihre Netzwerke, ihre Tokens und ihre Einnahmen besitzen.",
+    "supporting": "Krypto wurde zum Casino, weil Web2, TradFi und zentralisierte Infrastruktur die Vertriebskanäle besitzen und die Anreize verbiegen. Bitsocial Chain ist der Vorschlag für eine vollständig dezentralisierte <l2Link>Ethereum-L2</l2Link>-<appchainLink>Appchain</appchainLink>, in der die Netzwerke, Tokens und Einnahmen den Communities selbst gehören würden.",
     "namesCta": "Hol dir heute deinen .bso-Namen"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Unveränderlich und adminlos: Es gibt keine Admin-Schlüssel mehr, die jemand halten könnte, also kann niemand den Contract ändern, die Menge aufblähen oder Transfers einfrieren."
     },
     "unstoppable": {
-      "title": "Auf Ethereum gebaut. Von niemandem betrieben.",
-      "supporting": "Eine neue Blockchain müsste die Sicherheit und die Entwicklerbasis, die Ethereum schon hat, neu aufbauen und bräuchte einen neuen Token, obwohl BSO bereits vollständig verteilt ist. Ethereum selbst ist zu langsam und zu teuer für Trinkgelder und Trading, und auf <designLink>einem gemeinsam genutzten L2</designLink> wäre BSO nur ein Token unter vielen, abhängig von fremdem Gas, fremdem Sequencing und fremden Upgrade-Regeln. Deshalb ist Bitsocial Chain als eigenes Ethereum-L2 ohne Betreiber konzipiert: Jede Aktion ist eine gewöhnliche Ethereum-Transaktion an eine Adresse, die niemand kontrolliert, und jeder kann einen Knoten betreiben, der denselben Zustand aus der Ethereum-Historie ableitet. Es gibt kein Unternehmen, das man unter Druck setzen kann, und keinen Schalter, den man umlegen kann.",
+      "title": "Gebaut, um ihre Schöpfer zu überdauern.",
+      "supporting": "Mit <designLink>einer eigenen Ethereum-L2</designLink> könnte Bitsocial BSO für Gasgebühren nutzen, ohne den Tokeninhabern die Kontrolle zu überlassen. Selbst wenn alle Mitwirkenden aussteigen, muss jeder weiterhin die Historie der Blockchain rekonstruieren, sie überprüfen und Blöcke erzeugen können. Von Anfang an müssen Konten, Namen, Beweise und Auszahlungen <quantumLink>quantensicher</quantumLink> sein.",
       "locks": {
-        "noSequencer": {
-          "label": "Kein Sequencer nötig",
-          "note": "Ethereum legt die Reihenfolge jeder Transaktion fest"
-        },
         "noAdminKeys": {
           "label": "Keine Admin-Schlüssel",
           "note": "niemand ändert die Regeln für dich"
         },
-        "noUpgradeableContract": {
-          "label": "Kein upgradefähiger Contract",
-          "note": "auf Ethereum gibt es nichts zu beschlagnahmen"
-        },
         "noPrivilegedNode": {
           "label": "Kein privilegierter Knoten",
           "note": "jeder kann denselben Zustand ableiten"
+        },
+        "noGatekeeper": {
+          "label": "Zugang ohne Erlaubnis",
+          "note": "selbst bei Zensur kannst du über Ethereum Transaktionen senden und Geld abheben"
+        },
+        "noSponsor": {
+          "label": "Kein Sponsor nötig",
+          "note": "Nutzer können die Chain auf eigene Kosten wieder in Gang bringen"
         }
       },
-      "proofOfConcept": "Der Proof of Concept leitet .bso-Namen bereits auf diese Weise ab, auf einer lokalen Dev-Chain. Ein Produktivstart braucht noch ein Proof-System, ein Audit und ein endgültiges Wirtschaftsmodell. <proofLink>Den Proof of Concept lesen</proofLink>."
+      "proofOfConcept": "Der <proofLink>Prototyp</proofLink> testet nur .bso-Namen. <nativeLink>Native Rollups</nativeLink> sind derzeit die erste Wahl. Noch kein Entwurf erfüllt alle <principlesLink>Voraussetzungen für den Start</principlesLink>."
     },
     "bsoNames": {
       "title": "Dein .bso-Name bleibt deiner.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Alles, was sonst passt",
-          "note": "Client-Tokens, dezentralisiertes Sequencing und Ideen, die noch niemand vorgeschlagen hat."
+          "note": "Client-Tokens und Ideen, die noch niemand vorgeschlagen hat."
         }
       }
     },

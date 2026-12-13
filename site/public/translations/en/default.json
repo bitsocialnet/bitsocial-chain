@@ -30,7 +30,7 @@
     "statusCta": "Chain is not live yet, subscribe for updates",
     "namesCta": "Get your .bso name today",
     "title": "The missing <mark>social layer</mark> of crypto",
-    "supporting": "Crypto became a casino because Web2, TradFi, and centralized infrastructure own the distribution rails and bend the incentives. Bitsocial Chain fixes this: an unstoppable, fully decentralized <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> where communities own their networks, their tokens and their revenue."
+    "supporting": "Crypto became a casino because Web2, TradFi, and centralized infrastructure own the distribution rails and bend the incentives. Bitsocial Chain is a proposal for a fully decentralized <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> where communities would own their networks, their tokens and their revenue."
   },
   "layers": {
     "ariaLabel": "Three stacked layers of crypto: social apps on the Bitsocial network on top, Ethereum L1 settlement at the base, and Bitsocial Chain, the Ethereum L2 appchain powered by BSO, igniting as the glowing missing layer that slots into the gap between them, threaded by an energy spine.",
@@ -131,27 +131,27 @@
       "foot": "Immutable and adminless: there are no admin keys left to hold, so nobody can change it, inflate it, or freeze it."
     },
     "unstoppable": {
-      "title": "Built on Ethereum. Run by nobody.",
-      "supporting": "A new blockchain would rebuild the security and developer base Ethereum already has, and would need a new token when BSO is already fully distributed. Ethereum itself is too slow and expensive for tips and trading, and on <designLink>a shared L2</designLink> BSO would be one more token under someone else's gas, sequencing and upgrade rules. So Bitsocial Chain is designed as its own Ethereum L2 with no operator: every action is a plain Ethereum transaction sent to an address nobody controls, and anyone can run a node that derives the same state from Ethereum's history. There is no company to pressure and no switch to flip.",
+      "title": "Built to outlive its creators.",
+      "supporting": "With <designLink>its own Ethereum L2</designLink>, Bitsocial would use BSO for gas without giving token holders control. Even if every contributor walked away, anyone must still be able to recover the chain’s history, verify it and produce blocks. From day one, <quantumLink>post-quantum security</quantumLink> must cover accounts, names, proofs and withdrawals.",
       "locks": {
-        "noSequencer": {
-          "label": "No sequencer needed",
-          "note": "Ethereum orders every transaction"
-        },
         "noAdminKeys": {
           "label": "No admin keys",
           "note": "nobody changes the rules for you"
         },
-        "noUpgradeableContract": {
-          "label": "No upgradeable contract",
-          "note": "nothing on Ethereum to seize"
-        },
         "noPrivilegedNode": {
           "label": "No privileged node",
           "note": "anyone can derive the same state"
+        },
+        "noGatekeeper": {
+          "label": "No gatekeeper",
+          "note": "send transactions and withdraw through Ethereum even if censored"
+        },
+        "noSponsor": {
+          "label": "No sponsor required",
+          "note": "users can restart the chain at their own expense"
         }
       },
-      "proofOfConcept": "The proof of concept already derives .bso names this way, on a local dev chain. A production launch still needs a proof system, an audit and final economics. <proofLink>Read the proof of concept</proofLink>."
+      "proofOfConcept": "The <proofLink>prototype</proofLink> only tests .bso names. <nativeLink>Native rollups</nativeLink> are the leading candidate. No design has met all the <principlesLink>launch requirements</principlesLink> yet."
     },
     "bsoNames": {
       "title": "Your .bso name stays yours.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Whatever else fits",
-          "note": "Client tokens, decentralized sequencing, and ideas nobody has proposed yet."
+          "note": "Client tokens and ideas nobody has proposed yet."
         }
       }
     },

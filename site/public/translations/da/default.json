@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Chainen er ikke live endnu, tilmeld dig for at få opdateringer",
     "title": "Kryptoens manglende <mark>sociale lag</mark>",
-    "supporting": "Krypto blev et kasino, fordi Web2, TradFi og centraliseret infrastruktur ejer distributionskanalerne og forvrider incitamenterne. Bitsocial Chain retter op på det: en ustoppelig, fuldt decentraliseret <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, hvor fællesskaber ejer deres netværk, deres tokens og deres indtægter.",
+    "supporting": "Krypto blev et kasino, fordi Web2, TradFi og centraliseret infrastruktur ejer distributionskanalerne og forvrider incitamenterne. Bitsocial Chain er et forslag til en fuldt decentraliseret <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, hvor fællesskaberne selv ville eje deres netværk, tokens og indtægter.",
     "namesCta": "Få dit .bso-navn i dag"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Uforanderlig og uden admin: der er ingen adminnøgler tilbage at besidde, så ingen kan ændre den, inflatere den eller fryse den."
     },
     "unstoppable": {
-      "title": "Bygget på Ethereum. Drevet af ingen.",
-      "supporting": "En ny blockchain ville skulle genopbygge den sikkerhed og udviklerbase, som Ethereum allerede har, og ville kræve en ny token, selvom BSO allerede er fuldt distribueret. Ethereum selv er for langsomt og dyrt til drikkepenge og handel, og på <designLink>en delt L2</designLink> ville BSO bare være endnu en token, underlagt en andens gas, sequencing og opgraderingsregler. Derfor er Bitsocial Chain designet som sin egen Ethereum L2 uden operatør: Hver handling er en almindelig Ethereum-transaktion sendt til en adresse, som ingen kontrollerer, og alle kan køre en node, der udleder den samme tilstand ud fra Ethereums historik. Der er ingen virksomhed at lægge pres på og ingen kontakt at slå fra.",
+      "title": "Bygget til at overleve sine skabere.",
+      "supporting": "Med <designLink>sit eget L2-netværk på Ethereum</designLink> kunne Bitsocial bruge BSO til at betale for gas uden at give tokenindehaverne kontrollen. Selv hvis alle bidragydere trak sig, skal enhver stadig kunne genskabe kædens historik, verificere den og producere blokke. Fra første dag skal <quantumLink>postkvantesikkerhed</quantumLink> omfatte konti, navne, beviser og udbetalinger.",
       "locks": {
-        "noSequencer": {
-          "label": "Ingen sequencer nødvendig",
-          "note": "Ethereum sætter alle transaktioner i rækkefølge"
-        },
         "noAdminKeys": {
           "label": "Ingen adminnøgler",
           "note": "ingen ændrer reglerne for dig"
         },
-        "noUpgradeableContract": {
-          "label": "Ingen opgraderbar kontrakt",
-          "note": "intet på Ethereum at beslaglægge"
-        },
         "noPrivilegedNode": {
           "label": "Ingen privilegeret node",
           "note": "alle kan udlede den samme tilstand"
+        },
+        "noGatekeeper": {
+          "label": "Adgang uden tilladelse",
+          "note": "send transaktioner og hæv midler via Ethereum selv under censur"
+        },
+        "noSponsor": {
+          "label": "Ingen sponsor nødvendig",
+          "note": "brugerne kan genstarte kæden for egen regning"
         }
       },
-      "proofOfConcept": "Konceptbeviset udleder allerede .bso-navne på denne måde, på en lokal dev-chain. En produktionslancering kræver stadig et bevissystem, en audit og en endelig økonomisk model. <proofLink>Læs konceptbeviset</proofLink>."
+      "proofOfConcept": "<proofLink>Prototypen</proofLink> tester kun .bso-navne. <nativeLink>Native rollups</nativeLink> er førstevalget. Intet design har endnu opfyldt alle <principlesLink>kravene til lancering</principlesLink>."
     },
     "bsoNames": {
       "title": "Dit .bso-navn forbliver dit.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Alt andet, der passer",
-          "note": "Klienttokens, decentraliseret sequencing og idéer, som ingen har foreslået endnu."
+          "note": "Klienttokens og idéer, som ingen har foreslået endnu."
         }
       }
     },

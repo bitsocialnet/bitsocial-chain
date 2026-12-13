@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Hindi pa live ang Chain, mag-subscribe para sa mga update",
     "title": "Ang nawawalang <mark>social layer</mark> ng crypto",
-    "supporting": "Naging casino ang crypto dahil ang Web2, TradFi, at sentralisadong imprastraktura ang nagmamay-ari ng mga distribution rail at binabaluktot ang mga insentibo. Inaayos ito ng Bitsocial Chain: isang hindi mapipigilan at ganap na desentralisadong <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> kung saan pagmamay-ari ng mga komunidad ang kanilang mga network, token at kita.",
+    "supporting": "Naging casino ang crypto dahil ang Web2, TradFi, at sentralisadong imprastraktura ang nagmamay-ari ng mga distribution rail at binabaluktot ang mga insentibo. Ang Bitsocial Chain ay isang iminungkahing ganap na desentralisadong <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> kung saan ang mga komunidad mismo ang magmamay-ari ng kanilang mga network, token at kita.",
     "namesCta": "Kunin ang .bso name mo ngayon"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Immutable at walang admin: wala nang natirang admin key na hahawakan, kaya walang makakapagbago nito, makakapag-inflate nito, o makakapag-freeze nito."
     },
     "unstoppable": {
-      "title": "Itinayo sa Ethereum. Walang nagpapatakbo.",
-      "supporting": "Ang isang bagong blockchain ay muling bubuo ng seguridad at developer base na mayroon na ang Ethereum, at mangangailangan ng bagong token gayong ganap nang naipamahagi ang BSO. Masyadong mabagal at mahal ang Ethereum mismo para sa tipping at trading, at sa <designLink>isang shared L2</designLink>, magiging isa na namang token ang BSO na sakop ng gas, sequencing at mga patakaran sa upgrade ng iba. Kaya idinisenyo ang Bitsocial Chain bilang sarili nitong Ethereum L2 na walang operator: bawat aksyon ay isang simpleng Ethereum transaction na ipinapadala sa isang address na walang kumokontrol, at kahit sino ay puwedeng magpatakbo ng node na naghahango ng parehong state mula sa kasaysayan ng Ethereum. Walang kumpanyang mapipilit at walang switch na ii-flip.",
+      "title": "Dinisenyong magpatuloy kahit wala na ang mga lumikha nito.",
+      "supporting": "Sa <designLink>sarili nitong Ethereum L2</designLink>, puwedeng gamitin ng Bitsocial ang BSO para sa gas nang hindi ibinibigay ang kontrol sa mga may hawak ng token. Kahit umalis ang lahat ng nag-ambag, dapat kaya pa rin ng kahit sino na ibalik at beripikahin ang history ng chain at gumawa ng mga block. Mula sa unang araw, dapat protektado ang mga account, pangalan, patunay at pag-withdraw laban sa <quantumLink>mga pag-atake gamit ang quantum computer</quantumLink>.",
       "locks": {
-        "noSequencer": {
-          "label": "Walang kailangang sequencer",
-          "note": "Ethereum ang nagtatakda ng pagkakasunod-sunod ng bawat transaction"
-        },
         "noAdminKeys": {
           "label": "Walang admin key",
           "note": "walang nagbabago ng mga patakaran para sa iyo"
         },
-        "noUpgradeableContract": {
-          "label": "Walang upgradeable na kontrata",
-          "note": "walang aagawin sa Ethereum"
-        },
         "noPrivilegedNode": {
           "label": "Walang privileged na node",
           "note": "kahit sino ay makakapaghango ng parehong state"
+        },
+        "noGatekeeper": {
+          "label": "Walang kumokontrol sa pag-access",
+          "note": "magpadala ng mga transaksyon at mag-withdraw sa Ethereum kahit may sensura"
+        },
+        "noSponsor": {
+          "label": "Hindi kailangan ng sponsor",
+          "note": "kayang paandarin ulit ng mga user ang chain sa sarili nilang gastos"
         }
       },
-      "proofOfConcept": "Naghahango na ng mga .bso name sa ganitong paraan ang patunay ng konsepto, sa isang local dev chain. Kailangan pa rin ng isang production launch ng proof system, audit at pinal na economics. <proofLink>Basahin ang patunay ng konsepto</proofLink>."
+      "proofOfConcept": "Mga pangalang .bso lang ang sinusubok sa <proofLink>prototype</proofLink>. <nativeLink>Native rollups</nativeLink> ang nangungunang opsyon. Wala pang disenyong nakatugon sa lahat ng <principlesLink>kinakailangan para sa paglulunsad</principlesLink>."
     },
     "bsoNames": {
       "title": "Mananatiling iyo ang .bso name mo.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Anumang iba pang babagay",
-          "note": "Mga client token, desentralisadong sequencing, at mga ideyang wala pang nagmumungkahi."
+          "note": "Mga client token at mga ideyang wala pang nagmumungkahi."
         }
       }
     },

@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Chain chưa hoạt động, đăng ký để nhận cập nhật",
     "title": "<mark>Lớp xã hội</mark> còn thiếu của crypto",
-    "supporting": "Crypto trở thành sòng bạc vì Web2, TradFi và hạ tầng tập trung nắm giữ các kênh phân phối và bóp méo cơ chế khuyến khích. Bitsocial Chain khắc phục điều đó: một <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> không thể ngăn chặn, hoàn toàn phi tập trung, nơi các cộng đồng sở hữu mạng, token và doanh thu của mình.",
+    "supporting": "Crypto trở thành sòng bạc vì Web2, TradFi và hạ tầng tập trung nắm giữ các kênh phân phối và bóp méo cơ chế khuyến khích. Bitsocial Chain là một đề xuất xây dựng <appchainLink>appchain</appchainLink> hoàn toàn phi tập trung trên <l2Link>Ethereum L2</l2Link>, nơi các cộng đồng sẽ sở hữu mạng lưới, token và doanh thu của chính mình.",
     "namesCta": "Sở hữu tên .bso ngay hôm nay"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Bất biến và không có admin: không còn khóa admin nào để nắm giữ, nên không ai có thể thay đổi nó, phát hành thêm hay đóng băng nó."
     },
     "unstoppable": {
-      "title": "Xây trên Ethereum. Không ai vận hành.",
-      "supporting": "Một blockchain mới sẽ phải xây lại nền tảng bảo mật và cộng đồng nhà phát triển mà Ethereum đã có, và sẽ cần một token mới trong khi BSO đã được phân phối hoàn toàn. Bản thân Ethereum lại quá chậm và đắt đỏ cho việc tip và giao dịch, còn trên <designLink>một L2 dùng chung</designLink>, BSO sẽ chỉ là thêm một token nữa phải tuân theo luật gas, sequencing và nâng cấp của người khác. Vì vậy Bitsocial Chain được thiết kế như một Ethereum L2 riêng không có nhà vận hành: mọi hành động là một giao dịch Ethereum thông thường gửi đến một địa chỉ không ai kiểm soát, và bất kỳ ai cũng có thể chạy một node để tự tính ra cùng một trạng thái từ lịch sử của Ethereum. Không có công ty nào để gây áp lực và không có công tắc nào để gạt.",
+      "title": "Được thiết kế để tiếp tục hoạt động ngay cả khi những người tạo ra nó đã rời đi.",
+      "supporting": "Với <designLink>mạng L2 riêng trên Ethereum</designLink>, Bitsocial có thể dùng BSO để trả phí gas mà không trao quyền kiểm soát cho người nắm giữ token. Ngay cả khi tất cả những người đóng góp đều rời đi, bất kỳ ai cũng phải có thể khôi phục lịch sử của chuỗi, xác minh lịch sử đó và tạo khối. Ngay từ ngày đầu, <quantumLink>bảo mật hậu lượng tử</quantumLink> phải bảo vệ tài khoản, tên, bằng chứng và giao dịch rút tiền.",
       "locks": {
-        "noSequencer": {
-          "label": "Không cần sequencer",
-          "note": "Ethereum sắp xếp thứ tự mọi giao dịch"
-        },
         "noAdminKeys": {
           "label": "Không có khóa admin",
           "note": "không ai đổi luật chơi thay bạn"
         },
-        "noUpgradeableContract": {
-          "label": "Không có hợp đồng nâng cấp được",
-          "note": "không có gì trên Ethereum để tịch thu"
-        },
         "noPrivilegedNode": {
           "label": "Không có node đặc quyền",
           "note": "ai cũng có thể tự tính ra cùng trạng thái"
+        },
+        "noGatekeeper": {
+          "label": "Không cần ai cấp phép",
+          "note": "gửi giao dịch và rút tiền qua Ethereum ngay cả khi bị kiểm duyệt"
+        },
+        "noSponsor": {
+          "label": "Không cần nhà tài trợ",
+          "note": "người dùng có thể tự trả phí để vận hành lại chuỗi"
         }
       },
-      "proofOfConcept": "Bản chứng minh khái niệm đã tính ra tên .bso theo cách này, trên một dev chain cục bộ. Để ra mắt chính thức vẫn cần một hệ thống chứng minh, một cuộc kiểm toán và mô hình kinh tế cuối cùng. <proofLink>Đọc bản chứng minh khái niệm</proofLink>."
+      "proofOfConcept": "<proofLink>Nguyên mẫu</proofLink> chỉ thử nghiệm tên .bso. <nativeLink>Native rollup</nativeLink> là ứng viên hàng đầu. Chưa có thiết kế nào đáp ứng tất cả <principlesLink>yêu cầu để ra mắt</principlesLink>."
     },
     "bsoNames": {
       "title": "Tên .bso của bạn vẫn là của bạn.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Bất kỳ điều gì khác phù hợp",
-          "note": "Token của client, sequencing phi tập trung, và những ý tưởng chưa ai đề xuất."
+          "note": "Token của client và những ý tưởng chưa ai đề xuất."
         }
       }
     },

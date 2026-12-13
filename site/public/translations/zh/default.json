@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "链尚未上线，订阅以获取更新",
     "title": "加密世界缺失的<mark>社交层</mark>",
-    "supporting": "加密世界之所以变成赌场，是因为 Web2、TradFi 和中心化基础设施掌控着分发渠道，并扭曲了激励机制。Bitsocial Chain 要解决这个问题：一条不可阻挡、完全去中心化的 <l2Link>Ethereum L2</l2Link> <appchainLink>应用链</appchainLink>，社区在其上拥有自己的网络、代币和收益。",
+    "supporting": "加密世界之所以变成赌场，是因为 Web2、TradFi 和中心化基础设施掌控着分发渠道，并扭曲了激励机制。Bitsocial Chain 是一项 完全去中心化的 <l2Link>Ethereum L2</l2Link> <appchainLink>应用链</appchainLink>提案，旨在让社区拥有自己的网络、代币和收益。",
     "namesCta": "立即获取你的 .bso 名称"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "不可变且无管理员：已经没有管理员密钥可持有，因此没有人能更改、增发或冻结它。"
     },
     "unstoppable": {
-      "title": "建在 Ethereum 上，无人运营。",
-      "supporting": "一条新的区块链需要重建 Ethereum 已有的安全性和开发者基础，而且在 BSO 已经完全分发的情况下，还需要一种新代币。Ethereum 本身用于打赏和交易太慢、太贵；而在<designLink>共享 L2</designLink> 上，BSO 只会是又一个受制于他人 gas、排序和升级规则的代币。因此，Bitsocial Chain 被设计为没有运营者的专属 Ethereum L2：每一个操作都是一笔普通的 Ethereum 交易，发送到一个无人控制的地址，任何人都可以运行节点，从 Ethereum 的历史中推导出相同的状态。没有可以施压的公司，也没有可以拨动的开关。",
+      "title": "即使创建者离开，也能持续运行。",
+      "supporting": "有了<designLink>自己的 Ethereum L2</designLink>，Bitsocial 就可以用 BSO 支付 gas 费，无需将控制权交给代币持有者。即使所有贡献者都离开，任何人也必须仍能恢复并验证链上历史记录，生成新区块。从上线第一天起，账户、名称、证明和提款都必须具备<quantumLink>抗量子攻击能力</quantumLink>。",
       "locks": {
-        "noSequencer": {
-          "label": "无需排序器",
-          "note": "Ethereum 为每笔交易排序"
-        },
         "noAdminKeys": {
           "label": "无管理员密钥",
           "note": "无人能改变规则"
         },
-        "noUpgradeableContract": {
-          "label": "无可升级合约",
-          "note": "Ethereum 上没有可供夺取的东西"
-        },
         "noPrivilegedNode": {
           "label": "无特权节点",
           "note": "任何人都能推导出相同的状态"
+        },
+        "noGatekeeper": {
+          "label": "无需任何人许可",
+          "note": "即使受到审查，也能通过 Ethereum 发送交易和提现"
+        },
+        "noSponsor": {
+          "label": "无需赞助方",
+          "note": "用户可以自费让链恢复运行"
         }
       },
-      "proofOfConcept": "概念验证已经以这种方式推导出 .bso 名称，运行在本地开发链上。正式上线仍需要证明系统、审计和最终的经济模型。<proofLink>阅读概念验证</proofLink>。"
+      "proofOfConcept": "<proofLink>原型</proofLink>仅用于测试 .bso 名称。<nativeLink>原生 Rollup</nativeLink> 是目前的首选方案。尚无任何设计满足全部<principlesLink>上线要求</principlesLink>。"
     },
     "bsoNames": {
       "title": "你的 .bso 名称始终归你所有。",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "其他任何合适的东西",
-          "note": "客户端代币、去中心化排序，以及尚无人提出的想法。"
+          "note": "客户端代币和尚无人提出的想法。"
         }
       }
     },

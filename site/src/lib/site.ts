@@ -48,6 +48,14 @@ export const PROOF_OF_CONCEPT_URL = "https://github.com/bitsocialnet/bitsocial-c
 export const OWN_L2_RATIONALE_URL =
   `${PROOF_OF_CONCEPT_URL}/blob/master/DESIGN.md#why-its-own-l2` as const;
 
+export const PRINCIPLES_URL = `${PROOF_OF_CONCEPT_URL}/blob/master/PRINCIPLES.md` as const;
+
+export const POST_QUANTUM_URL =
+  `${PROOF_OF_CONCEPT_URL}/blob/master/RESEARCH_POST_QUANTUM.md` as const;
+
+export const NATIVE_ROLLUPS_URL =
+  `${PROOF_OF_CONCEPT_URL}/blob/master/RESEARCH_NATIVE_ROLLUPS.md` as const;
+
 export const GITHUB_URL = "https://github.com/bitsocialnet" as const;
 
 export const TWITTER_URL = "https://twitter.com/bitsocialnet" as const;

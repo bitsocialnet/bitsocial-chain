@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Zinxhiri nuk është ende live, abonohu për përditësime",
     "title": "<mark>Shtresa sociale</mark> që i mungon kriptos",
-    "supporting": "Kripto u bë kazino sepse Web2, TradFi dhe infrastruktura e centralizuar zotërojnë kanalet e shpërndarjes dhe i shtrembërojnë stimujt. Bitsocial Chain e rregullon këtë: një <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> i pandalshëm, plotësisht i decentralizuar, ku komunitetet zotërojnë rrjetet e tyre, tokenët e tyre dhe të ardhurat e tyre.",
+    "supporting": "Kripto u bë kazino sepse Web2, TradFi dhe infrastruktura e centralizuar zotërojnë kanalet e shpërndarjes dhe i shtrembërojnë stimujt. Bitsocial Chain është një propozim për një <appchainLink>appchain</appchainLink> plotësisht të decentralizuar në <l2Link>Ethereum L2</l2Link>, ku komunitetet do të zotëronin rrjetet, tokenët dhe të ardhurat e tyre.",
     "namesCta": "Merr sot emrin tënd .bso"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "E pandryshueshme dhe pa administrator: nuk ka mbetur asnjë çelës administratori për t'u mbajtur, ndaj askush nuk mund ta ndryshojë, ta inflacionojë ose ta bllokojë."
     },
     "unstoppable": {
-      "title": "Ndërtuar mbi Ethereum. Drejtuar nga askush.",
-      "supporting": "Një blockchain i ri do të rindërtonte sigurinë dhe bazën e zhvilluesve që Ethereum i ka tashmë, dhe do të kishte nevojë për një token të ri kur BSO është tashmë plotësisht i shpërndarë. Vetë Ethereum është shumë i ngadaltë dhe i shtrenjtë për bakshishe dhe tregtim, dhe në <designLink>një L2 të përbashkët</designLink> BSO do të ishte thjesht edhe një token, nën gas-in, sekuencimin dhe rregullat e përditësimit të dikujt tjetër. Prandaj Bitsocial Chain është projektuar si një Ethereum L2 më vete, pa operator: çdo veprim është një transaksion i thjeshtë Ethereum i dërguar te një adresë që nuk e kontrollon askush, dhe kushdo mund të ekzekutojë një nyje që nxjerr të njëjtën gjendje nga historiku i Ethereum. Nuk ka kompani për t'i bërë presion dhe asnjë ndërprerës për ta fikur.",
+      "title": "I projektuar për të funksionuar edhe pasi të largohen krijuesit e tij.",
+      "supporting": "Me <designLink>rrjetin e vet L2 në Ethereum</designLink>, Bitsocial mund të përdorë BSO për të paguar tarifat e gas-it pa ua dhënë kontrollin mbajtësve të tokenëve. Edhe nëse largohen të gjithë kontribuesit, kushdo duhet të jetë ende në gjendje të rikuperojë historikun e zinxhirit, ta verifikojë dhe të prodhojë blloqe. Që nga dita e parë, <quantumLink>siguria postkuantike</quantumLink> duhet të mbrojë llogaritë, emrat, provat dhe tërheqjet e fondeve.",
       "locks": {
-        "noSequencer": {
-          "label": "Nuk nevojitet sequencer",
-          "note": "Ethereum e rendit çdo transaksion"
-        },
         "noAdminKeys": {
           "label": "Pa çelësa administratori",
           "note": "askush nuk i ndryshon rregullat për ty"
         },
-        "noUpgradeableContract": {
-          "label": "Pa kontratë të përditësueshme",
-          "note": "asgjë në Ethereum që mund të konfiskohet"
-        },
         "noPrivilegedNode": {
           "label": "Pa nyje të privilegjuar",
           "note": "kushdo mund të nxjerrë të njëjtën gjendje"
+        },
+        "noGatekeeper": {
+          "label": "Qasje pa leje",
+          "note": "dërgo transaksione dhe tërhiq fonde përmes Ethereum edhe në rast censure"
+        },
+        "noSponsor": {
+          "label": "Nuk nevojitet sponsor",
+          "note": "përdoruesit mund ta rinisin zinxhirin me shpenzimet e veta"
         }
       },
-      "proofOfConcept": "Prova e konceptit tashmë i nxjerr emrat .bso në këtë mënyrë, në një zinxhir lokal zhvillimi. Një lansim në prodhim ka ende nevojë për një sistem provash, një auditim dhe ekonominë përfundimtare. <proofLink>Lexo provën e konceptit</proofLink>."
+      "proofOfConcept": "<proofLink>Prototipi</proofLink> teston vetëm emrat .bso. <nativeLink>Native Rollups</nativeLink> janë alternativa më premtuese. Asnjë projekt nuk i ka përmbushur ende të gjitha <principlesLink>kërkesat për lançimin e rrjetit</principlesLink>."
     },
     "bsoNames": {
       "title": "Emri yt .bso mbetet yti.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Çdo gjë tjetër që përshtatet",
-          "note": "Tokenë klientësh, sekuencim i decentralizuar dhe ide që askush nuk i ka propozuar ende."
+          "note": "Tokenë klientësh dhe ide që askush nuk i ka propozuar ende."
         }
       }
     },

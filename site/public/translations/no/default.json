@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Kjeden er ikke live ennå, abonner for oppdateringer",
     "title": "Det manglende <mark>sosiale laget</mark> i krypto",
-    "supporting": "Krypto ble et kasino fordi Web2, TradFi og sentralisert infrastruktur eier distribusjonskanalene og vrir insentivene. Bitsocial Chain løser dette: en ustoppelig, fullt desentralisert <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> der fellesskap eier sine egne nettverk, tokens og inntekter.",
+    "supporting": "Krypto ble et kasino fordi Web2, TradFi og sentralisert infrastruktur eier distribusjonskanalene og vrir insentivene. Bitsocial Chain er et forslag til en fullt desentralisert <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> der fellesskapene selv ville eie sine nettverk, tokens og inntekter.",
     "namesCta": "Skaff deg et .bso-navn i dag"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Uforanderlig og uten admin: det finnes ingen adminnøkler igjen å holde, så ingen kan endre den, inflatere den eller fryse den."
     },
     "unstoppable": {
-      "title": "Bygget på Ethereum. Drevet av ingen.",
-      "supporting": "En ny blokkjede ville gjenoppbygd sikkerheten og utviklerbasen Ethereum allerede har, og ville trengt en ny token når BSO allerede er fullt distribuert. Ethereum i seg selv er for tregt og dyrt til tips og handel, og på <designLink>en delt L2</designLink> ville BSO bare vært enda en token, underlagt noen andres gass, sequencing og oppgraderingsregler. Derfor er Bitsocial Chain designet som en egen Ethereum L2 uten operatør: hver handling er en vanlig Ethereum-transaksjon sendt til en adresse ingen kontrollerer, og hvem som helst kan kjøre en node som utleder den samme tilstanden fra Ethereums historikk. Det finnes ikke noe selskap å presse og ingen bryter å slå av.",
+      "title": "Bygget for å overleve skaperne sine.",
+      "supporting": "Med <designLink>sitt eget L2-nettverk på Ethereum</designLink> kunne Bitsocial brukt BSO til å betale for gas uten å gi tokeninnehaverne kontrollen. Selv om alle bidragsyterne trekker seg, må hvem som helst fortsatt kunne gjenopprette kjedens historikk, verifisere den og produsere blokker. Fra første dag må kontoer, navn, bevis og uttak være <quantumLink>kvantesikre</quantumLink>.",
       "locks": {
-        "noSequencer": {
-          "label": "Ingen sequencer nødvendig",
-          "note": "Ethereum bestemmer rekkefølgen på hver transaksjon"
-        },
         "noAdminKeys": {
           "label": "Ingen adminnøkler",
           "note": "ingen endrer reglene over hodet på deg"
         },
-        "noUpgradeableContract": {
-          "label": "Ingen oppgraderbar kontrakt",
-          "note": "ingenting på Ethereum å beslaglegge"
-        },
         "noPrivilegedNode": {
           "label": "Ingen privilegert node",
           "note": "hvem som helst kan utlede den samme tilstanden"
+        },
+        "noGatekeeper": {
+          "label": "Ingen portvokter",
+          "note": "send transaksjoner og ta ut midler via Ethereum selv under sensur"
+        },
+        "noSponsor": {
+          "label": "Ingen sponsor nødvendig",
+          "note": "brukerne kan starte kjeden igjen for egen regning"
         }
       },
-      "proofOfConcept": "Konseptbeviset utleder allerede .bso-navn på denne måten, på en lokal utviklingskjede. En lansering i produksjon trenger fortsatt et bevissystem, en revisjon og endelig økonomi. <proofLink>Les konseptbeviset</proofLink>."
+      "proofOfConcept": "<proofLink>Prototypen</proofLink> tester bare .bso-navn. <nativeLink>Native rollups</nativeLink> er den fremste kandidaten. Ingen løsning har ennå oppfylt alle <principlesLink>kravene til lansering</principlesLink>."
     },
     "bsoNames": {
       "title": "Ditt .bso-navn forblir ditt.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Alt annet som passer",
-          "note": "Klienttokens, desentralisert sequencing og ideer ingen har foreslått ennå."
+          "note": "Klienttokens og ideer ingen har foreslått ennå."
         }
       }
     },

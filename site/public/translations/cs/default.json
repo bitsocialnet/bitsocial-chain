@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Blockchain zatím není spuštěn, přihlaste se k odběru novinek",
     "title": "Chybějící <mark>sociální vrstva</mark> kryptoměn",
-    "supporting": "Kryptoměny se staly kasinem, protože Web2, TradFi a centralizovaná infrastruktura vlastní distribuční kanály a deformují pobídky. Bitsocial Chain to napravuje: nezastavitelný, plně decentralizovaný <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, kde komunity vlastní své sítě, své tokeny a své příjmy.",
+    "supporting": "Kryptoměny se staly kasinem, protože Web2, TradFi a centralizovaná infrastruktura vlastní distribuční kanály a deformují pobídky. Bitsocial Chain je návrh plně decentralizovaného <appchainLink>appchainu</appchainLink> na <l2Link>Ethereum L2</l2Link>, kde by komunity vlastnily své sítě, tokeny i příjmy.",
     "namesCta": "Získejte své jméno .bso ještě dnes"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Neměnný a bez správce: nezbyly žádné administrátorské klíče, které by někdo držel, takže ho nikdo nemůže změnit, inflovat ani zmrazit."
     },
     "unstoppable": {
-      "title": "Postaveno na Ethereum. Nikým neřízeno.",
-      "supporting": "Nový blockchain by musel znovu budovat bezpečnost a základnu vývojářů, které Ethereum už má, a potřeboval by nový token, přestože BSO je už plně distribuován. Samotné Ethereum je na spropitné a obchodování příliš pomalé a drahé a na <designLink>sdíleném L2</designLink> by BSO byl jen dalším tokenem, který se řídí cizím gasem, sequencingem a pravidly pro upgrady. Proto je Bitsocial Chain navržen jako vlastní Ethereum L2 bez provozovatele: každá akce je obyčejná transakce na Ethereum odeslaná na adresu, kterou nikdo neovládá, a kdokoli může spustit uzel, který odvodí stejný stav z historie Ethereum. Není tu žádná společnost, na kterou by šlo tlačit, a žádný vypínač, který by šlo přepnout.",
+      "title": "Navržená tak, aby přežila své tvůrce.",
+      "supporting": "Díky <designLink>vlastní síti L2 na platformě Ethereum</designLink> by Bitsocial mohl používat BSO k placení gasu, aniž by držitelé tokenů získali kontrolu nad sítí. I kdyby všichni přispěvatelé odešli, kdokoli musí mít možnost obnovit historii řetězce, ověřit ji a vytvářet bloky. Už od spuštění musí <quantumLink>postkvantové zabezpečení</quantumLink> chránit účty, jména, důkazy i výběry.",
       "locks": {
-        "noSequencer": {
-          "label": "Sequencer není potřeba",
-          "note": "Ethereum řadí každou transakci"
-        },
         "noAdminKeys": {
           "label": "Žádné administrátorské klíče",
           "note": "pravidla za vás nikdo nezmění"
         },
-        "noUpgradeableContract": {
-          "label": "Žádný upgradovatelný kontrakt",
-          "note": "na Ethereum není co zabavit"
-        },
         "noPrivilegedNode": {
           "label": "Žádný privilegovaný uzel",
           "note": "kdokoli může odvodit stejný stav"
+        },
+        "noGatekeeper": {
+          "label": "Bez schvalování přístupu",
+          "note": "i při cenzuře můžete přes Ethereum odesílat transakce a vybírat prostředky"
+        },
+        "noSponsor": {
+          "label": "Sponzor není potřeba",
+          "note": "uživatelé mohou řetězec znovu spustit na vlastní náklady"
         }
       },
-      "proofOfConcept": "Ověření konceptu už takto odvozuje jména .bso, na lokálním vývojovém blockchainu. Ostré spuštění stále potřebuje systém důkazů, audit a finální ekonomiku. <proofLink>Přečtěte si ověření konceptu</proofLink>."
+      "proofOfConcept": "<proofLink>Prototyp</proofLink> testuje pouze jména .bso. Hlavním kandidátem jsou <nativeLink>nativní rollupy</nativeLink>. Žádný návrh zatím nesplnil všechny <principlesLink>požadavky pro spuštění</principlesLink>."
     },
     "bsoNames": {
       "title": "Vaše jméno .bso zůstane vaše.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Cokoli dalšího, co se hodí",
-          "note": "Klientské tokeny, decentralizovaný sequencing a nápady, které zatím nikdo nenavrhl."
+          "note": "Klientské tokeny a nápady, které zatím nikdo nenavrhl."
         }
       }
     },

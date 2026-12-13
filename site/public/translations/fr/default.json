@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "La chaîne n’est pas encore en ligne, abonnez-vous pour rester informé",
     "title": "La <mark>couche sociale</mark> manquante de la crypto",
-    "supporting": "La crypto est devenue un casino parce que le Web2, la TradFi et les infrastructures centralisées possèdent les rails de distribution et faussent les incitations. Bitsocial Chain corrige cela : une <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> imparable et entièrement décentralisée, où les communautés possèdent leurs réseaux, leurs tokens et leurs revenus.",
+    "supporting": "La crypto est devenue un casino parce que le Web2, la TradFi et les infrastructures centralisées possèdent les rails de distribution et faussent les incitations. Bitsocial Chain est un projet d’<appchainLink>appchain</appchainLink> entièrement décentralisée <l2Link>Ethereum L2</l2Link> où les communautés seraient propriétaires de leurs réseaux, de leurs tokens et de leurs revenus.",
     "namesCta": "Obtenez votre nom .bso dès aujourd’hui"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Immuable et sans administrateur : il ne reste aucune clé d’administration à détenir, donc personne ne peut le modifier, en gonfler l’offre ni le geler."
     },
     "unstoppable": {
-      "title": "Construit sur Ethereum. Géré par personne.",
-      "supporting": "Une nouvelle blockchain devrait reconstruire la sécurité et la base de développeurs qu’Ethereum possède déjà, et aurait besoin d’un nouveau token alors que BSO est déjà entièrement distribué. Ethereum lui-même est trop lent et trop coûteux pour les pourboires et les échanges, et sur <designLink>un L2 partagé</designLink>, BSO ne serait qu’un token de plus soumis au gas, au séquençage et aux règles de mise à niveau de quelqu’un d’autre. Bitsocial Chain est donc conçue comme son propre Ethereum L2 sans opérateur : chaque action est une simple transaction Ethereum envoyée à une adresse que personne ne contrôle, et n’importe qui peut faire tourner un nœud qui dérive le même état à partir de l’historique d’Ethereum. Il n’y a aucune entreprise à mettre sous pression, ni aucun interrupteur à actionner.",
+      "title": "Conçue pour survivre à ses créateurs.",
+      "supporting": "Avec <designLink>son propre L2 sur Ethereum</designLink>, Bitsocial pourrait utiliser le BSO pour payer les frais de gas sans céder le contrôle aux détenteurs de jetons. Même si tous les contributeurs se retiraient, chacun doit pouvoir retrouver l’historique de la chaîne, le vérifier et produire des blocs. Dès le lancement, la <quantumLink>sécurité post-quantique</quantumLink> doit couvrir les comptes, les noms, les preuves et les retraits.",
       "locks": {
-        "noSequencer": {
-          "label": "Pas de séquenceur nécessaire",
-          "note": "Ethereum ordonne chaque transaction"
-        },
         "noAdminKeys": {
           "label": "Pas de clés d’administration",
           "note": "personne ne modifie les règles à votre place"
         },
-        "noUpgradeableContract": {
-          "label": "Pas de contrat modifiable",
-          "note": "rien à saisir sur Ethereum"
-        },
         "noPrivilegedNode": {
           "label": "Pas de nœud privilégié",
           "note": "n’importe qui peut dériver le même état"
+        },
+        "noGatekeeper": {
+          "label": "Accès sans autorisation",
+          "note": "envoyez des transactions et retirez vos fonds via Ethereum même en cas de censure"
+        },
+        "noSponsor": {
+          "label": "Pas besoin de sponsor",
+          "note": "les utilisateurs peuvent relancer la chaîne à leurs frais"
         }
       },
-      "proofOfConcept": "La preuve de concept dérive déjà les noms .bso de cette façon, sur une chaîne de développement locale. Un lancement en production nécessite encore un système de preuve, un audit et un modèle économique définitif. <proofLink>Lire la preuve de concept</proofLink>."
+      "proofOfConcept": "Le <proofLink>prototype</proofLink> teste uniquement les noms .bso. Les <nativeLink>rollups natifs</nativeLink> sont l’option la plus prometteuse. Aucune architecture ne remplit encore toutes les <principlesLink>conditions de lancement</principlesLink>."
     },
     "bsoNames": {
       "title": "Votre nom .bso reste le vôtre.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Tout ce qui s’y prête",
-          "note": "Tokens de client, séquençage décentralisé, et des idées que personne n’a encore proposées."
+          "note": "Des tokens de client et des idées que personne n’a encore proposées."
         }
       }
     },

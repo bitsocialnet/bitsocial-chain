@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Kedjan är inte live än, prenumerera för uppdateringar",
     "title": "Kryptovärldens saknade <mark>sociala lager</mark>",
-    "supporting": "Krypto blev ett kasino eftersom Web2, TradFi och centraliserad infrastruktur äger distributionskanalerna och snedvrider incitamenten. Bitsocial Chain rättar till detta: en ostoppbar, fullt decentraliserad <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink> där gemenskaper äger sina nätverk, sina tokens och sina intäkter.",
+    "supporting": "Krypto blev ett kasino eftersom Web2, TradFi och centraliserad infrastruktur äger distributionskanalerna och snedvrider incitamenten. Bitsocial Chain är ett förslag till en helt decentraliserad <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> där gemenskaperna själva skulle äga sina nätverk, sina tokens och sina intäkter.",
     "namesCta": "Skaffa ditt .bso-namn redan idag"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Oföränderligt och utan admin: det finns inga adminnycklar kvar att inneha, så ingen kan ändra det, inflatera det eller frysa det."
     },
     "unstoppable": {
-      "title": "Byggd på Ethereum. Driven av ingen.",
-      "supporting": "En ny blockkedja skulle behöva bygga om den säkerhet och utvecklarbas som Ethereum redan har, och skulle behöva en ny token när BSO redan är fullt distribuerad. Ethereum i sig är för långsamt och dyrt för dricks och handel, och på <designLink>en delad L2</designLink> skulle BSO bara vara ännu en token under någon annans gas, sekvensering och uppgraderingsregler. Därför är Bitsocial Chain utformad som en egen Ethereum L2 utan operatör: varje åtgärd är en vanlig Ethereum-transaktion som skickas till en adress som ingen kontrollerar, och vem som helst kan köra en nod som härleder samma tillstånd från Ethereums historik. Det finns inget företag att sätta press på och ingen strömbrytare att slå av.",
+      "title": "Byggd för att överleva sina skapare.",
+      "supporting": "Med <designLink>ett eget L2-nätverk på Ethereum</designLink> skulle Bitsocial kunna använda BSO för att betala gasavgifter utan att ge tokeninnehavarna kontrollen. Även om alla som bidrar till projektet skulle lämna det måste vem som helst fortfarande kunna återskapa kedjans historik, verifiera den och producera block. Från första dagen måste konton, namn, bevis och uttag vara <quantumLink>kvantsäkra</quantumLink>.",
       "locks": {
-        "noSequencer": {
-          "label": "Ingen sequencer behövs",
-          "note": "Ethereum sätter ordningen för varje transaktion"
-        },
         "noAdminKeys": {
           "label": "Inga adminnycklar",
           "note": "ingen ändrar reglerna för dig"
         },
-        "noUpgradeableContract": {
-          "label": "Inget uppgraderbart kontrakt",
-          "note": "inget på Ethereum att beslagta"
-        },
         "noPrivilegedNode": {
           "label": "Ingen privilegierad nod",
           "note": "vem som helst kan härleda samma tillstånd"
+        },
+        "noGatekeeper": {
+          "label": "Ingen grindvakt",
+          "note": "skicka transaktioner och ta ut pengar via Ethereum även vid censur"
+        },
+        "noSponsor": {
+          "label": "Ingen sponsor behövs",
+          "note": "användarna kan starta om kedjan på egen bekostnad"
         }
       },
-      "proofOfConcept": "Konceptbeviset härleder redan .bso-namn på det här sättet, på en lokal utvecklingskedja. En produktionslansering kräver fortfarande ett bevissystem, en säkerhetsgranskning och en slutgiltig ekonomisk modell. <proofLink>Läs konceptbeviset</proofLink>."
+      "proofOfConcept": "<proofLink>Prototypen</proofLink> testar bara .bso-namn. <nativeLink>Native rollups</nativeLink> är huvudalternativet. Ännu har inget förslag uppfyllt alla <principlesLink>krav för lansering</principlesLink>."
     },
     "bsoNames": {
       "title": "Ditt .bso-namn förblir ditt.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Allt annat som passar",
-          "note": "Klienttokens, decentraliserad sekvensering och idéer som ingen har föreslagit än."
+          "note": "Klienttokens och idéer som ingen har föreslagit än."
         }
       }
     },

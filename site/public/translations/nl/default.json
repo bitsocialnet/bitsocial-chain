@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "De chain is nog niet live, abonneer je op updates",
     "title": "De ontbrekende <mark>sociale laag</mark> van crypto",
-    "supporting": "Crypto is een casino geworden omdat Web2, TradFi en gecentraliseerde infrastructuur de distributiekanalen bezitten en de prikkels verdraaien. Bitsocial Chain lost dit op: een onstuitbare, volledig gedecentraliseerde <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> waarin communities zelf hun netwerken, tokens en inkomsten bezitten.",
+    "supporting": "Crypto is een casino geworden omdat Web2, TradFi en gecentraliseerde infrastructuur de distributiekanalen bezitten en de prikkels verdraaien. Bitsocial Chain is een voorstel voor een volledig gedecentraliseerde <l2Link>Ethereum L2</l2Link>-<appchainLink>appchain</appchainLink> waarin communities zelf eigenaar zouden zijn van hun netwerken, tokens en inkomsten.",
     "namesCta": "Claim vandaag je .bso-naam"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Onveranderlijk en zonder beheerder: er zijn geen adminsleutels meer om vast te houden, dus niemand kan het wijzigen, inflateren of bevriezen."
     },
     "unstoppable": {
-      "title": "Gebouwd op Ethereum. Door niemand beheerd.",
-      "supporting": "Een nieuwe blockchain zou de beveiliging en de ontwikkelaarsbasis die Ethereum al heeft opnieuw moeten opbouwen, en zou een nieuw token nodig hebben terwijl BSO al volledig is verdeeld. Ethereum zelf is te traag en te duur voor fooien en trading, en op <designLink>een gedeelde L2</designLink> zou BSO gewoon het zoveelste token zijn, onderworpen aan andermans gas, sequencing en upgraderegels. Daarom is Bitsocial Chain ontworpen als een eigen Ethereum L2 zonder operator: elke actie is een gewone Ethereum-transactie naar een adres dat niemand controleert, en iedereen kan een node draaien die dezelfde toestand afleidt uit de geschiedenis van Ethereum. Er is geen bedrijf om onder druk te zetten en geen schakelaar om om te zetten.",
+      "title": "Gebouwd om zijn makers te overleven.",
+      "supporting": "Met <designLink>een eigen Ethereum-L2</designLink> zou Bitsocial BSO voor gas kunnen gebruiken zonder tokenhouders de zeggenschap te geven. Zelfs als iedereen die eraan meewerkt zou vertrekken, moet iedereen nog steeds de geschiedenis van de blockchain kunnen reconstrueren, die kunnen verifiëren en blokken kunnen produceren. Vanaf dag één moeten accounts, namen, bewijzen en opnames <quantumLink>kwantumveilig</quantumLink> zijn.",
       "locks": {
-        "noSequencer": {
-          "label": "Geen sequencer nodig",
-          "note": "Ethereum bepaalt de volgorde van elke transactie"
-        },
         "noAdminKeys": {
           "label": "Geen adminsleutels",
           "note": "niemand verandert de regels voor je"
         },
-        "noUpgradeableContract": {
-          "label": "Geen upgradebaar contract",
-          "note": "niets op Ethereum om in beslag te nemen"
-        },
         "noPrivilegedNode": {
           "label": "Geen bevoorrechte node",
           "note": "iedereen kan dezelfde toestand afleiden"
+        },
+        "noGatekeeper": {
+          "label": "Geen poortwachter",
+          "note": "verstuur transacties en neem geld op via Ethereum, zelfs bij censuur"
+        },
+        "noSponsor": {
+          "label": "Geen sponsor nodig",
+          "note": "gebruikers kunnen de keten op eigen kosten weer opstarten"
         }
       },
-      "proofOfConcept": "De proof of concept leidt .bso-namen op deze manier al af, op een lokale dev chain. Voor een productielancering zijn nog een bewijssysteem, een audit en een definitieve economische opzet nodig. <proofLink>Lees de proof of concept</proofLink>."
+      "proofOfConcept": "Het <proofLink>prototype</proofLink> test alleen .bso-namen. <nativeLink>Native rollups</nativeLink> zijn de voornaamste kandidaat. Nog geen enkel ontwerp voldoet aan alle <principlesLink>eisen voor de lancering</principlesLink>."
     },
     "bsoNames": {
       "title": "Je .bso-naam blijft van jou.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Alles wat er verder bij past",
-          "note": "Clienttokens, gedecentraliseerde sequencing en ideeën die nog niemand heeft voorgesteld."
+          "note": "Clienttokens en ideeën die nog niemand heeft voorgesteld."
         }
       }
     },

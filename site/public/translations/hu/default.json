@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "A Chain még nincs élesben, iratkozz fel a frissítésekért",
     "title": "A kriptovilág hiányzó <mark>közösségi rétege</mark>",
-    "supporting": "A kriptovilág kaszinóvá vált, mert a Web2, a TradFi és a központosított infrastruktúra birtokolja a terjesztési csatornákat, és elferdíti az ösztönzőket. A Bitsocial Chain ezt orvosolja: egy megállíthatatlan, teljesen decentralizált <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, ahol a közösségek birtokolják a hálózataikat, a tokenjeiket és a bevételeiket.",
+    "supporting": "A kriptovilág kaszinóvá vált, mert a Web2, a TradFi és a központosított infrastruktúra birtokolja a terjesztési csatornákat, és elferdíti az ösztönzőket. A Bitsocial Chain egy javasolt teljesen decentralizált <l2Link>Ethereum L2</l2Link> <appchainLink>appchain</appchainLink>, ahol a közösségek saját hálózataik, tokenjeik és bevételeik tulajdonosai lennének.",
     "namesCta": "Szerezd meg a .bso nevedet még ma"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Megváltoztathatatlan és admin nélküli: nem maradt admin kulcs, amelyet bárki kézben tarthatna, így senki sem változtathatja meg, senki sem inflálhatja, és senki sem fagyaszthatja be."
     },
     "unstoppable": {
-      "title": "Az Ethereumra épül. Senki sem üzemelteti.",
-      "supporting": "Egy új blokklánc újraépítené azt a biztonságot és fejlesztői bázist, amellyel az Ethereum már rendelkezik, és új tokenre lenne szüksége, miközben a BSO már teljesen szétosztott. Maga az Ethereum túl lassú és drága a borravalókhoz és a kereskedéshez, egy <designLink>közös L2-n</designLink> pedig a BSO csak egy újabb token lenne, kiszolgáltatva valaki más gas-, sequencing- és frissítési szabályainak. Ezért a Bitsocial Chain úgy van megtervezve, hogy saját, üzemeltető nélküli Ethereum L2 legyen: minden művelet egyszerű Ethereum-tranzakció, amelyet egy olyan címre küldenek, amelyet senki sem irányít, és bárki futtathat csomópontot, amely az Ethereum előzményeiből ugyanazt az állapotot vezeti le. Nincs cég, amelyre nyomást lehetne gyakorolni, és nincs kapcsoló, amelyet le lehetne kapcsolni.",
+      "title": "Úgy tervezték, hogy túlélje az alkotóit.",
+      "supporting": "<designLink>Saját Ethereum L2-hálózatán</designLink> a Bitsocial BSO-t használhatna a gasdíjak fizetésére anélkül, hogy a tokenek birtokosaira bízná az irányítást. Ha minden közreműködő távozna, akkor is bárki számára lehetővé kell tenni a lánc előzményeinek helyreállítását és ellenőrzését, valamint a blokkok létrehozását. A <quantumLink>posztkvantum-védelemnek</quantumLink> az indulástól kezdve ki kell terjednie a fiókokra, a nevekre, a bizonyításokra és a pénzkivételekre.",
       "locks": {
-        "noSequencer": {
-          "label": "Nincs szükség sequencerre",
-          "note": "az Ethereum sorrendbe rendez minden tranzakciót"
-        },
         "noAdminKeys": {
           "label": "Nincsenek admin kulcsok",
           "note": "senki sem változtatja meg helyetted a szabályokat"
         },
-        "noUpgradeableContract": {
-          "label": "Nincs frissíthető szerződés",
-          "note": "nincs mit elkobozni az Ethereumon"
-        },
         "noPrivilegedNode": {
           "label": "Nincs kiváltságos csomópont",
           "note": "bárki levezetheti ugyanazt az állapotot"
+        },
+        "noGatekeeper": {
+          "label": "Nincs kapuőr",
+          "note": "cenzúra esetén is küldhetsz tranzakciókat és vehetsz ki pénzt az Ethereumon keresztül"
+        },
+        "noSponsor": {
+          "label": "Nincs szükség szponzorra",
+          "note": "a felhasználók saját költségükön újraindíthatják a láncot"
         }
       },
-      "proofOfConcept": "A koncepcióbizonyítás már így vezeti le a .bso neveket, egy helyi fejlesztői láncon. Egy éles indításhoz még kell egy bizonyítási rendszer, egy audit és a végleges gazdasági modell. <proofLink>Olvasd el a koncepcióbizonyítást</proofLink>."
+      "proofOfConcept": "A <proofLink>prototípus</proofLink> csak a .bso neveket teszteli. Jelenleg a <nativeLink>natív rollupok</nativeLink> a legesélyesebbek. Még egyetlen terv sem teljesítette az összes <principlesLink>indulási feltételt</principlesLink>."
     },
     "bsoNames": {
       "title": "A .bso neved a tiéd marad.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Bármi más, ami belefér",
-          "note": "Kliens tokenek, decentralizált sequencing és olyan ötletek, amelyeket még senki sem javasolt."
+          "note": "Klienstokenek és olyan ötletek, amelyeket még senki sem javasolt."
         }
       }
     },

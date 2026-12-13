@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Łańcuch jeszcze nie działa, subskrybuj aktualizacje",
     "title": "Brakująca <mark>warstwa społeczna</mark> kryptowalut",
-    "supporting": "Świat krypto stał się kasynem, bo Web2, TradFi i scentralizowana infrastruktura kontrolują szlaki dystrybucji i wypaczają zachęty. Bitsocial Chain to naprawia: niepowstrzymany, w pełni zdecentralizowany <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link>, w którym społeczności są właścicielami swoich sieci, tokenów i przychodów.",
+    "supporting": "Świat krypto stał się kasynem, bo Web2, TradFi i scentralizowana infrastruktura kontrolują szlaki dystrybucji i wypaczają zachęty. Bitsocial Chain to propozycja w pełni zdecentralizowanej sieci <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link>, w której społeczności byłyby właścicielami swoich sieci, tokenów i przychodów.",
     "namesCta": "Zdobądź swoją nazwę .bso już dziś"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Niezmienny i bez administratora: nie zostało już żadnych kluczy administratora, które ktoś mógłby posiadać, więc nikt nie może go zmienić, zwiększyć jego podaży ani zamrozić."
     },
     "unstoppable": {
-      "title": "Zbudowane na Ethereum. Niezarządzane przez nikogo.",
-      "supporting": "Nowy blockchain musiałby od zera odbudować bezpieczeństwo i bazę deweloperów, które Ethereum już ma, a do tego potrzebowałby nowego tokena, skoro BSO jest już w pełni rozdany. Samo Ethereum jest zbyt wolne i drogie na napiwki i handel, a na <designLink>współdzielonym L2</designLink> BSO byłby tylko kolejnym tokenem zdanym na cudzy gaz, cudze sekwencjonowanie i cudze zasady aktualizacji. Dlatego Bitsocial Chain zaprojektowano jako własny Ethereum L2 bez operatora: każda akcja to zwykła transakcja w Ethereum wysłana na adres, którego nikt nie kontroluje, a każdy może uruchomić węzeł, który wyprowadza ten sam stan z historii Ethereum. Nie ma firmy, na którą można wywierać presję, ani wyłącznika do przestawienia.",
+      "title": "Zaprojektowany tak, by przetrwać swoich twórców.",
+      "supporting": "Dzięki <designLink>własnej sieci L2 na Ethereum</designLink> Bitsocial mógłby używać BSO do opłacania gazu bez oddawania kontroli posiadaczom tokenów. Nawet gdyby wszyscy współtwórcy odeszli, każdy musi nadal mieć możliwość odtworzenia i zweryfikowania historii łańcucha oraz tworzenia bloków. Od pierwszego dnia <quantumLink>zabezpieczenia postkwantowe</quantumLink> muszą chronić konta, nazwy, dowody i wypłaty.",
       "locks": {
-        "noSequencer": {
-          "label": "Sekwenser niepotrzebny",
-          "note": "Ethereum ustala kolejność każdej transakcji"
-        },
         "noAdminKeys": {
           "label": "Bez kluczy administratora",
           "note": "nikt nie zmienia za ciebie zasad"
         },
-        "noUpgradeableContract": {
-          "label": "Bez aktualizowalnego kontraktu",
-          "note": "w Ethereum nie ma czego przejąć"
-        },
         "noPrivilegedNode": {
           "label": "Bez uprzywilejowanego węzła",
           "note": "każdy może wyprowadzić ten sam stan"
+        },
+        "noGatekeeper": {
+          "label": "Dostęp bez zezwolenia",
+          "note": "nawet w razie cenzury możesz wysyłać transakcje i wypłacać środki przez Ethereum"
+        },
+        "noSponsor": {
+          "label": "Sponsor nie jest potrzebny",
+          "note": "użytkownicy mogą ponownie uruchomić łańcuch na własny koszt"
         }
       },
-      "proofOfConcept": "Dowód koncepcji już w ten sposób wyprowadza nazwy .bso, na lokalnym łańcuchu deweloperskim. Uruchomienie produkcyjne nadal wymaga systemu dowodów, audytu i ostatecznego modelu ekonomicznego. <proofLink>Przeczytaj o dowodzie koncepcji</proofLink>."
+      "proofOfConcept": "<proofLink>Prototyp</proofLink> testuje tylko nazwy .bso. Najpoważniejszym kandydatem są <nativeLink>natywne rollupy</nativeLink>. Żaden projekt nie spełnił jeszcze wszystkich <principlesLink>warunków uruchomienia</principlesLink>."
     },
     "bsoNames": {
       "title": "Twoja nazwa .bso pozostaje twoja.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Wszystko, co jeszcze pasuje",
-          "note": "Tokeny klientów, zdecentralizowane sekwencjonowanie i pomysły, których nikt jeszcze nie zaproponował."
+          "note": "Tokeny klientów i pomysły, których nikt jeszcze nie zaproponował."
         }
       }
     },

@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "체인은 아직 출시 전입니다. 구독하고 소식을 받아보세요",
     "title": "크립토에 없던 <mark>소셜 레이어</mark>",
-    "supporting": "크립토가 카지노가 된 것은 Web2와 TradFi, 중앙화된 인프라가 유통 경로를 장악하고 인센티브를 왜곡하기 때문입니다. Bitsocial Chain은 이 문제를 바로잡습니다. 커뮤니티가 자신의 네트워크와 토큰, 수익을 소유하는, 멈출 수 없고 완전히 분산된 <l2Link>Ethereum L2</l2Link> <appchainLink>앱체인</appchainLink>입니다.",
+    "supporting": "크립토가 카지노가 된 것은 Web2와 TradFi, 중앙화된 인프라가 유통 경로를 장악하고 인센티브를 왜곡하기 때문입니다. Bitsocial Chain은 커뮤니티가 자신의 네트워크와 토큰, 수익을 직접 소유할 수 있도록 제안된 완전히 탈중앙화된 <l2Link>Ethereum L2</l2Link> <appchainLink>앱체인</appchainLink>입니다.",
     "namesCta": "지금 바로 .bso 이름을 등록하세요"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "불변이며 관리자가 없습니다. 쥐고 있을 관리자 키가 남아 있지 않으므로, 누구도 이를 변경하거나 추가 발행하거나 동결할 수 없습니다."
     },
     "unstoppable": {
-      "title": "Ethereum 위에 세워졌고, 누구도 운영하지 않습니다.",
-      "supporting": "새 블록체인을 만들면 Ethereum이 이미 갖춘 보안과 개발자 기반을 처음부터 다시 쌓아야 하고, BSO가 이미 완전히 배포된 상황에서 새 토큰까지 필요해집니다. Ethereum 자체는 팁과 거래에 쓰기에는 너무 느리고 비싸며, <designLink>공용 L2</designLink>에서는 BSO가 남이 정한 가스, 시퀀싱, 업그레이드 규칙을 따르는 또 하나의 토큰에 불과할 것입니다. 그래서 Bitsocial Chain은 운영자가 없는 자체 Ethereum L2로 설계되었습니다. 모든 동작은 아무도 통제하지 않는 주소로 보내는 평범한 Ethereum 트랜잭션이며, 누구나 Ethereum의 기록으로부터 동일한 상태를 도출하는 노드를 운영할 수 있습니다. 압박할 회사도, 내릴 스위치도 없습니다.",
+      "title": "만든 사람들이 떠난 뒤에도 작동하도록 설계했습니다.",
+      "supporting": "<designLink>자체 Ethereum L2</designLink>가 있으면 Bitsocial은 토큰 보유자에게 통제권을 넘기지 않고도 BSO로 가스비를 지불할 수 있습니다. 기여자가 모두 떠나더라도 누구나 체인 기록을 복원하고 검증하며 블록을 생성할 수 있어야 합니다. 출시 첫날부터 계정, 이름, 증명, 출금에 모두 <quantumLink>양자 내성 보안</quantumLink>을 적용해야 합니다.",
       "locks": {
-        "noSequencer": {
-          "label": "시퀀서 불필요",
-          "note": "모든 트랜잭션의 순서는 Ethereum이 정합니다"
-        },
         "noAdminKeys": {
           "label": "관리자 키 없음",
           "note": "누구도 규칙을 바꿀 수 없습니다"
         },
-        "noUpgradeableContract": {
-          "label": "업그레이드 가능한 컨트랙트 없음",
-          "note": "Ethereum에 장악할 것이 없습니다"
-        },
         "noPrivilegedNode": {
           "label": "특권 노드 없음",
           "note": "누구나 같은 상태를 도출할 수 있습니다"
+        },
+        "noGatekeeper": {
+          "label": "누구나 허가 없이 이용",
+          "note": "검열을 받아도 Ethereum을 통해 트랜잭션을 보내고 자금을 출금할 수 있습니다"
+        },
+        "noSponsor": {
+          "label": "후원자 불필요",
+          "note": "사용자가 직접 비용을 부담해 체인을 다시 가동할 수 있습니다"
         }
       },
-      "proofOfConcept": "개념 증명은 이미 로컬 개발 체인에서 이런 방식으로 .bso 이름을 도출하고 있습니다. 실제 출시에는 여전히 증명 시스템, 감사, 최종 경제 설계가 필요합니다. <proofLink>개념 증명 읽어보기</proofLink>."
+      "proofOfConcept": "<proofLink>프로토타입</proofLink>은 .bso 이름만 테스트합니다. 현재 가장 유력한 후보는 <nativeLink>네이티브 롤업</nativeLink>입니다. 아직 <principlesLink>출시 요건</principlesLink>을 모두 충족한 설계는 없습니다."
     },
     "bsoNames": {
       "title": ".bso 이름은 계속 당신의 것입니다.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "그 밖에 어울리는 모든 것",
-          "note": "클라이언트 토큰, 분산형 시퀀싱, 그리고 아직 아무도 제안하지 않은 아이디어입니다."
+          "note": "클라이언트 토큰과 아직 아무도 제안하지 않은 아이디어입니다."
         }
       }
     },

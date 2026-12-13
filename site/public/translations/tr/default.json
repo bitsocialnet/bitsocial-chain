@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Zincir henüz yayında değil, güncellemeler için abone olun",
     "title": "Kriptonun eksik <mark>sosyal katmanı</mark>",
-    "supporting": "Kripto bir kumarhaneye dönüştü, çünkü Web2, TradFi ve merkezi altyapı dağıtım raylarına sahip ve teşvikleri çarpıtıyor. Bitsocial Chain bunu düzeltir: toplulukların kendi ağlarına, token'larına ve gelirlerine sahip olduğu, durdurulamaz ve tamamen merkezi olmayan bir <l2Link>Ethereum L2</l2Link> <appchainLink>uygulama zinciri</appchainLink>.",
+    "supporting": "Kripto bir kumarhaneye dönüştü, çünkü Web2, TradFi ve merkezi altyapı dağıtım raylarına sahip ve teşvikleri çarpıtıyor. Bitsocial Chain, toplulukların kendi ağlarına, token'larına ve gelirlerine sahip olacağı tamamen merkeziyetsiz bir <l2Link>Ethereum L2</l2Link> <appchainLink>uygulama zinciri</appchainLink> önerisidir.",
     "namesCta": "Bugün .bso adınızı alın"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Değiştirilemez ve yöneticisiz: elde tutulacak yönetici anahtarı kalmadı, bu yüzden kimse onu değiştiremez, arzını artıramaz ya da donduramaz."
     },
     "unstoppable": {
-      "title": "Ethereum üzerine kurulu. Kimse tarafından işletilmiyor.",
-      "supporting": "Yeni bir blockchain, Ethereum'un zaten sahip olduğu güvenliği ve geliştirici tabanını yeniden inşa ederdi ve BSO zaten tamamen dağıtılmışken yeni bir token'a ihtiyaç duyardı. Ethereum'un kendisi bahşiş ve alım satım için fazla yavaş ve pahalı; <designLink>paylaşımlı bir L2</designLink> üzerinde ise BSO, başkasının gas, sıralama ve yükseltme kurallarına tabi bir token daha olurdu. Bu yüzden Bitsocial Chain, operatörü olmayan, kendine ait bir Ethereum L2 olarak tasarlandı: her eylem, kimsenin kontrol etmediği bir adrese gönderilen sade bir Ethereum işlemidir ve herkes, aynı durumu Ethereum'un geçmişinden türeten bir düğüm çalıştırabilir. Baskı uygulanacak bir şirket ve kapatılacak bir şalter yok.",
+      "title": "Onu kuranlardan daha uzun ömürlü olacak şekilde tasarlandı.",
+      "supporting": "<designLink>Kendi Ethereum L2 ağı</designLink> sayesinde Bitsocial, kontrolü token sahiplerine vermeden gas ücretleri için BSO kullanabilir. Katkıda bulunan herkes ayrılsa bile herkes zincirin geçmişini geri yükleyebilmeli, doğrulayabilmeli ve blok üretebilmelidir. Hesaplar, adlar, kanıtlar ve para çekme işlemleri ilk günden itibaren <quantumLink>kuantum saldırılarına karşı korumalı</quantumLink> olmalı.",
       "locks": {
-        "noSequencer": {
-          "label": "Sequencer gerekmez",
-          "note": "her işlemi Ethereum sıralar"
-        },
         "noAdminKeys": {
           "label": "Yönetici anahtarı yok",
           "note": "kuralları sizin için kimse değiştirmez"
         },
-        "noUpgradeableContract": {
-          "label": "Yükseltilebilir sözleşme yok",
-          "note": "Ethereum'da el konulacak hiçbir şey yok"
-        },
         "noPrivilegedNode": {
           "label": "Ayrıcalıklı düğüm yok",
           "note": "herkes aynı durumu türetebilir"
+        },
+        "noGatekeeper": {
+          "label": "Kimseden izin gerekmez",
+          "note": "sansürlenseniz bile Ethereum üzerinden işlem gönderip para çekebilirsiniz"
+        },
+        "noSponsor": {
+          "label": "Sponsor gerekmez",
+          "note": "kullanıcılar masrafları kendileri karşılayarak zinciri yeniden çalıştırabilir"
         }
       },
-      "proofOfConcept": "Kavram kanıtı .bso adlarını şimdiden bu şekilde türetiyor, yerel bir geliştirme zincirinde. Üretim lansmanı için hâlâ bir kanıt sistemi, bir denetim ve nihai ekonomi gerekiyor. <proofLink>Kavram kanıtını okuyun</proofLink>."
+      "proofOfConcept": "<proofLink>Prototip</proofLink> yalnızca .bso adlarını test ediyor. En güçlü aday <nativeLink>Native Rollups</nativeLink>. Henüz hiçbir tasarım <principlesLink>lansman koşullarının</principlesLink> tamamını karşılamadı."
     },
     "bsoNames": {
       "title": ".bso adınız sizin kalır.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Uygun olan diğer her şey",
-          "note": "İstemci token'ları, merkezi olmayan sıralama ve henüz kimsenin önermediği fikirler."
+          "note": "İstemci token'ları ve henüz kimsenin önermediği fikirler."
         }
       }
     },

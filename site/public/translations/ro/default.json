@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Lanțul nu este încă activ, abonează-te pentru actualizări",
     "title": "<mark>Stratul social</mark> care lipsește din lumea cripto",
-    "supporting": "Lumea cripto a devenit un cazinou pentru că Web2, TradFi și infrastructura centralizată dețin canalele de distribuție și distorsionează stimulentele. Bitsocial Chain rezolvă această problemă: un <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> de neoprit, complet descentralizat, în care comunitățile își dețin rețelele, tokenurile și veniturile.",
+    "supporting": "Lumea cripto a devenit un cazinou pentru că Web2, TradFi și infrastructura centralizată dețin canalele de distribuție și distorsionează stimulentele. Bitsocial Chain este o propunere de <appchainLink>appchain</appchainLink> complet descentralizat <l2Link>Ethereum L2</l2Link> în care comunitățile ar deține propriile rețele, tokenuri și venituri.",
     "namesCta": "Ia-ți astăzi numele .bso"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Imuabil și fără administrator: nu a mai rămas nicio cheie de administrator pe care s-o dețină cineva, deci nimeni nu poate să-l modifice, să-l inflaționeze sau să-l înghețe."
     },
     "unstoppable": {
-      "title": "Construit pe Ethereum. Condus de nimeni.",
-      "supporting": "Un blockchain nou ar reconstrui securitatea și baza de dezvoltatori pe care Ethereum le are deja și ar avea nevoie de un token nou, când BSO este deja distribuit integral. Ethereum în sine este prea lent și prea scump pentru bacșișuri și tranzacționare, iar pe <designLink>un L2 partajat</designLink> BSO ar fi doar încă un token, supus gas-ului, sequencing-ului și regulilor de actualizare ale altcuiva. Așadar, Bitsocial Chain este conceput ca un Ethereum L2 propriu, fără operator: fiecare acțiune este o simplă tranzacție Ethereum trimisă către o adresă pe care nu o controlează nimeni, iar oricine poate rula un nod care derivă aceeași stare din istoricul Ethereum. Nu există nicio companie asupra căreia să se poată face presiuni și niciun întrerupător de acționat.",
+      "title": "Conceput să le supraviețuiască celor care l-au creat.",
+      "supporting": "Cu <designLink>propria rețea L2 pe Ethereum</designLink>, Bitsocial ar putea folosi BSO pentru plata taxelor de gas fără a ceda controlul deținătorilor de tokenuri. Chiar dacă s-ar retrage toți cei care contribuie la proiect, oricine trebuie să poată în continuare să recupereze istoricul lanțului, să îl verifice și să producă blocuri. Din prima zi, <quantumLink>securitatea post-cuantică</quantumLink> trebuie să acopere conturile, numele, dovezile și retragerile.",
       "locks": {
-        "noSequencer": {
-          "label": "Nu e nevoie de sequencer",
-          "note": "Ethereum ordonează fiecare tranzacție"
-        },
         "noAdminKeys": {
           "label": "Fără chei de administrator",
           "note": "nimeni nu îți schimbă regulile"
         },
-        "noUpgradeableContract": {
-          "label": "Fără contract actualizabil",
-          "note": "nimic pe Ethereum de confiscat"
-        },
         "noPrivilegedNode": {
           "label": "Fără nod privilegiat",
           "note": "oricine poate deriva aceeași stare"
+        },
+        "noGatekeeper": {
+          "label": "Acces fără aprobare",
+          "note": "trimite tranzacții și retrage fonduri prin Ethereum chiar și în caz de cenzură"
+        },
+        "noSponsor": {
+          "label": "Nu e nevoie de sponsor",
+          "note": "utilizatorii pot reporni lanțul pe cheltuiala lor"
         }
       },
-      "proofOfConcept": "Proof of concept-ul derivă deja numele .bso în acest fel, pe un lanț local de dezvoltare. O lansare în producție are încă nevoie de un sistem de dovezi, de un audit și de un model economic final. <proofLink>Citește proof of concept-ul</proofLink>."
+      "proofOfConcept": "<proofLink>Prototipul</proofLink> testează doar numele .bso. <nativeLink>Rollup-urile native</nativeLink> sunt opțiunea cu cele mai mari șanse. Nicio soluție nu a îndeplinit încă toate <principlesLink>cerințele de lansare</principlesLink>."
     },
     "bsoNames": {
       "title": "Numele tău .bso rămâne al tău.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Orice altceva care se potrivește",
-          "note": "Tokenuri de client, sequencing descentralizat și idei pe care nu le-a propus nimeni încă."
+          "note": "Tokenuri de client și idei pe care nu le-a propus nimeni încă."
         }
       }
     },

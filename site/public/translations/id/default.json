@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Chain belum aktif, berlangganan untuk mendapat pembaruan",
     "title": "<mark>Lapisan sosial</mark> yang hilang dari kripto",
-    "supporting": "Kripto menjadi kasino karena Web2, TradFi, dan infrastruktur terpusat menguasai jalur distribusi dan membelokkan insentif. Bitsocial Chain memperbaikinya: <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> yang tak terhentikan dan sepenuhnya terdesentralisasi, tempat komunitas memiliki jaringan, token, dan pendapatan mereka.",
+    "supporting": "Kripto menjadi kasino karena Web2, TradFi, dan infrastruktur terpusat menguasai jalur distribusi dan membelokkan insentif. Bitsocial Chain adalah usulan <appchainLink>appchain</appchainLink> <l2Link>Ethereum L2</l2Link> terdesentralisasi penuh yang memungkinkan komunitas memiliki jaringan, token, dan pendapatan mereka sendiri.",
     "namesCta": "Dapatkan nama .bso-mu hari ini"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Tidak dapat diubah dan tanpa admin: tidak tersisa kunci admin untuk dipegang, sehingga tak ada yang bisa mengubahnya, menambah suplainya, atau membekukannya."
     },
     "unstoppable": {
-      "title": "Dibangun di atas Ethereum. Tak dijalankan siapa pun.",
-      "supporting": "Blockchain baru harus membangun ulang keamanan dan basis pengembang yang sudah dimiliki Ethereum, dan akan membutuhkan token baru padahal BSO sudah terdistribusi sepenuhnya. Ethereum itu sendiri terlalu lambat dan mahal untuk tip dan perdagangan, dan di <designLink>L2 bersama</designLink> BSO hanya akan menjadi satu token lagi yang tunduk pada aturan gas, sequencing, dan upgrade milik pihak lain. Karena itu Bitsocial Chain dirancang sebagai L2 Ethereum miliknya sendiri tanpa operator: setiap aksi adalah transaksi Ethereum biasa yang dikirim ke alamat yang tidak dikendalikan siapa pun, dan siapa saja bisa menjalankan node yang menurunkan state yang sama dari riwayat Ethereum. Tidak ada perusahaan yang bisa ditekan dan tidak ada saklar yang bisa dimatikan.",
+      "title": "Dirancang untuk tetap berjalan sepeninggal pembuatnya.",
+      "supporting": "Dengan <designLink>Ethereum L2 miliknya sendiri</designLink>, Bitsocial bisa menggunakan BSO untuk membayar biaya gas tanpa menyerahkan kendali kepada pemegang token. Sekalipun semua kontributor pergi, siapa pun harus tetap bisa memulihkan riwayat blockchain, memverifikasinya, dan membuat blok. Sejak hari pertama, <quantumLink>keamanan pascakuantum</quantumLink> harus mencakup akun, nama, bukti, dan penarikan dana.",
       "locks": {
-        "noSequencer": {
-          "label": "Tak perlu sequencer",
-          "note": "Ethereum mengurutkan setiap transaksi"
-        },
         "noAdminKeys": {
           "label": "Tanpa kunci admin",
           "note": "tak ada yang mengubah aturan sepihak"
         },
-        "noUpgradeableContract": {
-          "label": "Tanpa kontrak upgradeable",
-          "note": "tak ada apa pun di Ethereum yang bisa disita"
-        },
         "noPrivilegedNode": {
           "label": "Tanpa node istimewa",
           "note": "siapa saja bisa menurunkan state yang sama"
+        },
+        "noGatekeeper": {
+          "label": "Akses tanpa izin",
+          "note": "kirim transaksi dan tarik dana melalui Ethereum meski disensor"
+        },
+        "noSponsor": {
+          "label": "Tak perlu sponsor",
+          "note": "pengguna bisa menjalankan kembali blockchain dengan biaya sendiri"
         }
       },
-      "proofOfConcept": "Proof of concept sudah menurunkan nama .bso dengan cara ini, di chain dev lokal. Peluncuran produksi masih membutuhkan sistem bukti, audit, dan ekonomi final. <proofLink>Baca proof of concept</proofLink>."
+      "proofOfConcept": "<proofLink>Prototipe</proofLink> ini hanya menguji nama .bso. <nativeLink>Native rollup</nativeLink> adalah kandidat terkuat. Belum ada rancangan yang memenuhi semua <principlesLink>persyaratan peluncuran</principlesLink>."
     },
     "bsoNames": {
       "title": "Nama .bso tetap milikmu.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Apa pun yang cocok",
-          "note": "Token klien, sequencing terdesentralisasi, dan ide yang belum diusulkan siapa pun."
+          "note": "Token klien dan ide yang belum diusulkan siapa pun."
         }
       }
     },

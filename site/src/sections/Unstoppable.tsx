@@ -1,32 +1,38 @@
 import { FlaskConical } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import { OWN_L2_RATIONALE_URL, PROOF_OF_CONCEPT_URL } from "@/lib/site";
+import {
+  NATIVE_ROLLUPS_URL,
+  OWN_L2_RATIONALE_URL,
+  POST_QUANTUM_URL,
+  PRINCIPLES_URL,
+  PROOF_OF_CONCEPT_URL,
+} from "@/lib/site";
 import Locks from "./Locks";
 import Section from "./Section";
+
+function researchLink(href: string) {
+  return <a className="section-link" href={href} target="_blank" rel="noopener noreferrer" />;
+}
 
 export default function Unstoppable() {
   const { t } = useTranslation();
 
-  // The chain-level counterpart of the token's locks in #tokenomics, limited to what
-  // the proof of concept's design commits to: intents are plain L1 transactions to a
-  // keyless inbox, state is re-derived from Ethereum history by anyone, and any L1
-  // artifact stays immutable and admin-free.
   const locks = [
-    {
-      label: t("sections.unstoppable.locks.noSequencer.label"),
-      note: t("sections.unstoppable.locks.noSequencer.note"),
-    },
     {
       label: t("sections.unstoppable.locks.noAdminKeys.label"),
       note: t("sections.unstoppable.locks.noAdminKeys.note"),
     },
     {
-      label: t("sections.unstoppable.locks.noUpgradeableContract.label"),
-      note: t("sections.unstoppable.locks.noUpgradeableContract.note"),
-    },
-    {
       label: t("sections.unstoppable.locks.noPrivilegedNode.label"),
       note: t("sections.unstoppable.locks.noPrivilegedNode.note"),
+    },
+    {
+      label: t("sections.unstoppable.locks.noGatekeeper.label"),
+      note: t("sections.unstoppable.locks.noGatekeeper.note"),
+    },
+    {
+      label: t("sections.unstoppable.locks.noSponsor.label"),
+      note: t("sections.unstoppable.locks.noSponsor.note"),
     },
   ];
 
@@ -38,14 +44,8 @@ export default function Unstoppable() {
         <Trans
           i18nKey="sections.unstoppable.supporting"
           components={{
-            designLink: (
-              <a
-                className="section-link"
-                href={OWN_L2_RATIONALE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            ),
+            designLink: researchLink(OWN_L2_RATIONALE_URL),
+            quantumLink: researchLink(POST_QUANTUM_URL),
           }}
         />
       }
@@ -59,14 +59,9 @@ export default function Unstoppable() {
             <Trans
               i18nKey="sections.unstoppable.proofOfConcept"
               components={{
-                proofLink: (
-                  <a
-                    className="section-link"
-                    href={PROOF_OF_CONCEPT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                ),
+                proofLink: researchLink(PROOF_OF_CONCEPT_URL),
+                nativeLink: researchLink(NATIVE_ROLLUPS_URL),
+                principlesLink: researchLink(PRINCIPLES_URL),
               }}
             />
           </span>

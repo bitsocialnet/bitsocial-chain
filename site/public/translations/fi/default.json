@@ -29,7 +29,7 @@
   "hero": {
     "statusCta": "Ketju ei ole vielä käytössä, tilaa päivitykset",
     "title": "Kryptomaailman puuttuva <mark>sosiaalinen kerros</mark>",
-    "supporting": "Krypto muuttui kasinoksi, koska Web2, TradFi ja keskitetty infrastruktuuri omistavat jakeluväylät ja vääristävät kannustimet. Bitsocial Chain korjaa tämän: pysäyttämätön, täysin hajautettu <l2Link>Ethereum L2</l2Link> -<appchainLink>appchain</appchainLink>, jossa yhteisöt omistavat verkkonsa, tokeninsa ja tulonsa.",
+    "supporting": "Krypto muuttui kasinoksi, koska Web2, TradFi ja keskitetty infrastruktuuri omistavat jakeluväylät ja vääristävät kannustimet. Bitsocial Chain on ehdotus täysin hajautetusta <l2Link>Ethereum L2</l2Link> -<appchainLink>appchainista</appchainLink>, jossa yhteisöt omistaisivat itse verkkonsa, tokeninsa ja tulonsa.",
     "namesCta": "Hanki oma .bso-nimesi jo tänään"
   },
   "layers": {
@@ -131,27 +131,27 @@
       "foot": "Muuttumaton ja ylläpitäjätön: ylläpitäjän avaimia, joita kukaan voisi pitää hallussaan, ei ole olemassa, joten kukaan ei voi muuttaa sitä, inflatoida sitä tai jäädyttää sitä."
     },
     "unstoppable": {
-      "title": "Rakennettu Ethereumin päälle. Ei kenenkään ylläpitämä.",
-      "supporting": "Uusi lohkoketju rakentaisi uudelleen sen tietoturvan ja kehittäjäkannan, joka Ethereumilla jo on, ja tarvitsisi uuden tokenin, vaikka BSO on jo kokonaan jaettu. Ethereum itse on liian hidas ja kallis tippeihin ja kaupankäyntiin, ja <designLink>yhteisellä L2:lla</designLink> BSO olisi vain yksi token lisää, jonkun toisen gas-, sequencing- ja päivityssääntöjen alaisena. Siksi Bitsocial Chain on suunniteltu omaksi Ethereum L2:ksi ilman operaattoria: jokainen toiminto on tavallinen Ethereum-transaktio, joka lähetetään osoitteeseen, jota kukaan ei hallitse, ja kuka tahansa voi ajaa solmua, joka johtaa saman tilan Ethereumin historiasta. Ei ole yritystä, johon voisi kohdistaa painetta, eikä kytkintä, jota voisi kääntää.",
+      "title": "Suunniteltu kestämään tekijöitään pidempään.",
+      "supporting": "<designLink>Oman Ethereum L2 -verkon</designLink> ansiosta Bitsocial voisi käyttää BSO:ta gas-maksuihin antamatta määräysvaltaa tokenien haltijoille. Vaikka kaikki tekijät jättäisivät projektin, kenen tahansa on voitava edelleen palauttaa ketjun historia, tarkistaa se ja tuottaa lohkoja. Tilien, nimien, todistusten ja nostojen on oltava <quantumLink>kvanttiturvallisia</quantumLink> alusta alkaen.",
       "locks": {
-        "noSequencer": {
-          "label": "Sequenceria ei tarvita",
-          "note": "Ethereum järjestää jokaisen transaktion"
-        },
         "noAdminKeys": {
           "label": "Ei ylläpitäjän avaimia",
           "note": "kukaan ei muuta sääntöjä puolestasi"
         },
-        "noUpgradeableContract": {
-          "label": "Ei päivitettävää älysopimusta",
-          "note": "ei mitään takavarikoitavaa Ethereumissa"
-        },
         "noPrivilegedNode": {
           "label": "Ei etuoikeutettua solmua",
           "note": "kuka tahansa voi johtaa saman tilan"
+        },
+        "noGatekeeper": {
+          "label": "Ei portinvartijaa",
+          "note": "voit lähettää tapahtumia ja nostaa varoja Ethereumin kautta sensuurista huolimatta"
+        },
+        "noSponsor": {
+          "label": "Sponsoria ei tarvita",
+          "note": "käyttäjät voivat käynnistää ketjun uudelleen omalla kustannuksellaan"
         }
       },
-      "proofOfConcept": "Konseptitodiste johtaa .bso-nimet jo näin, paikallisella kehitysketjulla. Tuotantokäyttöönotto vaatii vielä todistusjärjestelmän, auditoinnin ja lopullisen talousmallin. <proofLink>Lue konseptitodiste</proofLink>."
+      "proofOfConcept": "<proofLink>Prototyypillä</proofLink> testataan vain .bso-nimiä. <nativeLink>Natiivit rollupit</nativeLink> ovat vahvin ehdokas. Mikään suunnitelma ei vielä täytä kaikkia <principlesLink>käyttöönoton vaatimuksia</principlesLink>."
     },
     "bsoNames": {
       "title": ".bso-nimesi pysyy sinun.",
@@ -214,7 +214,7 @@
         },
         "other": {
           "label": "Kaikki muu, mikä sopii",
-          "note": "Asiakasohjelmien tokenit, hajautettu sequencing ja ideat, joita kukaan ei ole vielä ehdottanut."
+          "note": "Asiakasohjelmien tokenit ja ideat, joita kukaan ei ole vielä ehdottanut."
         }
       }
     },
