@@ -29,8 +29,8 @@ function createAbortError(): Error {
 /**
  * Minimal .bso resolver backed by a Bitsocial Chain derivation node.
  *
- * API shape mirrors `@bitsocial/bso-resolver` (the ENS-TXT-record based
- * resolver Bitsocial clients use today): `canResolve({ name })`,
+ * API shape mirrors `@bitsocial/bso-resolver`, which reads the BSIP-13
+ * registry on Ethereum mainnet: `canResolve({ name })`,
  * `resolve({ name, abortSignal })` returning a result or `undefined`, and
  * `destroy()`. A client can therefore swap or stack the two resolvers.
  *
@@ -84,8 +84,7 @@ export class BsoChainResolver {
     });
 
     if (response.status === 404 || response.status === 410) {
-      // Unregistered or revoked: not resolvable, mirroring how the ENS-based
-      // resolver returns undefined for missing TXT records.
+      // Match the BSIP-13 resolver’s result for a missing `bitsocial` record.
       return undefined;
     }
     if (!response.ok) {

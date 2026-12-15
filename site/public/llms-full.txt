@@ -232,7 +232,7 @@ Bitsocial Chain is meant to host `.bso` names, tipping and payments, community t
 
 - A `.bso` name (e.g. `alice.bso`) can be registered, updated, transferred, and revoked using **plain Ethereum L1 transactions** — no sequencer, no admin keys, no contract.
 - Registry state is a **pure function of L1 history**: anyone can run the derivation node and reconstruct byte-identical state (the demo and tests verify matching state hashes across independent derivation runs).
-- A name resolves to a **Bitsocial public key / community address** — the same IPNS-style keys Bitsocial clients resolve through the [`bitsocial` ENS TXT record](https://bitsocial.net/docs/infrastructure/bso-resolver/) today — through a resolver SDK that is shape-compatible with [`@bitsocial/bso-resolver`](https://github.com/bitsocialnet/bso-resolver).
+- A name resolves to a **Bitsocial public key or community address**. Today [`@bitsocial/bso-resolver`](https://github.com/bitsocialnet/bso-resolver) reads that key from the `bitsocial` text record in the [BSIP-13 registry](https://bsips.bitsocial.net/bsip-13) on Ethereum. The prototype exposes the same resolver API for names derived from L1 history.
 - Social content stays peer-to-peer: nothing social goes on-chain. Names are a locator/ownership primitive, not a data layer.
 - The long-term posture is **transparent by default, privacy-compatible by design**: this POC does not shield activity, but future tipping/payment schemas should avoid forced linkage between social identity and wallet history, and should leave room for external privacy systems such as shielded pools, stealth addresses, relayers, and zero-knowledge proofs. See [DESIGN.md](https://github.com/bitsocialnet/bitsocial-chain/blob/HEAD/DESIGN.md#privacy-compatibility-is-a-design-requirement).
 
@@ -375,7 +375,7 @@ await resolver.resolve({ name: "alice.bso" });
 await resolver.destroy();
 ```
 
-`canResolve` / `resolve({ name, abortSignal })` / `destroy()` mirror the existing BSO Resolver, so a Bitsocial client can stack this resolver alongside (or behind) the ENS-TXT-record one in the same `nameResolvers` list.
+`canResolve` / `resolve({ name, abortSignal })` / `destroy()` mirror the existing BSO Resolver, so a Bitsocial client can stack this resolver alongside (or behind) the BSIP-13 registry resolver in the same `nameResolvers` list.
 
 ## How this relates to Bitsocial apps
 
