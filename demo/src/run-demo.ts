@@ -33,7 +33,7 @@ const bob = privateKeyToAccount(
 );
 
 // IPNS-style Bitsocial public keys (same shape the BSO Resolver parses from
-// the `bitsocial` ENS TXT record today).
+// the `bitsocial` text record in the BSIP-13 registry).
 const ALICE_PUBLIC_KEY = "12D3KooWN5rLmRJ8fWMwTtkDN7w2RgPPGRM4mtWTnfbjpi1Sh7zR";
 const BOB_PUBLIC_KEY = "12D3KooWN5rLmRJ8fWMwTtkDN7w2RgPPGRM4mtWTnfbjpi1Sh7zA";
 

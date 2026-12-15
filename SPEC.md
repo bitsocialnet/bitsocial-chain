@@ -97,7 +97,7 @@ The normalized form (lowercase) is the registry key; lookups normalize first, so
 
 ## 5. Public keys
 
-`publicKey` must be a Bitsocial public key or community address in the same IPNS-style base58 shapes the existing BSO Resolver parses from the `bitsocial` ENS TXT record:
+`publicKey` must be a Bitsocial public key or community address in the same IPNS-style base58 shapes the existing BSO Resolver parses from the `bitsocial` text record in the [BSIP-13 registry](https://bsips.bitsocial.net/bsip-13) on Ethereum mainnet.
 
 - `12D3Koo…` (ed25519 libp2p peer ID): exactly 52 base58 characters; or
 - `Qm…` (legacy CIDv0): exactly 46 base58 characters.

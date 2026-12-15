@@ -8,7 +8,7 @@ Phase 3 of the Bitsocial master plan proposes Bitsocial Chain as the economic la
 
 Names are the right first primitive because they are:
 
-- **Already real in the product.** Bitsocial clients resolve `.bso` names today via the BSO Resolver — but as an alias of `.eth`: `alice.bso` is rewritten to `alice.eth` and looked up as a `bitsocial` ENS TXT record. That inherits ENS contracts, ENS pricing, and ENS governance. A native registry removes that dependency while keeping the exact same record payload (an IPNS-style public key plus optional metadata).
+- **Already real in the product.** For a name like `alice.bso`, the BSO Resolver reads the `bitsocial` text record from the interim [BSIP-13 registry](https://bsips.bitsocial.net/bsip-13) on Ethereum mainnet. A native registry on Bitsocial Chain would keep the same record format (an IPNS-style public key plus optional metadata).
 - **Small and judgeable.** A name registry has a tiny state machine — register/update/transfer/revoke — so the interesting property (deterministic L1-derived state) is easy to demonstrate and audit without drowning in product scope.
 - **Economic, not social.** Names are ownership and location, the first durable economic primitive, without touching the P2P social layer.
 
