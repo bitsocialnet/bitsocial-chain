@@ -214,7 +214,7 @@ The first Bitsocial Chain artifact. It describes how the proposed chain derives 
 
 Repository: bitsocialnet/bitsocial-chain
 Source: https://github.com/bitsocialnet/bitsocial-chain#readme
-Description: Proof of concept for Bitsocial Chain , the proposed Ethereum L2 economic layer for Bitsocial apps (Phase 3 of the master plan).
+Description: Proof of concept for Bitsocial Chain, the proposed Ethereum L2 economic layer for Bitsocial apps (Phase 3 of the master plan).
 
 # Bitsocial Chain
 
@@ -381,7 +381,7 @@ await resolver.destroy();
 
 Bitsocial communities and identities are controlled by keys and addressed by public-key hashes; apps, RPCs, discovery, and hosting are all replaceable. What `.bso` names add is a durable, human-readable, **ownable** locator for those keys that no registrar, DNS provider, or platform can seize — because the registry rules live in open derivation code over Ethereum history rather than in any operator's database. Posts, votes, moderation, and feeds never touch the chain; a client resolves `alice.bso` to a public key once, then talks to the P2P network exactly as it does today.
 
-This repo shows the L1-derived pattern works for names. Whether the rest of Bitsocial Chain (tipping, payments, community tokens, AgoraSwap) uses the same pattern or a full rollup is open; see [Production architecture (open)](#production-architecture-open). Either way, social content never goes on-chain.
+This repo shows the L1-derived pattern works for names. Whether the rest of Bitsocial Chain (tipping, payments, community tokens, AgoraSwap) uses the same pattern or a full rollup is open; see [Production architecture (open)](https://github.com/bitsocialnet/bitsocial-chain#production-architecture-open). Either way, social content never goes on-chain.
 
 ## Stage 2 disclaimer
 
