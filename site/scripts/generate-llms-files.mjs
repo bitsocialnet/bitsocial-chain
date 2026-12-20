@@ -112,15 +112,18 @@ function stripMarkdownSection(value, heading) {
 }
 
 function markdownToSingleLine(value) {
-  return collapseBlankLines(value)
+  // Code span contents are set aside so the cleanup below cannot alter them.
+  const spans = [];
+  const text = collapseBlankLines(value)
     .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`([^`]+)`/g, "$1")
+    .replace(/`([^`]+)`/g, (_match, code) => `\uE000${spans.push(code) - 1}\uE000`)
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
     .replace(/[*_>#-]/g, " ")
     .replace(/\s+/g, " ")
     .replace(/\s+([,;:!?])/g, "$1")
     .trim();
+  return text.replace(/\uE000(\d+)\uE000/g, (_match, index) => spans[Number(index)]);
 }
 
 function translationToSingleLine(value) {
