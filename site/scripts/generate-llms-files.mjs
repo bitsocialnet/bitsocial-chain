@@ -88,6 +88,8 @@ function rewriteMarkdownLinks(value, resolveTarget) {
 }
 
 function resolveRepoLink(target, repo) {
+  // A bare fragment points into the README itself, which this corpus does not anchor.
+  if (target.startsWith("#")) return `https://github.com/${repo}${target}`;
   if (isAbsoluteOrLocalAnchor(target)) return target;
 
   const match = target.match(/^([^?#]*)([?#].*)?$/u);
@@ -117,6 +119,7 @@ function markdownToSingleLine(value) {
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
     .replace(/[*_>#-]/g, " ")
     .replace(/\s+/g, " ")
+    .replace(/\s+([,;:!?])/g, "$1")
     .trim();
 }
 
