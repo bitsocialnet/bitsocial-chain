@@ -638,6 +638,11 @@
   }
 }
 
+/* `visibility` keeps the page's height, so a refresh still restores the scroll position. */
+[data-starting] .chain-static-page {
+  visibility: hidden;
+}
+
 .chain-static-page .js-only {
   display: none !important;
 }

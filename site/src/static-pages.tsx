@@ -25,6 +25,13 @@ function escapeHtml(value: string) {
   });
 }
 
+// Most readers have JavaScript, and for them this page would only flash by before the app replaces it.
+// Hide it while the app starts, and show it after all if the app is slow or never starts.
+const hideWhileAppStarts = `<script>
+      document.documentElement.dataset.starting = "";
+      setTimeout(() => delete document.documentElement.dataset.starting, 2000 - performance.now());
+    </script>`;
+
 type ReadTranslations = (language: string) => Promise<ResourceLanguage>;
 
 async function createPageI18n(
@@ -89,7 +96,7 @@ function renderPage(
             `${prefix}${escapeHtml(i18n.t(`${metaKey}.description`))}"`,
         )
         .replace(/(\b(?:href|src)=")(?:\.\.\/|\.\/)+/g, "$1/")
-        .replace(marker, () => `<div id="root">${markup}</div>`);
+        .replace(marker, () => `${hideWhileAppStarts}\n    <div id="root">${markup}</div>`);
     },
   };
 }

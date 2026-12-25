@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 import { createServer } from "vite";
 import staticPagesPlugin from "../static-pages.mjs";
 
@@ -83,6 +84,28 @@ test("the production prerender emits the four Chain pages and localized navigati
     assert.match(variant, /href="\/fonts\/exo\/latin\.woff2"/);
   }
   assert.doesNotMatch(arabic, /English description/);
+
+  // With JavaScript, the page stays hidden while the app starts and shows if the app is not up in time.
+  const css = await readFile(path.join(root, "src/index.css"), "utf8");
+  assert.match(css, /\[data-starting\] \.chain-static-page \{\s*visibility: hidden;/);
+  for (const page of [home, names, darkNames, arabic]) {
+    const script = page.match(/<script>([\s\S]*?)<\/script>\s*<div id="root">/);
+    assert.ok(script);
+    const dataset = {};
+    const timers = [];
+    runInNewContext(script[1], {
+      document: { documentElement: { dataset } },
+      performance: { now: () => 300 },
+      setTimeout: (run, delay) => timers.push({ run, delay }),
+    });
+    assert.ok("starting" in dataset);
+    assert.deepEqual(
+      timers.map(({ delay }) => delay),
+      [1700],
+    );
+    timers[0].run();
+    assert.ok(!("starting" in dataset));
+  }
 });
 
 test("Vite dev serves the prerender and direct styles without a production build", async (t) => {
