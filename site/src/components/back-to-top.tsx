@@ -83,7 +83,7 @@ function getServerSnapshot() {
 }
 
 const buttonClassName =
-  "js-only fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-blue-core/30 bg-blue-core/[0.08] backdrop-blur-[10px] text-foreground/90 shadow-[0_8px_24px_rgba(15,23,42,0.1)] ring-glow cta-glow hover:border-blue-glow hover:bg-blue-core/[0.14] hover:text-foreground dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:shadow-[0_10px_28px_rgba(2,6,23,0.34)] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24]";
+  "js-only fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-blue-core/30 bg-blue-core/[0.08] backdrop-blur-[10px] text-foreground/95 shadow-[0_8px_24px_rgba(15,23,42,0.1)] ring-glow cta-glow hover:border-blue-glow hover:bg-blue-core/[0.14] hover:text-foreground dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:shadow-[0_10px_28px_rgba(2,6,23,0.34)] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24]";
 
 export default function BackToTop() {
   const { t } = useTranslation();

@@ -23,6 +23,7 @@ export default {
         "silver-bright": "#e5e7eb",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        headline: "hsl(var(--headline))",
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",

@@ -290,7 +290,7 @@ export default function LanguageSelector({
           onKeyDownCapture={handleSheetKeyDownCapture}
         >
           <SheetHeader className="shrink-0">
-            <SheetTitle className="font-display text-foreground/80">
+            <SheetTitle className="font-display text-foreground/95">
               {t("languageSelector.title")}
             </SheetTitle>
           </SheetHeader>
@@ -340,7 +340,7 @@ export default function LanguageSelector({
                       )}
                       dir={language.dir}
                     >
-                      <span className="font-medium text-foreground/80">{language.label}</span>
+                      <span className="font-medium text-foreground/95">{language.label}</span>
                       {currentLanguageCode === language.code ? (
                         <Check className="h-4 w-4 text-blue-glow shrink-0" />
                       ) : null}

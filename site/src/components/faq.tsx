@@ -109,19 +109,19 @@ export default function Faq() {
                       are proportional, so a fixed width keeps every question on one left edge. */}
                   <span
                     aria-hidden="true"
-                    className="w-5 shrink-0 font-display text-xs font-semibold tabular-nums text-muted-foreground/45 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:text-sm"
+                    className="w-5 shrink-0 font-display text-xs font-semibold tabular-nums text-muted-foreground/85 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:text-sm"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:justify-between md:gap-6">
-                    <span className="min-w-0 font-display text-sm font-semibold text-balance text-foreground/85 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none md:text-base">
+                    <span className="min-w-0 font-display text-sm font-semibold text-balance text-foreground/95 transition-colors duration-300 group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none md:text-base">
                       {row.question}
                     </span>
 
                     {/* `whitespace-nowrap` and no fixed width: a wrapped label would strand the
                         vertically centred arrow at the far left of the box. */}
-                    <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-display text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground/65 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:text-xs">
+                    <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-display text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground/90 transition-colors duration-300 group-hover:text-blue-glow group-focus-visible:text-blue-glow motion-reduce:transition-none md:text-xs">
                       <ArrowIcon
                         className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${arrowHoverClassName} motion-reduce:transform-none motion-reduce:transition-none`}
                         aria-hidden="true"

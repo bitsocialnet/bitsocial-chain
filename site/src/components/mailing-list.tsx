@@ -84,7 +84,7 @@ export default function MailingList() {
             />
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-display font-normal mb-3 text-balance text-muted-foreground dark:text-foreground/85">
+          <h2 className="text-2xl md:text-3xl font-display font-normal mb-3 text-balance text-headline">
             {t("mailingList.chainTitle")}
           </h2>
 
@@ -99,7 +99,7 @@ export default function MailingList() {
                 : t("mailingList.unavailable")}
             </p>
           ) : formState === "success" ? (
-            <div className="flex items-center justify-center gap-2 font-display font-medium text-foreground/90">
+            <div className="flex items-center justify-center gap-2 font-display font-medium text-foreground/95">
               <Check className="h-5 w-5" aria-hidden="true" />
               <span>{successMessage}</span>
             </div>
@@ -133,7 +133,7 @@ export default function MailingList() {
                   aria-label={t("mailingList.inputLabel")}
                   className={cn(
                     "w-full rounded-full bg-foreground/[0.04] border border-foreground/[0.08] px-5 py-3 text-sm font-display",
-                    "placeholder:text-muted-foreground/50",
+                    "placeholder:text-muted-foreground/80",
                     "transition-[color,background-color] duration-200",
                   )}
                   disabled={formState === "submitting"}
@@ -147,10 +147,10 @@ export default function MailingList() {
                 }
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold text-sm",
-                  "border border-blue-core/30 bg-blue-core/[0.08] text-foreground/90",
+                  "border border-blue-core/30 bg-blue-core/[0.08] text-foreground/95",
                   "hover:text-foreground hover:bg-blue-core/[0.14] hover:border-blue-glow",
                   "ring-glow cta-glow transition-[box-shadow,border-color,background-color,color,opacity] duration-300",
-                  "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-blue-core/30 disabled:hover:bg-blue-core/[0.08] disabled:hover:text-foreground/90 disabled:hover:shadow-none",
+                  "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-blue-core/30 disabled:hover:bg-blue-core/[0.08] disabled:hover:text-foreground/95 disabled:hover:shadow-none",
                   "dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24]",
                 )}
               >

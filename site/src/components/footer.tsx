@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
               {t("footer.token")}
             </h3>
             <ul className="space-y-2.5">
@@ -97,7 +97,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
               {t("footer.resources")}
             </h3>
             <ul className="space-y-2.5">
@@ -130,7 +130,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/70 mb-5">
+            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-foreground/90 mb-5">
               {t("footer.community")}
             </h3>
             <ul className="space-y-2.5">
@@ -171,7 +171,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-muted-foreground/70 text-xs">
+        <div className="pt-8 border-t border-border/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-muted-foreground/90 text-xs">
           <p className="font-display tracking-wide">{t("footer.chainBottomTagline")}</p>
           <div className="flex items-center gap-3 text-xs">
             <a

@@ -224,7 +224,7 @@ export default function HoldersTable() {
             type="button"
             className={cn(
               "inline-flex min-h-11 items-center justify-center rounded-full px-6 font-display text-sm font-semibold",
-              "border border-blue-core/30 bg-blue-core/[0.08] text-foreground/90",
+              "border border-blue-core/30 bg-blue-core/[0.08] text-foreground/95",
               "hover:border-blue-glow hover:bg-blue-core/[0.14] hover:text-foreground",
               "ring-glow cta-glow transition-[box-shadow,border-color,background-color,color] duration-300",
               "dark:border-blue-core/45 dark:bg-blue-core/[0.18] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.24]",

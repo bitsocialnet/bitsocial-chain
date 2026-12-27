@@ -34,11 +34,11 @@
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: hsl(var(--muted-foreground) / 0.75);
+  color: hsl(var(--muted-foreground) / 0.92);
 }
 
 .dark .section-eyebrow {
-  color: hsl(var(--muted-foreground) / 0.7);
+  color: hsl(var(--muted-foreground) / 0.9);
 }
 
 @media (min-width: 768px) {
@@ -57,7 +57,7 @@
 
 /* The about-site label only shifts on hover in dark mode; light mode holds. */
 .dark .section-eyebrow a:hover {
-  color: hsl(var(--muted-foreground) / 0.82);
+  color: hsl(var(--muted-foreground));
 }
 
 /* Invisible hit-area: keeps the small jump-link's visual size but gives it a
@@ -77,7 +77,7 @@
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  color: var(--ink-muted);
+  color: var(--ink-headline);
 }
 
 .section-supporting {

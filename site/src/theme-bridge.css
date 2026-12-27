@@ -4,11 +4,11 @@
   --surface-raised: hsl(var(--card));
   --surface-sunk: hsl(var(--secondary));
   --ink: hsl(var(--foreground));
+  --ink-headline: hsl(var(--headline));
   --ink-muted: hsl(var(--muted-foreground));
-  /* 0.72 alpha measured under 4.5:1 against the light surface for the many
-     small meta/label uses of this token (spec caps, lock notes, badges); 0.93
-     is the minimum alpha that clears WCAG AA at those sizes. */
-  --ink-faint: hsl(var(--muted-foreground) / 0.93);
+  /* Small meta and label text (spec caps, lock notes, badges): one shade under the
+     body gray, about 6:1 or more on the light surface. */
+  --ink-faint: hsl(var(--muted-foreground) / 0.98);
   --line: hsl(var(--border) / 0.55);
   --line-strong: hsl(var(--border));
   --signal: #2563eb;
@@ -30,7 +30,7 @@
 
 .dark {
   --surface-sunk: #0a0a0d;
-  --ink-faint: hsl(var(--muted-foreground) / 0.82);
+  --ink-faint: hsl(var(--muted-foreground) / 0.94);
   --line: hsl(var(--border) / 0.65);
   --signal-soft: rgba(37, 99, 235, 0.18);
   --glow-text: 0 0 12px rgba(37, 99, 235, 0.55);

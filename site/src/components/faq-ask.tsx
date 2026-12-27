@@ -29,7 +29,7 @@ export default function FaqAsk() {
     >
       <Sparkles
         aria-hidden="true"
-        className="h-3.5 w-3.5 shrink-0 text-muted-foreground/45 transition-colors duration-300 group-focus-within:text-blue-glow motion-reduce:transition-none md:h-4 md:w-4"
+        className="h-3.5 w-3.5 shrink-0 text-muted-foreground/85 transition-colors duration-300 group-focus-within:text-blue-glow motion-reduce:transition-none md:h-4 md:w-4"
       />
 
       <input
@@ -43,13 +43,13 @@ export default function FaqAsk() {
         // `faq-ask-input` clears the global text-input focus ring, which would otherwise paint a
         // bare box around a borderless field. The caret and the sparkle turning blue carry the
         // focus state instead.
-        className="faq-ask-input min-w-0 flex-1 bg-transparent font-display text-sm font-semibold text-foreground/85 placeholder:font-semibold placeholder:text-foreground/55 focus:outline-none dark:placeholder:text-foreground/50 md:text-base"
+        className="faq-ask-input min-w-0 flex-1 bg-transparent font-display text-sm font-semibold text-foreground/95 placeholder:font-semibold placeholder:text-foreground/70 focus:outline-none md:text-base"
       />
 
       <button
         type="submit"
         disabled={!askUrl}
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-blue-core/25 bg-blue-core/[0.07] px-3.5 py-2 font-display text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground/75 transition-[color,background-color,border-color,opacity] duration-300 hover:border-blue-glow hover:bg-blue-core/[0.13] hover:text-foreground disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-blue-core/25 disabled:hover:bg-blue-core/[0.07] disabled:hover:text-muted-foreground/75 motion-reduce:transition-none dark:border-blue-core/40 dark:bg-blue-core/[0.15] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.22] dark:disabled:hover:border-blue-core/40 dark:disabled:hover:bg-blue-core/[0.15] md:text-xs [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
+        className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-blue-core/25 bg-blue-core/[0.07] px-3.5 py-2 font-display text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground/90 transition-[color,background-color,border-color,opacity] duration-300 hover:border-blue-glow hover:bg-blue-core/[0.13] hover:text-foreground disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-blue-core/25 disabled:hover:bg-blue-core/[0.07] disabled:hover:text-muted-foreground/90 motion-reduce:transition-none dark:border-blue-core/40 dark:bg-blue-core/[0.15] dark:hover:border-blue-glow dark:hover:bg-blue-core/[0.22] dark:disabled:hover:border-blue-core/40 dark:disabled:hover:bg-blue-core/[0.15] md:text-xs [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
       >
         <span className="hidden sm:inline">{t("faq.ask.action")}</span>
         <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
