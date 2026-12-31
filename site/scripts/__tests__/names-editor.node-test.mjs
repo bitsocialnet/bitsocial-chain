@@ -13,7 +13,7 @@ const { outputFiles } = await build({
       export { registerNewSubdomain, stripParentSuffix } from "./subdomain.ts";
       export { describeError } from "./wallet.ts";
       export { checkSpelling } from "./spelling.ts";
-      export { publicClient, tokenIdForFullName } from "./registry.ts";
+      export { publicClient, REGISTRY, tokenIdForFullName } from "./registry.ts";
       export * from "./editor-plan.ts";
       export { extractBlockscoutNextUniqueToken, GRACE_PERIOD, ownedNameFrom } from "./registry.ts";
     `,
@@ -35,6 +35,7 @@ const {
   registerNewSubdomain,
   stripParentSuffix,
   publicClient,
+  REGISTRY,
   tokenIdForFullName,
   createEditorDraft,
   extractBlockscoutNextUniqueToken,
@@ -427,4 +428,30 @@ test("a stale label from a previous parent epoch can be registered again", async
   );
   assert.deepEqual(reads, ["latest", "pending"]);
   assert.equal(prompts, 1);
+});
+
+test("a second tab checks a child no earlier than the first tab's confirmation", async (t) => {
+  const parent = "bitsocial.bso";
+  const child = "videos.bitsocial.bso";
+  const id = tokenIdForFullName(child);
+  const key = `bso-subdomain-1-${REGISTRY.address.toLowerCase()}-${id}`;
+  globalThis.window = { localStorage: { getItem: (name) => (name === key ? "55" : null) } };
+  t.after(() => {
+    delete globalThis.window;
+  });
+  let heads = 0;
+  t.mock.method(publicClient, "getBlockNumber", async () => (++heads === 1 ? 54n : 55n));
+  t.mock.method(publicClient, "readContract", async ({ args, blockNumber }) => {
+    assert.deepEqual(args, [id]);
+    return blockNumber >= 55n ? child : "";
+  });
+  const result = await registerNewSubdomain(
+    { provider: { request: assert.fail } },
+    OWNER,
+    parent,
+    "videos",
+    assert.fail,
+  );
+  assert.equal(result, "exists");
+  assert.equal(heads, 2);
 });

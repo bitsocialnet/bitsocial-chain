@@ -42,7 +42,7 @@ import {
   type WalletOption,
 } from "@/lib/names/wallet";
 import type { ConnectedWallet } from "./ClaimSection";
-import { shortAddress, Ticking, transactionProblemText } from "./format";
+import { shortAddress, Ticking, transactionProblemText } from "@/names/format";
 import type { Kind } from "./kind";
 import OutboundLink from "./OutboundLink";
 import type { CustomRecordsState } from "./use-custom-records";

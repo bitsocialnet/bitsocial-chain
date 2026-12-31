@@ -14,7 +14,13 @@ import {
   UserRejectedRequestError,
 } from "viem";
 import { type Followed, settledBound, settleFollowed } from "./follow-transaction";
-import { hasCurrentSubdomain, NAMES_CHAIN, publicClient, REGISTRY, REGISTRY_ABI } from "./registry";
+import {
+  hasCurrentSubdomain,
+  NAMES_CHAIN,
+  publicClient,
+  REGISTRY,
+  REGISTRY_ABI,
+} from "@/lib/names/registry";
 
 export type WalletOption = {
   id: string;

@@ -13,7 +13,7 @@ import {
   Ticking,
   useNamesFormat,
 } from "./format";
-import { flushQuery, type Kind } from "./kind";
+import { flushQuery, type Kind } from "@/names/kind";
 import NameComparison, { SAMPLE_KEY } from "./NameComparison";
 import { type Opening, RESERVE_WINDOW } from "./opening";
 import type { Lookup } from "./use-name-lookup";

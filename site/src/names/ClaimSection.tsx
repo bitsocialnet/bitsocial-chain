@@ -34,12 +34,18 @@ import {
   type WalletOption,
 } from "@/lib/names/wallet";
 import { cn } from "@/lib/utils";
-import { countdown, shortAddress, Ticking, useNamesFormat, transactionProblemText } from "./format";
+import {
+  countdown,
+  shortAddress,
+  Ticking,
+  useNamesFormat,
+  transactionProblemText,
+} from "@/names/format";
 import type { Kind } from "./kind";
 import ManageNameCard from "./ManageNameCard";
 import type { EditorTab } from "./NameEditorDialog";
 import { type Opening, RESERVE_WINDOW } from "./opening";
-import SubdomainForm from "./SubdomainForm";
+import SubdomainForm from "@/names/SubdomainForm";
 import OutboundLink from "./OutboundLink";
 import type { CustomRecordsState } from "./use-custom-records";
 
