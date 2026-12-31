@@ -1204,6 +1204,15 @@
       "saveChanges": "Zapisz zmiany ({{count}})",
       "retryRemaining": "Ponów pozostałe ({{count}})",
       "done": "Gotowe"
+    },
+    "subdomain": {
+      "title": "Utwórz subdomenę",
+      "label": "Nazwa subdomeny",
+      "action": "Utwórz {{name}}",
+      "hint": "Użyj jednej etykiety, np. videos. Płacisz tylko za gas. Subdomena pozostaje aktywna, dopóki domena {{parent}} jest aktywna.",
+      "exists": "Nazwa {{name}} już istnieje. Ponowne utworzenie jej usunęłoby wszystkie jej rekordy.",
+      "created": "Nazwa {{name}} należy do ciebie. Ustaw jej rekord tak, aby wskazywała na społeczność lub profil.",
+      "pending": "Trwa już przetwarzanie żądania dotyczącego nazwy {{name}}. Poczekaj na jego zakończenie, zanim spróbujesz ponownie."
     }
   },
   "snapshot": {

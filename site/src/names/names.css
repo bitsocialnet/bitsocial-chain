@@ -8,9 +8,11 @@
 
 .nm-page {
   --nm-accent: #1d4ed8;
-  --nm-ok: #15803d;
+  --rl-width: min(100% - 2 * var(--space-page-inline), 65rem);
+  --nm-inset: clamp(1rem, 3vw, 1.5rem);
+  --nm-ok: #126b34;
   --nm-ok-soft: rgba(21, 128, 61, 0.12);
-  --nm-warn: #b45309;
+  --nm-warn: #944108;
   --nm-warn-soft: rgba(180, 83, 9, 0.12);
   --nm-bad: #b91c1c;
   --nm-bad-soft: rgba(185, 28, 28, 0.1);
@@ -33,27 +35,28 @@
 .nm-hero {
   width: var(--rl-width);
   margin-inline: auto;
-  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: clamp(1.65rem, 3.25vw, 2.75rem);
   text-align: center;
 }
 
 .nm-hero-title {
-  max-width: 22ch;
+  max-width: 26ch;
+  text-wrap: balance;
   margin-inline: auto;
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
 }
 
 .nm-hero-lead {
   max-width: 38rem;
-  margin: 1rem auto 0;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  margin: 0.65rem auto 0;
+  font-size: clamp(1rem, 1.4vw, 1.06rem);
   line-height: 1.6;
   color: var(--ink-muted);
   text-wrap: pretty;
 }
 
 .nm-kind {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .nm-opening {
@@ -84,14 +87,14 @@
 
 .nm-wallet-bar {
   max-width: 65rem;
-  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  margin: 1.5rem auto 0;
   padding: 0.75rem 1.15rem;
   border: 1px solid var(--rl-control-line);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   background: var(--glass-card-fill);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  text-align: left;
+  text-align: start;
 }
 
 .nm-wallet-bar + .nm-plate,
@@ -158,11 +161,9 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .nm-wallet-count {
@@ -290,10 +291,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2rem;
+  min-height: 2.25rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.2rem 0.75rem;
   border: 1px solid var(--rl-control-line);
-  border-radius: 999px;
+  border-radius: 0.6rem;
   background: hsl(var(--background) / 0.75);
   font-family: var(--font-display);
   font-size: 0.85rem;
@@ -428,13 +431,13 @@
   margin: clamp(2.75rem, 5vw, 4rem) auto 0;
   padding: 0;
   overflow: hidden;
-  border-radius: 1.75rem;
-  text-align: left;
+  border-radius: 1rem;
+  text-align: start;
 }
 
 .nm-plate-banner {
   position: relative;
-  height: clamp(6.5rem, 14vw, 9.5rem);
+  height: clamp(4.5rem, 7vw, 6rem);
   background:
     linear-gradient(180deg, transparent, color-mix(in srgb, var(--signal) 14%, transparent)),
     var(--nm-plate-mesh) center / cover no-repeat;
@@ -442,7 +445,7 @@
 }
 
 .nm-plate-body {
-  padding: 0 2rem 1.6rem;
+  padding: 0 var(--nm-inset) 1rem;
 }
 
 .nm-plate-avatar {
@@ -450,14 +453,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  margin-top: -2.75rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: -2.25rem;
   border: 5px solid hsl(var(--card));
   border-radius: 999px;
   background: var(--signal-strong);
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: 1.85rem;
   font-weight: 700;
   color: #fff;
 }
@@ -559,15 +562,13 @@
 .nm-plate-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
 }
 
 .nm-pill {
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--rl-control-line);
-  border-radius: 999px;
-  font-size: 0.8rem;
+  font-weight: 600;
+  font-size: 0.875rem;
   color: var(--ink-muted);
 }
 
@@ -576,15 +577,15 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.1rem 1.75rem;
-  padding: 1.25rem 2rem;
+  gap: 1rem;
+  padding: 1rem var(--nm-inset);
   border-top: 1px solid var(--rl-divider);
   background: hsl(var(--foreground) / 0.025);
 }
 
 .nm-checks {
   display: grid;
-  flex: 1 1 26rem;
+  flex: 1 1 20rem;
   gap: 0.4rem;
   min-width: 0;
   margin: 0;
@@ -641,6 +642,8 @@
 .nm-plate-action {
   display: flex;
   flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.5rem;
@@ -668,9 +671,13 @@
   justify-content: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0 1.5rem;
+  max-width: 100%;
+  padding: 0.55rem 1.15rem;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  text-align: center;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
@@ -690,7 +697,7 @@
   border-color: var(--signal);
   background: var(--signal-strong);
   color: #fff;
-  box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .nm-button-primary:hover:not(:disabled) {
@@ -777,17 +784,46 @@
 
 /* ---------- Claiming ---------- */
 
-.nm-eyebrow {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+.nm-page .rl-section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.nm-claim {
+.nm-page .rl-section-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  overflow-wrap: anywhere;
+}
+
+.nm-page .nm-compare {
+  text-align: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.nm-page .nm-compare-card {
+  padding: 0.5rem var(--nm-inset);
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nm-page .nm-compare-label {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.nm-page :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--nm-accent);
+  outline-offset: 3px;
+}
+
+.nm-plate-name:focus-within {
+  box-shadow: 0 3px 0 var(--signal-soft);
+}
+
+.nm-claim,
+#renew,
+.nm-subdomain {
   scroll-margin-top: 5.5rem;
 }
 
@@ -847,8 +883,8 @@
 .nm-step {
   display: flex;
   gap: 1.25rem;
-  padding: 1.35rem 1.5rem;
-  border-radius: 1.4rem;
+  padding: var(--nm-inset);
+  border-radius: 1rem;
 }
 
 .nm-step[data-state="current"] {
@@ -858,7 +894,7 @@
 .nm-step-number {
   flex: none;
   font-family: var(--font-display);
-  font-size: 2.1rem;
+  font-size: 1.55rem;
   font-weight: 600;
   line-height: 1.05;
   color: var(--nm-accent);
@@ -994,7 +1030,8 @@
 }
 
 .nm-life-phase {
-  flex-basis: 0;
+  flex-basis: 5rem;
+  overflow-wrap: anywhere;
   min-width: 0;
   padding: 0.75rem 1rem;
   border-top: 3px solid;
@@ -1040,14 +1077,13 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem 3rem;
   align-items: center;
-  padding: 1.75rem;
-  border-radius: 1.5rem;
+  padding: var(--nm-inset);
+  border-radius: 1rem;
 }
 
 @media (min-width: 56rem) {
   .nm-eth {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    padding: 2.25rem;
   }
 }
 
@@ -1061,8 +1097,7 @@
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.015em;
   color: var(--nm-ok);
 }
 
@@ -1108,8 +1143,8 @@
 }
 
 .nm-faq {
-  padding: 0.25rem 1.5rem;
-  border-radius: 1.5rem;
+  padding: 0.25rem var(--nm-inset);
+  border-radius: 1rem;
 }
 
 .nm-faq-item + .nm-faq-item {
@@ -1257,9 +1292,68 @@
   margin-top: 0;
 }
 
+.nm-subdomain-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.nm-subdomain-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 19rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding-inline: 1rem;
+  background: hsl(var(--background));
+  border: 1px solid var(--rl-control-line);
+  border-radius: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.nm-subdomain-field input {
+  flex: 1;
+  min-width: 3rem;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+
+.nm-page .nm-subdomain-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.nm-subdomain-field input::placeholder {
+  color: var(--ink-faint);
+}
+
+.nm-subdomain-field span {
+  overflow-wrap: anywhere;
+}
+
+.nm-subdomain-field:focus-within {
+  border-color: var(--nm-accent);
+  box-shadow: var(--focus-app-glow);
+}
+
+.nm-subdomain-field:has([aria-invalid="true"]) {
+  border-color: var(--nm-bad);
+}
+
+.nm-subdomain,
+.nm-manage-stack,
+.nm-steps {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nm-subdomain,
 .nm-manage-card {
-  padding: 1.5rem;
-  border-radius: 1.4rem;
+  padding: var(--nm-inset);
+  border-radius: 1rem;
 }
 
 .nm-manage-card-head {
@@ -1290,15 +1384,8 @@
 
 .nm-record-spotlight {
   margin-top: 1.25rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--signal) 34%, transparent);
-  border-radius: 1.1rem;
-  background: var(--signal-soft);
-}
-
-.nm-record-spotlight[data-empty="true"] {
-  border-color: var(--rl-divider);
-  background: hsl(var(--foreground) / 0.03);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rl-divider);
 }
 
 .nm-record-spotlight-head {
@@ -1446,11 +1533,9 @@
 
 .nm-manage-detail-label {
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .nm-manage-detail-tag {
@@ -1544,7 +1629,7 @@
   transform: translate(-50%, -50%);
   overflow: hidden;
   border: 1px solid var(--rl-control-line);
-  border-radius: 1.5rem;
+  border-radius: 1rem;
   background: hsl(var(--background));
   color: var(--ink);
   box-shadow: 0 24px 64px rgba(2, 6, 23, 0.24);
@@ -1595,18 +1680,14 @@
 
 .nm-dialog-name-pill {
   margin: 0;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
-  border-radius: 0.7rem;
-  background: var(--signal-soft);
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  max-height: 3.75em;
+  overflow-y: auto;
 }
 
 .nm-dialog-name-tld {
@@ -1842,9 +1923,8 @@
   display: flex;
   gap: 0.75rem;
   padding: 0.95rem 1.05rem;
-  border: 1px solid var(--rl-divider);
-  border-radius: 1rem;
-  background: hsl(var(--foreground) / 0.03);
+  border-radius: 0.75rem;
+  background: var(--signal-soft);
 }
 
 .nm-editor-callout-icon {
@@ -2168,23 +2248,28 @@
     border-radius: 1rem;
   }
 
-  .nm-plate {
-    border-radius: 1.25rem;
+  .nm-wallet-bar-row,
+  .nm-wallet-account {
+    flex-wrap: wrap;
   }
 
-  .nm-plate-body {
-    padding: 0 1.25rem 1.25rem;
+  .nm-wallet-account,
+  .nm-plate-buttons > *,
+  .nm-subdomain-row > .nm-button {
+    width: 100%;
   }
 
-  .nm-plate-avatar {
-    width: 4.5rem;
-    height: 4.5rem;
-    margin-top: -2.25rem;
-    font-size: 1.85rem;
+  .nm-wallet-account {
+    justify-content: space-between;
   }
 
   .nm-plate-footer {
-    padding: 1rem 1.25rem;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nm-checks {
+    flex: none;
   }
 
   .nm-plate-action {
@@ -2197,13 +2282,8 @@
     justify-content: flex-start;
   }
 
-  .nm-manage-card {
-    padding: 1.15rem;
-  }
-
   .nm-step {
     gap: 0.9rem;
-    padding: 1.1rem 1.1rem;
   }
 
   .nm-step-number {
@@ -2216,14 +2296,6 @@
 
   .nm-life-phase {
     flex-basis: auto;
-  }
-
-  .nm-eth {
-    padding: 1.25rem;
-  }
-
-  .nm-faq {
-    padding: 0.25rem 1.1rem;
   }
 
   .nm-dialog {
@@ -2240,5 +2312,29 @@
   .nm-review-diff-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
+  }
+}
+
+/* Dock the scroll shortcut alongside the mobile nav, clear of wallet actions. */
+@media (max-width: 48rem) {
+  .nm-page.shell > .topbar-position {
+    margin-right: 3.5rem;
+  }
+
+  .nm-page.shell > button.js-only.fixed {
+    top: calc(max(0.75rem, env(safe-area-inset-top)) + 0.375rem);
+    right: max(var(--space-page-inline), env(safe-area-inset-right));
+    bottom: auto;
+  }
+}
+
+@media (max-width: 23rem) {
+  .nm-page.shell .topbar-position a[href="/"] span,
+  .nm-dialog-name-pill {
+    font-size: 1rem;
+  }
+
+  .nm-dialog-avatar {
+    display: none;
   }
 }

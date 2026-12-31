@@ -1189,6 +1189,15 @@
       "saveChanges": "Simpan {{count}} perubahan",
       "retryRemaining": "Coba lagi yang tersisa ({{count}})",
       "done": "Selesai"
+    },
+    "subdomain": {
+      "title": "Buat subdomain",
+      "label": "Nama subdomain",
+      "action": "Buat {{name}}",
+      "hint": "Gunakan satu label saja, misalnya videos. Anda hanya membayar biaya gas. Subdomain tetap aktif selama {{parent}} aktif.",
+      "exists": "{{name}} sudah ada. Membuatnya lagi akan menghapus semua catatannya.",
+      "created": "{{name}} milikmu. Atur catatannya agar nama ini mengarah ke komunitas atau profil.",
+      "pending": "Permintaan untuk {{name}} sedang diproses. Tunggu hingga selesai sebelum mencoba lagi."
     }
   },
   "snapshot": {

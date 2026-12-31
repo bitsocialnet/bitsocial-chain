@@ -14,7 +14,13 @@ import {
   UserRejectedRequestError,
 } from "viem";
 import { type Followed, settledBound, settleFollowed } from "./follow-transaction";
-import { NAMES_CHAIN, publicClient, REGISTRY, REGISTRY_ABI } from "./registry";
+import {
+  hasCurrentSubdomain,
+  NAMES_CHAIN,
+  publicClient,
+  REGISTRY,
+  REGISTRY_ABI,
+} from "@/lib/names/registry";
 
 export type WalletOption = {
   id: string;
@@ -117,6 +123,7 @@ async function ensureChain(provider: EIP1193Provider) {
 type RegistryCall =
   | { functionName: "commit"; args: readonly [`0x${string}`] }
   | { functionName: "reveal"; args: readonly [string, `0x${string}`]; value: bigint }
+  | { functionName: "registerSubdomain"; args: readonly [string, bigint] }
   | { functionName: "renew"; args: readonly [bigint]; value: bigint }
   | { functionName: "setText"; args: readonly [bigint, string, string] }
   | { functionName: "setAddr"; args: readonly [bigint, Address] };
@@ -162,7 +169,7 @@ export async function sendRegistryCall(
 ) {
   if (!REGISTRY) throw new Error("The .bso registry is not deployed yet.");
   await ensureChain(wallet.provider);
-  const { request } = await publicClient.simulateContract({
+  const { request, result } = await publicClient.simulateContract({
     ...call,
     address: REGISTRY.address,
     abi: REGISTRY_ABI,
@@ -175,6 +182,13 @@ export async function sendRegistryCall(
   });
   // Read before sending, so the transaction's nonce is still unused at this block.
   const openAt = settledBound(await publicClient.getBlockNumber());
+  if (call.functionName === "registerSubdomain") {
+    // Switching networks may have taken a while. Check the simulated child ID
+    // again, including transactions visible to this RPC that are still pending.
+    if (typeof result !== "bigint") throw new Error("Missing subdomain ID");
+    if (await hasCurrentSubdomain(result, "pending"))
+      throw new RegistryCallFailed({ kind: "revert", error: "AlreadyRegistered" });
+  }
   const hash = await walletClient.writeContract(request);
   const followed: Followed = { hash, openAt };
   following.set(hash, followed);

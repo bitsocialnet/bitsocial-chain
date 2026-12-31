@@ -1189,6 +1189,15 @@
       "saveChanges": "Lưu {{count}} thay đổi",
       "retryRemaining": "Thử lại phần còn lại ({{count}})",
       "done": "Xong"
+    },
+    "subdomain": {
+      "title": "Tạo tên miền phụ",
+      "label": "Tên miền phụ",
+      "action": "Tạo {{name}}",
+      "hint": "Chỉ dùng một nhãn, chẳng hạn như videos. Bạn chỉ trả phí gas. Tên miền phụ vẫn hoạt động khi {{parent}} còn hoạt động.",
+      "exists": "{{name}} đã tồn tại. Nếu tạo lại, bạn sẽ xóa các bản ghi của tên này.",
+      "created": "{{name}} là của bạn. Thiết lập bản ghi để tên này trỏ đến một cộng đồng hoặc hồ sơ.",
+      "pending": "Một yêu cầu cho {{name}} đang được xử lý. Hãy đợi yêu cầu này hoàn tất trước khi thử lại."
     }
   },
   "snapshot": {

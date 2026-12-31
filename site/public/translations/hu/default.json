@@ -1194,6 +1194,15 @@
       "saveChanges": "{{count}} módosítás mentése",
       "retryRemaining": "Hátralévők újrapróbálása ({{count}})",
       "done": "Kész"
+    },
+    "subdomain": {
+      "title": "Aldomain létrehozása",
+      "label": "Az aldomain neve",
+      "action": "{{name}} létrehozása",
+      "hint": "Egyetlen címkét adj meg, például videos. Csak a gas díját fizeted. Az aldomain addig marad aktív, amíg a {{parent}} is aktív.",
+      "exists": "A(z) {{name}} már létezik. Ha újra létrehoznád, törlődnének a rekordjai.",
+      "created": "A(z) {{name}} a tiéd. Állítsd be a rekordját úgy, hogy egy közösségre vagy profilra mutasson.",
+      "pending": "A(z) {{name}} névvel kapcsolatos kérés feldolgozása már folyamatban van. Várd meg, amíg befejeződik, mielőtt újra próbálkozol."
     }
   },
   "snapshot": {

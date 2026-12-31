@@ -1194,6 +1194,15 @@
       "saveChanges": "Lagre {{count}} endringer",
       "retryRemaining": "Prøv de gjenstående på nytt ({{count}})",
       "done": "Ferdig"
+    },
+    "subdomain": {
+      "title": "Opprett et underdomene",
+      "label": "Navn på underdomenet",
+      "action": "Opprett {{name}}",
+      "hint": "Bruk bare én etikett, for eksempel videos. Du betaler bare for gas. Underdomenet er aktivt så lenge {{parent}} er aktivt.",
+      "exists": "{{name}} finnes allerede. Hvis du opprettet det på nytt, ville oppføringene for navnet bli slettet.",
+      "created": "{{name}} er ditt. Angi oppføringen slik at navnet peker på et fellesskap eller en profil.",
+      "pending": "En forespørsel for {{name}} er allerede under behandling. Vent til den er ferdig før du prøver igjen."
     }
   },
   "snapshot": {

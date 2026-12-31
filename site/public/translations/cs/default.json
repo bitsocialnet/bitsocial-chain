@@ -1204,6 +1204,15 @@
       "saveChanges": "Uložit změny ({{count}})",
       "retryRemaining": "Zkusit znovu zbývající změny ({{count}})",
       "done": "Hotovo"
+    },
+    "subdomain": {
+      "title": "Vytvořit subdoménu",
+      "label": "Název subdomény",
+      "action": "Vytvořit {{name}}",
+      "hint": "Použijte jediný štítek, například videos. Platíte jen za gas. Subdoména zůstane aktivní, dokud bude aktivní {{parent}}.",
+      "exists": "{{name}} už existuje. Opětovným vytvořením by se smazaly všechny záznamy tohoto jména.",
+      "created": "{{name}} je váš. Nastavte jeho záznam tak, aby odkazoval na komunitu nebo profil.",
+      "pending": "Požadavek pro {{name}} se už zpracovává. Než to zkusíte znovu, počkejte na jeho dokončení."
     }
   },
   "snapshot": {

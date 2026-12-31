@@ -41,7 +41,7 @@ export default function NamesFaq() {
 
   return (
     <section id="faq" className="rl-section" aria-labelledby="nm-faq-title">
-      <p className="nm-eyebrow">{t("names.faq.eyebrow")}</p>
+      <p className="sr-only">{t("names.faq.eyebrow")}</p>
       <h2 id="nm-faq-title" className="rl-section-title">
         {t("names.faq.title")}
       </h2>

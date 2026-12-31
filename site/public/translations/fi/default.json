@@ -1194,6 +1194,15 @@
       "saveChanges": "Tallenna {{count}} muutosta",
       "retryRemaining": "Yritä jäljellä olevia uudelleen ({{count}})",
       "done": "Valmis"
+    },
+    "subdomain": {
+      "title": "Luo aliverkkotunnus",
+      "label": "Aliverkkotunnuksen nimi",
+      "action": "Luo {{name}}",
+      "hint": "Käytä vain yhtä tunnistetta, esimerkiksi videos. Maksat vain gas-maksun. Aliverkkotunnus pysyy aktiivisena niin kauan kuin {{parent}} on aktiivinen.",
+      "exists": "{{name}} on jo olemassa. Jos loisit sen uudelleen, sen tietueet poistuisivat.",
+      "created": "{{name}} on sinun. Aseta tietue niin, että nimi osoittaa yhteisöön tai profiiliin.",
+      "pending": "Nimeä {{name}} koskeva pyyntö on jo käsittelyssä. Odota käsittelyn päättymistä ennen kuin yrität uudelleen."
     }
   },
   "snapshot": {

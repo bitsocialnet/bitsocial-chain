@@ -1194,6 +1194,15 @@
       "saveChanges": "Ruaj {{count}} ndryshime",
       "retryRemaining": "Riprovo të mbeturat ({{count}})",
       "done": "U krye"
+    },
+    "subdomain": {
+      "title": "Krijo një nëndomen",
+      "label": "Emri i nëndomenit",
+      "action": "Krijo {{name}}",
+      "hint": "Përdor vetëm një etiketë, si videos. Paguan vetëm për gas. Nëndomeni mbetet aktiv për sa kohë që {{parent}} është aktiv.",
+      "exists": "{{name}} ekziston tashmë. Po ta krijoje sërish, do të fshiheshin regjistrimet e tij.",
+      "created": "{{name}} është i yti. Vendos regjistrimin që emri të çojë te një komunitet ose profil.",
+      "pending": "Një kërkesë për {{name}} po përpunohet tashmë. Prit derisa të përfundojë para se të provosh përsëri."
     }
   },
   "snapshot": {

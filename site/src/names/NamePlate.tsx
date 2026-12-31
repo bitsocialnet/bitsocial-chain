@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pencil } from "lucide-react";
+import { Check as CheckIcon, CircleAlert, Minus, Pencil, Plus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { isAddressEqual } from "viem";
 import { feeForLength, REGISTRY } from "@/lib/names/registry";
@@ -13,7 +13,7 @@ import {
   Ticking,
   useNamesFormat,
 } from "./format";
-import type { Kind } from "./kind";
+import { flushQuery, type Kind } from "@/names/kind";
 import NameComparison, { SAMPLE_KEY } from "./NameComparison";
 import { type Opening, RESERVE_WINDOW } from "./opening";
 import type { Lookup } from "./use-name-lookup";
@@ -207,7 +207,7 @@ export default function NamePlate({
         note = t("names.cta.noteReserveLater");
       } else {
         action = (
-          <a className="nm-button nm-button-primary" href="#claim">
+          <a className="nm-button nm-button-primary" href="#claim" onClick={flushQuery}>
             {notOpen
               ? t("names.cta.reserve", { name })
               : t("names.cta.claim", { name, price: format.eth(fee + state.premium) })}
@@ -222,7 +222,7 @@ export default function NamePlate({
       }
     } else if (state.status === "grace") {
       action = (
-        <a className="nm-button nm-button-primary" href="#claim">
+        <a className="nm-button nm-button-primary" href="#claim" onClick={flushQuery}>
           {t("names.cta.renew", { name })}
           <ArrowIcon />
         </a>
@@ -236,7 +236,11 @@ export default function NamePlate({
             <Pencil className="h-4 w-4" aria-hidden="true" />
             {t("names.manage.editRecords")}
           </button>
-          <a className="nm-button nm-button-quiet" href="#claim">
+          <a className="nm-button nm-button-quiet" href="#subdomain" onClick={flushQuery}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("names.subdomain.title")}
+          </a>
+          <a className="nm-button nm-button-quiet" href="#renew" onClick={flushQuery}>
             {t("names.cta.renew", { name })}
           </a>
         </div>
@@ -245,7 +249,7 @@ export default function NamePlate({
       // Anyone can inspect records and renew a registered name; holders connect below to edit.
       action = (
         <div className="nm-plate-buttons">
-          <a className="nm-button nm-button-quiet" href="#claim">
+          <a className="nm-button nm-button-quiet" href="#claim" onClick={flushQuery}>
             {t(reserved || account !== null ? "names.cta.viewRecords" : "names.cta.manage", {
               name,
             })}
@@ -329,13 +333,15 @@ export default function NamePlate({
             {checks.map((check) => (
               <li key={check.key} className="nm-check" data-tone={check.tone}>
                 <span className="nm-check-icon" aria-hidden="true">
-                  {check.tone === "ok"
-                    ? "✓"
-                    : check.tone === "bad"
-                      ? "✕"
-                      : check.tone === "warn"
-                        ? "!"
-                        : "·"}
+                  {check.tone === "ok" ? (
+                    <CheckIcon size={14} />
+                  ) : check.tone === "bad" ? (
+                    <X size={14} />
+                  ) : check.tone === "warn" ? (
+                    <CircleAlert size={14} />
+                  ) : (
+                    <Minus size={14} />
+                  )}
                 </span>
                 <span>
                   <span className="nm-check-label">{check.label}</span> · {check.text}

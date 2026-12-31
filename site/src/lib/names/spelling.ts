@@ -24,11 +24,11 @@ const byteLength = (value: string) => new TextEncoder().encode(value).length;
 /**
  * Checks a label the way BSIP-13 asks a front-end to: ENS-normalize it (ENSIP-15), refuse what
  * normalization rejects, then apply the registry's own rules on top. Returns null for empty input.
- * A trailing `.bso` is accepted and dropped, since people paste whole names. Pass
+ * For top-level names a trailing `.bso` is accepted and dropped, since people paste whole names. Pass
  * `topLevel: false` for a subname label, which has no minimum length.
  */
 export function checkSpelling(input: string, { topLevel = true } = {}): Spelling | null {
-  const raw = input.trim().replace(/\.bso$/i, "");
+  const raw = topLevel ? input.trim().replace(/\.bso$/i, "") : input.trim();
   if (!raw) return null;
 
   const rejected = (problem: SpellingProblem, character?: string): Spelling => ({

@@ -1199,6 +1199,15 @@
       "saveChanges": "Enregistrer {{count}} modifications",
       "retryRemaining": "Réessayer les restantes ({{count}})",
       "done": "Terminé"
+    },
+    "subdomain": {
+      "title": "Créer un sous-domaine",
+      "label": "Nom du sous-domaine",
+      "action": "Créer {{name}}",
+      "hint": "Utilisez un seul libellé, comme videos. Vous ne payez que les frais de gas. Le sous-domaine reste actif tant que {{parent}} est actif.",
+      "exists": "{{name}} existe déjà. Le recréer effacerait ses enregistrements.",
+      "created": "{{name}} vous appartient. Configurez son enregistrement pour que ce nom pointe vers une communauté ou un profil.",
+      "pending": "Une demande est déjà en cours pour {{name}}. Attendez qu’elle se termine avant de réessayer."
     }
   },
   "snapshot": {

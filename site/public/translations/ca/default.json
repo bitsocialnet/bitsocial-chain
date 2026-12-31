@@ -1199,6 +1199,15 @@
       "saveChanges": "Desa {{count}} canvis",
       "retryRemaining": "Torna a provar els restants ({{count}})",
       "done": "Fet"
+    },
+    "subdomain": {
+      "title": "Crea un subdomini",
+      "label": "Nom del subdomini",
+      "action": "Crea {{name}}",
+      "hint": "Fes servir una sola etiqueta, com ara videos. Només pagues el gas. El subdomini es manté actiu mentre {{parent}} estigui actiu.",
+      "exists": "{{name}} ja existeix. Si el tornessis a crear, se n’esborrarien els registres.",
+      "created": "{{name}} és teu. Configura’n el registre perquè apunti a una comunitat o a un perfil.",
+      "pending": "Ja hi ha una sol·licitud en curs per a {{name}}. Espera que acabi abans de tornar-ho a provar."
     }
   },
   "snapshot": {

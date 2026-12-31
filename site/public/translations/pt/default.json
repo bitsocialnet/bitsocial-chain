@@ -1199,6 +1199,15 @@
       "saveChanges": "Salvar {{count}} alterações",
       "retryRemaining": "Tentar novamente as restantes ({{count}})",
       "done": "Concluir"
+    },
+    "subdomain": {
+      "title": "Criar um subdomínio",
+      "label": "Nome do subdomínio",
+      "action": "Criar {{name}}",
+      "hint": "Use um único rótulo, como videos. Você paga apenas o gás. O subdomínio permanece ativo enquanto {{parent}} estiver ativo.",
+      "exists": "{{name}} já existe. Criá-lo novamente apagaria seus registros.",
+      "created": "{{name}} é seu. Configure o registro para que o nome aponte para uma comunidade ou um perfil.",
+      "pending": "Já existe uma solicitação em andamento para {{name}}. Aguarde a conclusão antes de tentar novamente."
     }
   },
   "snapshot": {

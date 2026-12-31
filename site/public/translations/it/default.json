@@ -1199,6 +1199,15 @@
       "saveChanges": "Salva {{count}} modifiche",
       "retryRemaining": "Riprova le rimanenti ({{count}})",
       "done": "Fatto"
+    },
+    "subdomain": {
+      "title": "Crea un sottodominio",
+      "label": "Nome del sottodominio",
+      "action": "Crea {{name}}",
+      "hint": "Usa una sola etichetta, ad esempio videos. Paghi solo il gas. Il sottodominio resta attivo finché {{parent}} è attivo.",
+      "exists": "{{name}} esiste già. Se lo creassi di nuovo, cancelleresti i suoi record.",
+      "created": "{{name}} è tuo. Imposta il record in modo che il nome punti a una comunità o a un profilo.",
+      "pending": "È già in corso una richiesta per {{name}}. Attendi che sia completata prima di riprovare."
     }
   },
   "snapshot": {

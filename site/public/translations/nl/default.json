@@ -1194,6 +1194,15 @@
       "saveChanges": "{{count}} wijzigingen opslaan",
       "retryRemaining": "Resterende wijzigingen opnieuw proberen ({{count}})",
       "done": "Klaar"
+    },
+    "subdomain": {
+      "title": "Een subdomein aanmaken",
+      "label": "Naam van het subdomein",
+      "action": "Maak {{name}} aan",
+      "hint": "Gebruik één label, bijvoorbeeld videos. Je betaalt alleen gaskosten. Het subdomein blijft actief zolang {{parent}} actief is.",
+      "exists": "{{name}} bestaat al. Als je deze naam opnieuw aanmaakt, worden de bijbehorende naamrecords gewist.",
+      "created": "{{name}} is van jou. Stel het record zo in dat de naam naar een community of profiel verwijst.",
+      "pending": "Er loopt al een aanvraag voor {{name}}. Wacht tot die is afgerond voordat je het opnieuw probeert."
     }
   },
   "snapshot": {

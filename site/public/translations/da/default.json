@@ -1194,6 +1194,15 @@
       "saveChanges": "Gem {{count}} ændringer",
       "retryRemaining": "Prøv de resterende igen ({{count}})",
       "done": "Færdig"
+    },
+    "subdomain": {
+      "title": "Opret et subdomæne",
+      "label": "Subdomænets navn",
+      "action": "Opret {{name}}",
+      "hint": "Brug kun én etiket, f.eks. videos. Du betaler kun for gas. Underdomænet er aktivt, så længe {{parent}} er aktivt.",
+      "exists": "{{name}} findes allerede. Hvis du oprettede det igen, ville dets poster blive slettet.",
+      "created": "{{name}} er dit. Indstil posten, så navnet peger på et fællesskab eller en profil.",
+      "pending": "En anmodning om {{name}} er allerede i gang. Vent, til den er færdig, før du prøver igen."
     }
   },
   "snapshot": {

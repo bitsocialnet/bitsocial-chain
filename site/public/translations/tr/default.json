@@ -1194,6 +1194,15 @@
       "saveChanges": "{{count}} değişikliği kaydet",
       "retryRemaining": "Kalanları yeniden dene ({{count}})",
       "done": "Bitti"
+    },
+    "subdomain": {
+      "title": "Alt alan adı oluştur",
+      "label": "Alt alan adı etiketi",
+      "action": "{{name}} oluştur",
+      "hint": "videos gibi tek bir etiket kullanın. Yalnızca gas ücreti ödersiniz. {{parent}} etkin olduğu sürece alt alan adı da etkin kalır.",
+      "exists": "{{name}} zaten var. Yeniden oluşturmak bu adın kayıtlarını siler.",
+      "created": "{{name}} sizin. Bu adın bir topluluğa veya profile yönlendirilmesi için kaydını ayarlayın.",
+      "pending": "{{name}} için bir istek zaten işleniyor. Yeniden denemeden önce işlemin tamamlanmasını bekleyin."
     }
   },
   "snapshot": {
