@@ -19,7 +19,7 @@ type Status =
   | "exists"
   | "pending"
   | TransactionProblem;
-type Registration = { status: Status; hash?: Hash; sentAt?: number };
+type Registration = { status: Status; hash?: Hash; sentAt?: number; background?: boolean };
 
 type FormProps = {
   parent: string;
@@ -37,8 +37,13 @@ function useRegistrations({ parent, wallet, onCreated }: FormProps) {
   async function register(label: string) {
     const name = `${label}.${parent}`;
     const update = (next: Registration) => setRegistrations((all) => ({ ...all, [name]: next }));
+    // Keep the transaction link and whether the user moved on to another label.
+    const finish = (status: Status) =>
+      setRegistrations((all) => ({
+        ...all,
+        [name]: { ...all[name], status },
+      }));
     update({ status: "signing" });
-    let hash: Hash | undefined;
     try {
       const result = await registerNewSubdomain(
         wallet.option,
@@ -46,22 +51,20 @@ function useRegistrations({ parent, wallet, onCreated }: FormProps) {
         parent,
         label,
         (sent) => {
-          hash = sent;
-          update({ status: "sent", hash, sentAt: Date.now() / 1000 });
+          update({ status: "sent", hash: sent, sentAt: Date.now() / 1000 });
         },
       );
       if (typeof result !== "bigint") {
-        update({ status: result });
+        finish(result);
         return;
       }
-      update({ status: "created", hash });
+      finish("created");
       onCreated(name, result);
     } catch (error) {
       const problem = describeError(error);
-      update({
-        status:
-          problem.kind === "revert" && problem.error === "AlreadyRegistered" ? "exists" : problem,
-      });
+      finish(
+        problem.kind === "revert" && problem.error === "AlreadyRegistered" ? "exists" : problem,
+      );
     }
   }
 
@@ -69,7 +72,7 @@ function useRegistrations({ parent, wallet, onCreated }: FormProps) {
     setRegistrations((all) => {
       const current = all[name];
       if (current?.status !== "sent") return all;
-      return { ...all, [name]: { status: "stopped", hash: current.hash } };
+      return { ...all, [name]: { ...current, status: "stopped", background: true } };
     });
   }
 
@@ -164,6 +167,7 @@ export default function SubdomainForm(props: FormProps) {
       {error && (
         <p className="nm-problem" role="alert" id="nm-child-error">
           {error}
+          <TransactionLink hash={current?.hash} />
         </p>
       )}
       {current && name && (
@@ -178,11 +182,24 @@ export default function SubdomainForm(props: FormProps) {
       )}
       {Object.entries(registrations).map(
         ([child, entry]) =>
-          entry.status === "stopped" &&
-          child !== name && <RegistrationStatus key={child} {...entry} name={child} />,
+          entry.background &&
+          child !== name && (
+            <RegistrationStatus key={child} {...entry} name={child} onEdit={onEdit} />
+          ),
       )}
     </form>
   );
+}
+
+function TransactionLink({ hash }: { hash?: Hash }) {
+  const { t } = useTranslation();
+  const tx = hash && etherscanUrl("tx", hash);
+  return tx ? (
+    <>
+      {" "}
+      <OutboundLink href={tx}>{t("names.claim.viewTx")}</OutboundLink>
+    </>
+  ) : null;
 }
 
 function RegistrationStatus({
@@ -191,11 +208,19 @@ function RegistrationStatus({
   hash,
   sentAt,
   onStop,
-}: Registration & { name: string; onStop?: () => void }) {
+  onEdit,
+}: Registration & { name: string; onStop?: () => void; onEdit?: (name: string) => void }) {
   const { t } = useTranslation();
+  if (onEdit && typeof status === "object") {
+    return (
+      <p role="alert" className="nm-problem">
+        <bdi>{name}</bdi> · {transactionProblemText(t, status)}
+        <TransactionLink hash={hash} />
+      </p>
+    );
+  }
   if (status !== "signing" && status !== "sent" && status !== "created" && status !== "stopped")
     return null;
-  const tx = hash && etherscanUrl("tx", hash);
   return (
     <p role="status" className="nm-step-status" data-tone={status === "created" ? "ok" : "busy"}>
       {status === "stopped"
@@ -203,10 +228,13 @@ function RegistrationStatus({
         : status === "created"
           ? t("names.subdomain.created", { name })
           : t(hash ? "names.claim.waitingForTx" : "names.claim.confirmInWallet")}
-      {tx && (
+      <TransactionLink hash={hash} />
+      {status === "created" && onEdit && (
         <>
           {" "}
-          <OutboundLink href={tx}>{t("names.claim.viewTx")}</OutboundLink>
+          <button type="button" className="nm-inline-button" onClick={() => onEdit(name)}>
+            {t("names.manage.editRecords")} <bdi className="sr-only">{name}</bdi>
+          </button>
         </>
       )}
       {status === "sent" && sentAt !== undefined && (
