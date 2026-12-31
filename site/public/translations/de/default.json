@@ -1194,6 +1194,15 @@
       "saveChanges": "{{count}} Änderungen speichern",
       "retryRemaining": "Verbleibende erneut versuchen ({{count}})",
       "done": "Fertig"
+    },
+    "subdomain": {
+      "title": "Subdomain erstellen",
+      "label": "Name der Subdomain",
+      "action": "{{name}} erstellen",
+      "hint": "Verwende ein einzelnes Label wie videos. Du zahlst nur Gasgebühren. Die Subdomain bleibt aktiv, solange {{parent}} aktiv ist.",
+      "exists": "{{name}} existiert bereits. Wenn du den Namen erneut erstellst, werden seine Einträge gelöscht.",
+      "created": "{{name}} gehört dir. Richte den Eintrag so ein, dass der Name auf eine Community oder ein Profil verweist.",
+      "pending": "Eine Anfrage für {{name}} läuft bereits. Warte, bis sie abgeschlossen ist, bevor du es erneut versuchst."
     }
   },
   "snapshot": {

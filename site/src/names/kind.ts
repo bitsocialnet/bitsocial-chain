@@ -33,8 +33,11 @@ export function cancelQueryWrite() {
   window.clearTimeout(timer);
 }
 
-function flushQuery() {
+// Fragment navigation fires popstate, which reads the query back into the form.
+// Flush before following a shortcut so a recent name or kind change survives.
+export function flushQuery() {
   if (!queued) return;
+  window.clearTimeout(timer);
   const url = new URL(window.location.href);
   if (queued.name) url.searchParams.set("name", queued.name);
   else url.searchParams.delete("name");

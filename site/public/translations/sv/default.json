@@ -1194,6 +1194,15 @@
       "saveChanges": "Spara {{count}} ändringar",
       "retryRemaining": "Försök med återstående igen ({{count}})",
       "done": "Klart"
+    },
+    "subdomain": {
+      "title": "Skapa en underdomän",
+      "label": "Underdomänens namn",
+      "action": "Skapa {{name}}",
+      "hint": "Använd en enda etikett, till exempel videos. Du betalar bara för gas. Underdomänen är aktiv så länge {{parent}} är aktiv.",
+      "exists": "{{name}} finns redan. Om du skapade det igen skulle namnets poster raderas.",
+      "created": "{{name}} är ditt. Ställ in posten så att namnet pekar på en gemenskap eller profil.",
+      "pending": "En begäran för {{name}} behandlas redan. Vänta tills den är klar innan du försöker igen."
     }
   },
   "snapshot": {

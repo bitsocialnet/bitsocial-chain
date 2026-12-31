@@ -34,11 +34,12 @@ import {
   type WalletOption,
 } from "@/lib/names/wallet";
 import { cn } from "@/lib/utils";
-import { countdown, shortAddress, Ticking, useNamesFormat } from "./format";
+import { countdown, shortAddress, Ticking, useNamesFormat, transactionProblemText } from "./format";
 import type { Kind } from "./kind";
 import ManageNameCard from "./ManageNameCard";
 import type { EditorTab } from "./NameEditorDialog";
 import { type Opening, RESERVE_WINDOW } from "./opening";
+import SubdomainForm from "./SubdomainForm";
 import OutboundLink from "./OutboundLink";
 import type { CustomRecordsState } from "./use-custom-records";
 
@@ -79,6 +80,8 @@ export default function ClaimSection({
   customRecords,
   onRetryCustomRecords,
   onEdit,
+  onSubdomainCreated,
+  onEditSubdomain,
 }: {
   kind: Kind;
   label: string | null;
@@ -93,8 +96,10 @@ export default function ClaimSection({
   customRecords: CustomRecordsState;
   onRetryCustomRecords: () => void;
   onEdit: (tab: EditorTab) => void;
+  onSubdomainCreated: (fullName: string, block: bigint) => void;
+  onEditSubdomain: (fullName: string) => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const format = useNamesFormat();
   const wallets = useWallets();
   const [connecting, setConnecting] = useState(false);
@@ -487,17 +492,7 @@ export default function ClaimSection({
     return null;
   };
 
-  const problemText =
-    problem &&
-    (problem.kind === "rejected"
-      ? t("names.claim.rejected")
-      : problem.kind === "noAccount"
-        ? t("names.claim.noAccount")
-        : problem.kind === "revert"
-          ? i18n.exists(`names.claim.errors.${problem.error}`)
-            ? t(`names.claim.errors.${problem.error}`)
-            : t("names.claim.reverted", { error: problem.error })
-          : t("names.claim.failed", { message: problem.message }));
+  const problemText = problem && transactionProblemText(t, problem);
 
   // Step 2 becomes available 60 seconds after the commit is mined, and not before the opening.
   const openingAt = opening.status === "known" ? opening.at : null;
@@ -617,7 +612,7 @@ export default function ClaimSection({
 
   return (
     <div id="claim" className="nm-claim">
-      <p className="nm-eyebrow">{eyebrow}</p>
+      <p className="sr-only">{eyebrow}</p>
       <div className="nm-manage-title-row">
         <h2 className="rl-section-title">{heading}</h2>
         {mode === "manage" && (
@@ -658,7 +653,19 @@ export default function ClaimSection({
             onRetryCustomRecords={onRetryCustomRecords}
             onEdit={onEdit}
           />
-          <ul className="nm-steps nm-steps-compact">{renewStep("upcoming", null)}</ul>
+          {owned && wallet && (
+            <SubdomainForm
+              key={scope}
+              parent={name}
+              wallet={wallet}
+              disabled={busy}
+              onCreated={onSubdomainCreated}
+              onEdit={onEditSubdomain}
+            />
+          )}
+          <ul id="renew" className="nm-steps nm-steps-compact">
+            {renewStep("upcoming", null)}
+          </ul>
         </div>
       ) : mode === "grace" ? (
         <ul className="nm-steps">{renewStep("current", null)}</ul>

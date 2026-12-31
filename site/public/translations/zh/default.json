@@ -1189,6 +1189,15 @@
       "saveChanges": "保存 {{count}} 项更改",
       "retryRemaining": "重试剩余项（{{count}}）",
       "done": "完成"
+    },
+    "subdomain": {
+      "title": "创建子域名",
+      "label": "子域名标签",
+      "action": "创建 {{name}}",
+      "hint": "只需填写一个标签，例如 videos。你只需支付 gas 费。只要 {{parent}} 有效，子域名就有效。",
+      "exists": "{{name}} 已存在。重新创建会清除它的所有记录。",
+      "created": "{{name}} 归你所有。设置记录，让该名称指向社区或个人资料。",
+      "pending": "已有针对 {{name}} 的请求正在处理中。请等待处理完成后再试。"
     }
   },
   "snapshot": {

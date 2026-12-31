@@ -1194,6 +1194,15 @@
           ]
         }
       }
+    },
+    "subdomain": {
+      "title": "Create a subdomain",
+      "label": "Subdomain label",
+      "action": "Create {{name}}",
+      "hint": "Use a single label, like videos. You pay only gas. The subdomain stays active while {{parent}} is active.",
+      "exists": "{{name}} already exists. Creating it again would erase its records.",
+      "created": "{{name}} is yours. Set its record to point it at a community or profile.",
+      "pending": "A request for {{name}} is already in progress. Wait for it to finish before trying again."
     }
   },
   "snapshot": {

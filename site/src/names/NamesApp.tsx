@@ -126,7 +126,7 @@ function StaticNamesPage() {
             </a>
           </section>
           <section id="claim" className="rl-section" aria-labelledby="nm-static-claim-title">
-            <p className="nm-eyebrow">{t("names.claim.eyebrow")}</p>
+            <p className="sr-only">{t("names.claim.eyebrow")}</p>
             <h2 id="nm-static-claim-title" className="rl-section-title">
               {t("names.claim.title")}
             </h2>
@@ -363,6 +363,13 @@ function InteractiveNamesPage() {
               customRecords={customRecords}
               onRetryCustomRecords={() => refreshCustomRecords()}
               onEdit={editTopLevel}
+              onSubdomainCreated={(fullName, block) => {
+                refreshOwnedNames({ tokenId: tokenIdFor(fullName), block });
+                handleEditorSaved({ fullName, block });
+              }}
+              onEditSubdomain={(fullName) =>
+                setEditor({ kind: "subname", fullName, tab: "bitsocial" })
+              }
             />
           </section>
 

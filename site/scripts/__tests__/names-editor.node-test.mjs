@@ -10,6 +10,9 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
       export * from "./key-address.ts";
+      export { registerNewSubdomain, stripParentSuffix } from "./subdomain.ts";
+      export { checkSpelling } from "./spelling.ts";
+      export { publicClient, tokenIdForFullName } from "./registry.ts";
       export * from "./editor-plan.ts";
       export { extractBlockscoutNextUniqueToken, GRACE_PERIOD, ownedNameFrom } from "./registry.ts";
     `,
@@ -26,6 +29,11 @@ const { outputFiles } = await build({
 
 const {
   buildEditorPlan,
+  checkSpelling,
+  registerNewSubdomain,
+  stripParentSuffix,
+  publicClient,
+  tokenIdForFullName,
   createEditorDraft,
   extractBlockscoutNextUniqueToken,
   GRACE_PERIOD,
@@ -321,4 +329,65 @@ test("buildEditorPlan treats the zero address like a blank ETH address", () => {
   const noop = createEditorDraft(defaultSnapshot);
   noop.ethAddress = ZERO;
   assert.deepEqual(buildEditorPlan(defaultSnapshot, noop).changes, []);
+});
+
+test("subdomains allow one character or a pasted name under the selected parent only", () => {
+  const child = (value) =>
+    checkSpelling(stripParentSuffix(value, "bitsocial.bso"), { topLevel: false });
+  assert.equal(child("a").ok, true);
+  assert.equal(checkSpelling("a.bso").problem, "tooShort");
+  assert.equal(child(" Videos.BitSocial.BSO ").label, "videos");
+  assert.equal(child("videos.bso").problem, "dot");
+  assert.equal(child("videos.other.bso").problem, "dot");
+  assert.equal(child("deep.videos.bitsocial.bso").problem, "dot");
+  assert.equal(child("-example").problem, "hyphenEdge");
+  assert.equal(child("a".repeat(256)).problem, "tooLong");
+  assert.equal(child(" "), null);
+});
+
+test("an existing child or concurrent request never reaches the wallet, even after an RPC error", async (t) => {
+  const parent = "bitsocial.bso";
+  const request = () =>
+    registerNewSubdomain(
+      { provider: { request: assert.fail } },
+      OWNER,
+      parent,
+      "videos",
+      assert.fail,
+    );
+  let reads = 0;
+  t.mock.method(publicClient, "readContract", async ({ functionName, args }) => {
+    assert.equal(functionName, "records");
+    assert.deepEqual(args, [tokenIdForFullName("videos.bitsocial.bso")]);
+    if (++reads === 1) throw new Error("offline");
+    return ["videos", tokenIdForFullName(parent), 0n, 1n, 1n];
+  });
+  await assert.rejects(request(), /offline/);
+  assert.deepEqual(await Promise.all([request(), request()]), ["exists", "pending"]);
+  assert.equal(reads, 2);
+});
+
+test("a child registered during simulation blocks the write before the signature prompt", async (t) => {
+  const parent = "bitsocial.bso";
+  const childId = tokenIdForFullName("videos.bitsocial.bso");
+  const provider = {
+    request: async ({ method }) => {
+      assert.equal(method, "eth_chainId");
+      return "0x1";
+    },
+  };
+  t.mock.method(publicClient, "simulateContract", async ({ functionName, args, account }) => {
+    assert.equal(functionName, "registerSubdomain");
+    assert.deepEqual(args, ["videos", tokenIdForFullName(parent)]);
+    assert.equal(account, OWNER);
+    return { request: {}, result: childId };
+  });
+  t.mock.method(publicClient, "getBlockNumber", async () => 55n);
+  t.mock.method(publicClient, "readContract", async ({ args, blockTag }) => {
+    assert.deepEqual(args, [childId]);
+    return [blockTag === "pending" ? "videos" : ""];
+  });
+  await assert.rejects(registerNewSubdomain({ provider }, OWNER, parent, "videos", assert.fail), {
+    problem: { kind: "revert", error: "AlreadyRegistered" },
+  });
 });

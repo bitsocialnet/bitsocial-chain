@@ -42,7 +42,7 @@ import {
   type WalletOption,
 } from "@/lib/names/wallet";
 import type { ConnectedWallet } from "./ClaimSection";
-import { shortAddress, Ticking } from "./format";
+import { shortAddress, Ticking, transactionProblemText } from "./format";
 import type { Kind } from "./kind";
 import OutboundLink from "./OutboundLink";
 import type { CustomRecordsState } from "./use-custom-records";
@@ -1006,12 +1006,10 @@ function AdvancedTabPanel({
 function ReviewChangeItem({
   change,
   state,
-  describeProblem,
   onStopWaiting,
 }: {
   change: RecordChange;
   state: ChangeTxState;
-  describeProblem: (problem: TransactionProblem) => string;
   onStopWaiting: (change: RecordChange, hash: Hash) => void;
 }) {
   const { t } = useTranslation();
@@ -1102,7 +1100,7 @@ function ReviewChangeItem({
 
       {state.status === "failed" && (
         <p className="nm-field-error" role="alert">
-          {describeProblem(state.problem)}
+          {transactionProblemText(t, state.problem)}
         </p>
       )}
     </li>
@@ -1130,24 +1128,13 @@ function ReviewStagePanel({
   allSaved: boolean;
   onStopWaiting: (change: RecordChange, hash: Hash) => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const wallets = useWallets();
   const [connecting, setConnecting] = useState(false);
   const [connectError, setConnectError] = useState<TransactionProblem | null>(null);
   const isProfile = kind === "profile";
   const savedBitsocialSet =
     allSaved && reviewChanges.some((c) => c.kind === "bitsocial" && c.after !== "");
-
-  function describeProblem(problem: TransactionProblem): string {
-    if (problem.kind === "rejected") return t("names.claim.rejected");
-    if (problem.kind === "noAccount") return t("names.claim.noAccount");
-    if (problem.kind === "revert") {
-      return i18n.exists(`names.claim.errors.${problem.error}`)
-        ? t(`names.claim.errors.${problem.error}`)
-        : t("names.claim.reverted", { error: problem.error });
-    }
-    return t("names.claim.failed", { message: problem.message });
-  }
 
   async function handleConnect(option: WalletOption) {
     setConnectError(null);
@@ -1206,7 +1193,9 @@ function ReviewStagePanel({
                 ))}
               </div>
             )}
-            {connectError && <p className="nm-field-error">{describeProblem(connectError)}</p>}
+            {connectError && (
+              <p className="nm-field-error">{transactionProblemText(t, connectError)}</p>
+            )}
           </div>
         </div>
       )}
@@ -1217,7 +1206,6 @@ function ReviewStagePanel({
             key={change.id}
             change={change}
             state={txStates[change.id] ?? { status: "idle" }}
-            describeProblem={describeProblem}
             onStopWaiting={onStopWaiting}
           />
         ))}

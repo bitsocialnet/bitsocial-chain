@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { formatEther } from "viem";
 import type { Spelling } from "@/lib/names/spelling";
+import type { TransactionProblem } from "@/lib/names/wallet";
 import { useNow } from "@/lib/use-now";
 
 /** Formatters for the names page, in the active language, built once per language. */
@@ -52,4 +53,12 @@ export function spellingProblemText(t: TFunction, spelling: Extract<Spelling, { 
   return spelling.character
     ? t("names.checks.character", { character: spelling.character })
     : t("names.checks.characterUnknown");
+}
+
+export function transactionProblemText(t: TFunction, problem: TransactionProblem) {
+  if (problem.kind === "rejected") return t("names.claim.rejected");
+  if (problem.kind === "noAccount") return t("names.claim.noAccount");
+  if (problem.kind === "other") return t("names.claim.failed", { message: problem.message });
+  const error = problem.error === "NotParentOwner" ? "Unauthorized" : problem.error;
+  return t(`names.claim.errors.${error}`, { defaultValue: t("names.claim.reverted", { error }) });
 }

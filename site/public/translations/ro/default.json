@@ -1199,6 +1199,15 @@
       "saveChanges": "Salvează modificările ({{count}})",
       "retryRemaining": "Reîncearcă modificările rămase ({{count}})",
       "done": "Gata"
+    },
+    "subdomain": {
+      "title": "Creează un subdomeniu",
+      "label": "Numele subdomeniului",
+      "action": "Creează {{name}}",
+      "hint": "Folosește o singură etichetă, de exemplu videos. Plătești doar taxa de gas. Subdomeniul rămâne activ cât timp {{parent}} este activ.",
+      "exists": "{{name}} există deja. Dacă l-ai crea din nou, i-ai șterge înregistrările.",
+      "created": "{{name}} este al tău. Configurează înregistrarea astfel încât numele să trimită la o comunitate sau la un profil.",
+      "pending": "O cerere pentru {{name}} este deja în curs de procesare. Așteaptă să se încheie înainte de a încerca din nou."
     }
   },
   "snapshot": {

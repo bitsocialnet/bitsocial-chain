@@ -1194,6 +1194,15 @@
       "saveChanges": "I-save ang {{count}} pagbabago",
       "retryRemaining": "Subukang muli ang mga natitira ({{count}})",
       "done": "Tapos na"
+    },
+    "subdomain": {
+      "title": "Gumawa ng subdomain",
+      "label": "Pangalan ng subdomain",
+      "action": "Gawin ang {{name}}",
+      "hint": "Gumamit ng iisang label, gaya ng videos. Gas lang ang babayaran mo. Mananatiling aktibo ang subdomain habang aktibo ang {{parent}}.",
+      "exists": "May {{name}} na. Kung gagawin mo itong muli, mabubura ang mga record nito.",
+      "created": "Sa iyo na ang {{name}}. Itakda ang record nito para tumukoy sa isang komunidad o profile.",
+      "pending": "May pinoproseso nang kahilingan para sa {{name}}. Hintaying matapos ito bago subukang muli."
     }
   },
   "snapshot": {

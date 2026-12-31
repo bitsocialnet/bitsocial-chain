@@ -12,7 +12,7 @@ export default function Lifecycle() {
 
   return (
     <section className="rl-section" aria-labelledby="nm-life-title">
-      <p className="nm-eyebrow">{t("names.lifecycle.eyebrow")}</p>
+      <p className="sr-only">{t("names.lifecycle.eyebrow")}</p>
       <h2 id="nm-life-title" className="rl-section-title">
         {t("names.lifecycle.title")}
       </h2>

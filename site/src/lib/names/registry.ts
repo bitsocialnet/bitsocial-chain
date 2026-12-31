@@ -89,6 +89,8 @@ export const REGISTRY_ABI = parseAbi([
   "function commit(bytes32 commitment)",
   "function reveal(string label, bytes32 secret) payable returns (uint256)",
   "function renew(uint256 tokenId) payable",
+  "function registerSubdomain(string label, uint256 parentId) returns (uint256)",
+  "error NotParentOwner()",
   "function setText(uint256 tokenId, string key, string value)",
   "function setAddr(uint256 tokenId, address addr)",
   "function openAt() view returns (uint256)",
