@@ -1,83 +1,19 @@
 import type { TFunction } from "i18next";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Hash } from "viem";
 import { etherscanUrl } from "@/lib/names/registry";
 import { checkSpelling } from "@/lib/names/spelling";
-import { registerNewSubdomain, stripParentSuffix } from "@/lib/names/subdomain";
-import { describeError, type TransactionProblem } from "@/lib/names/wallet";
-import type { ConnectedWallet } from "@/names/ClaimSection";
+import { stripParentSuffix } from "@/lib/names/subdomain";
+import type { Registration, useSubdomainRegistrations } from "@/names/use-subdomain-registrations";
 import { spellingProblemText, Ticking, transactionProblemText } from "@/names/format";
 import OutboundLink from "@/names/OutboundLink";
 
-type Status =
-  | "idle"
-  | "signing"
-  | "sent"
-  | "stopped"
-  | "created"
-  | "exists"
-  | "pending"
-  | TransactionProblem;
-type Registration = { status: Status; hash?: Hash; sentAt?: number; background?: boolean };
-
 type FormProps = {
   parent: string;
-  wallet: ConnectedWallet;
+  state: ReturnType<typeof useSubdomainRegistrations>;
   disabled: boolean;
-  onCreated: (fullName: string, block: bigint) => void;
   onEdit: (fullName: string) => void;
 };
-
-function useRegistrations({ parent, wallet, onCreated }: FormProps) {
-  // Stopping the wait frees the form for a different label. Each transaction
-  // keeps its own state and lock until it settles, even if it finishes later.
-  const [registrations, setRegistrations] = useState<Record<string, Registration>>({});
-
-  async function register(label: string) {
-    const name = `${label}.${parent}`;
-    const update = (next: Registration) => setRegistrations((all) => ({ ...all, [name]: next }));
-    // Keep the transaction link and whether the user moved on to another label.
-    const finish = (status: Status) =>
-      setRegistrations((all) => ({
-        ...all,
-        [name]: { ...all[name], status },
-      }));
-    update({ status: "signing" });
-    try {
-      const result = await registerNewSubdomain(
-        wallet.option,
-        wallet.account,
-        parent,
-        label,
-        (sent) => {
-          update({ status: "sent", hash: sent, sentAt: Date.now() / 1000 });
-        },
-      );
-      if (typeof result !== "bigint") {
-        finish(result);
-        return;
-      }
-      finish("created");
-      onCreated(name, result);
-    } catch (error) {
-      const problem = describeError(error);
-      finish(
-        problem.kind === "revert" && problem.error === "AlreadyRegistered" ? "exists" : problem,
-      );
-    }
-  }
-
-  function stopWaiting(name: string) {
-    setRegistrations((all) => {
-      const current = all[name];
-      if (current?.status !== "sent") return all;
-      return { ...all, [name]: { ...current, status: "stopped", background: true } };
-    });
-  }
-
-  return { registrations, register, stopWaiting };
-}
 
 function registrationState(
   t: TFunction,
@@ -102,8 +38,7 @@ function registrationState(
 export default function SubdomainForm(props: FormProps) {
   const { t } = useTranslation();
   const { parent, disabled, onEdit } = props;
-  const [input, setInput] = useState("");
-  const { registrations, register, stopWaiting } = useRegistrations(props);
+  const { input, setInput, registrations, register, stopWaiting } = props.state;
   const spelling = checkSpelling(input, { topLevel: false });
   const label = spelling?.ok ? spelling.label : null;
   const name = label ? `${label}.${parent}` : null;

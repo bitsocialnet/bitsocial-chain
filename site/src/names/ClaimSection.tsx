@@ -46,6 +46,7 @@ import ManageNameCard from "./ManageNameCard";
 import type { EditorTab } from "./NameEditorDialog";
 import { type Opening, RESERVE_WINDOW } from "./opening";
 import SubdomainForm from "@/names/SubdomainForm";
+import { useSubdomainRegistrations } from "@/names/use-subdomain-registrations";
 import OutboundLink from "./OutboundLink";
 import type { CustomRecordsState } from "./use-custom-records";
 
@@ -127,6 +128,7 @@ export default function ClaimSection({
   // Errors belong to one name and wallet account: switching either hides them, so a message about
   // one name never shows under another.
   const scope = `${label ?? ""}|${account ?? ""}`;
+  const subdomains = useSubdomainRegistrations(scope, name, wallet, onSubdomainCreated);
   const problem = problems[scope] ?? null;
   const setProblem = (next: TransactionProblem | null, forScope = scope) =>
     setProblems((all) =>
@@ -661,11 +663,9 @@ export default function ClaimSection({
           />
           {owned && wallet && (
             <SubdomainForm
-              key={scope}
               parent={name}
-              wallet={wallet}
+              state={subdomains}
               disabled={busy}
-              onCreated={onSubdomainCreated}
               onEdit={onEditSubdomain}
             />
           )}
