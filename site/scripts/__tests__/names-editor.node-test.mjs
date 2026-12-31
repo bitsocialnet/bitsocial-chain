@@ -11,6 +11,7 @@ const { outputFiles } = await build({
     contents: `
       export * from "./key-address.ts";
       export { registerNewSubdomain, stripParentSuffix } from "./subdomain.ts";
+      export { describeError } from "./wallet.ts";
       export { checkSpelling } from "./spelling.ts";
       export { publicClient, tokenIdForFullName } from "./registry.ts";
       export * from "./editor-plan.ts";
@@ -30,6 +31,7 @@ const { outputFiles } = await build({
 const {
   buildEditorPlan,
   checkSpelling,
+  describeError,
   registerNewSubdomain,
   stripParentSuffix,
   publicClient,
@@ -357,10 +359,10 @@ test("an existing child or concurrent request never reaches the wallet, even aft
     );
   let reads = 0;
   t.mock.method(publicClient, "readContract", async ({ functionName, args }) => {
-    assert.equal(functionName, "records");
+    assert.equal(functionName, "getFullName");
     assert.deepEqual(args, [tokenIdForFullName("videos.bitsocial.bso")]);
     if (++reads === 1) throw new Error("offline");
-    return ["videos", tokenIdForFullName(parent), 0n, 1n, 1n];
+    return "videos.bitsocial.bso";
   });
   await assert.rejects(request(), /offline/);
   assert.deepEqual(await Promise.all([request(), request()]), ["exists", "pending"]);
@@ -383,11 +385,46 @@ test("a child registered during simulation blocks the write before the signature
     return { request: {}, result: childId };
   });
   t.mock.method(publicClient, "getBlockNumber", async () => 55n);
-  t.mock.method(publicClient, "readContract", async ({ args, blockTag }) => {
+  t.mock.method(publicClient, "readContract", async ({ functionName, args, blockTag }) => {
+    assert.equal(functionName, "getFullName");
     assert.deepEqual(args, [childId]);
-    return [blockTag === "pending" ? "videos" : ""];
+    return blockTag === "pending" ? "videos.bitsocial.bso" : "";
   });
   await assert.rejects(registerNewSubdomain({ provider }, OWNER, parent, "videos", assert.fail), {
     problem: { kind: "revert", error: "AlreadyRegistered" },
   });
+});
+
+test("a stale label from a previous parent epoch can be registered again", async (t) => {
+  const parent = "bitsocial.bso";
+  const childId = tokenIdForFullName("videos.bitsocial.bso");
+  const reads = [];
+  t.mock.method(publicClient, "readContract", async ({ functionName, args, blockTag }) => {
+    assert.deepEqual(args, [childId]);
+    // The old record still has a label after the parent has been claimed again.
+    if (functionName === "records") return ["videos", tokenIdForFullName(parent), 0n, 1n, 1n];
+    assert.equal(functionName, "getFullName");
+    reads.push(blockTag);
+    return "";
+  });
+  t.mock.method(publicClient, "simulateContract", async (request) => ({
+    request,
+    result: childId,
+  }));
+  t.mock.method(publicClient, "getBlockNumber", async () => 55n);
+  let prompts = 0;
+  const provider = {
+    request: async ({ method }) => {
+      if (method === "eth_chainId") return "0x1";
+      assert.equal(method, "eth_sendTransaction");
+      prompts++;
+      throw Object.assign(new Error("declined"), { code: 4001 });
+    },
+  };
+  await assert.rejects(
+    registerNewSubdomain({ provider }, OWNER, parent, "videos", assert.fail),
+    (error) => describeError(error).kind === "rejected",
+  );
+  assert.deepEqual(reads, ["latest", "pending"]);
+  assert.equal(prompts, 1);
 });

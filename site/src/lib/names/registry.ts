@@ -249,6 +249,26 @@ async function readAtCaughtUpBlock<T>(
   }
 }
 
+/**
+ * A re-registered parent starts a new epoch. The previous child's raw label
+ * survives in records(), but getFullName() returns "" for that stale lineage.
+ */
+export async function hasCurrentSubdomain(tokenId: bigint, at?: bigint | "pending") {
+  const read = {
+    address: requireRegistry().address,
+    abi: REGISTRY_ABI,
+    functionName: "getFullName",
+    args: [tokenId],
+  } as const;
+  const name =
+    typeof at === "bigint"
+      ? await readAtCaughtUpBlock(at, (blockNumber) =>
+          publicClient.readContract({ ...read, blockNumber }),
+        )
+      : await publicClient.readContract({ ...read, blockTag: at ?? "latest" });
+  return name !== "";
+}
+
 /** `lookupName`, with the block it read at, so a later read of the name can stay at or above it. */
 export async function lookupNameAt(
   label: string,

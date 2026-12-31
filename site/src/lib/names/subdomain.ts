@@ -1,5 +1,5 @@
 import type { Address, Hash } from "viem";
-import { publicClient, REGISTRY, REGISTRY_ABI, tokenIdForFullName } from "./registry";
+import { hasCurrentSubdomain, tokenIdForFullName } from "./registry";
 import { sendRegistryCall, type WalletOption } from "./wallet";
 
 export function stripParentSuffix(input: string, parent: string) {
@@ -11,7 +11,7 @@ export function stripParentSuffix(input: string, parent: string) {
 // registerSubdomain can also replace a child and clear all its records. This UI only
 // creates new names. Keep the lock through confirmation, including across tabs.
 const pending = new Set<bigint>();
-const created = new Set<bigint>();
+const confirmedAt = new Map<bigint, bigint>();
 
 export async function registerNewSubdomain(
   wallet: WalletOption,
@@ -22,15 +22,7 @@ export async function registerNewSubdomain(
 ) {
   const id = tokenIdForFullName(`${label}.${parent}`);
   const register = async () => {
-    if (!REGISTRY) throw new Error("Missing registry");
-    if (created.has(id)) return "exists" as const;
-    const [existing] = await publicClient.readContract({
-      address: REGISTRY.address,
-      abi: REGISTRY_ABI,
-      functionName: "records",
-      args: [id],
-    });
-    if (existing) return "exists" as const;
+    if (await hasCurrentSubdomain(id, confirmedAt.get(id))) return "exists" as const;
 
     const receipt = await sendRegistryCall(
       wallet,
@@ -42,7 +34,7 @@ export async function registerNewSubdomain(
       onSent,
     );
     // A public RPC can still be behind the receipt when the visitor tries again.
-    created.add(id);
+    confirmedAt.set(id, receipt.blockNumber);
     return receipt.blockNumber;
   };
   if (pending.has(id)) return "pending";

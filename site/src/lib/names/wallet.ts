@@ -14,7 +14,7 @@ import {
   UserRejectedRequestError,
 } from "viem";
 import { type Followed, settledBound, settleFollowed } from "./follow-transaction";
-import { NAMES_CHAIN, publicClient, REGISTRY, REGISTRY_ABI } from "./registry";
+import { hasCurrentSubdomain, NAMES_CHAIN, publicClient, REGISTRY, REGISTRY_ABI } from "./registry";
 
 export type WalletOption = {
   id: string;
@@ -180,14 +180,8 @@ export async function sendRegistryCall(
     // Switching networks may have taken a while. Check the simulated child ID
     // again, including transactions visible to this RPC that are still pending.
     if (typeof result !== "bigint") throw new Error("Missing subdomain ID");
-    const [existing] = await publicClient.readContract({
-      address: REGISTRY.address,
-      abi: REGISTRY_ABI,
-      functionName: "records",
-      args: [result],
-      blockTag: "pending",
-    });
-    if (existing) throw new RegistryCallFailed({ kind: "revert", error: "AlreadyRegistered" });
+    if (await hasCurrentSubdomain(result, "pending"))
+      throw new RegistryCallFailed({ kind: "revert", error: "AlreadyRegistered" });
   }
   const hash = await walletClient.writeContract(request);
   const followed: Followed = { hash, openAt };
